@@ -11,16 +11,26 @@ number: 1201B
 title: Calculus and Probability with Biological Applications
 
 term:
-  name: Winter 2026
-  start: 2026-01-05
-  end: 2026-04-10
-  readingweek: 2026-02-16
+  name: Winter 2027
+  start: 2027-01-04
+  end: 2027-04-09
+  readingweek: 2027-02-15
   noclass:
-    - 2026-02-26
-    - 2026-02-27
-    - 2026-03-27
+    - 2027-02-25
+    - 2027-02-26
+    - 2027-03-26
   assessment:
-    - 2026-02-26: Midterm
+    - 2027-02-25: Midterm
+  # name: Winter 2026
+  # start: 2026-01-05
+  # end: 2026-04-10
+  # readingweek: 2026-02-16
+  # noclass:
+  #   - 2026-02-26
+  #   - 2026-02-27
+  #   - 2026-03-27
+  # assessment:
+  #   - 2026-02-26: Midterm
 
 sections:
   "001":
@@ -43,3 +53,29 @@ sections:
       - Thu
       - Fri
     time: 9:30 am to 10:20 am
+webwork:
+  sets:
+    set1:
+      open: 2027-01-11
+      due: 2027-01-26
+    set2:
+      open: 2027-01-18
+      due: 2027-02-02
+    set3:
+      open: 2027-01-25
+      due: 2027-02-09
+    set4:
+      open: 2027-02-01
+      due: 2027-02-23
+    set5:
+      open: 2027-03-01
+      due: 2027-03-16
+    set6:
+      open: 2027-03-08
+      due: 2027-03-23
+    set7:
+      open: 2027-03-15
+      due: 2027-03-30
+    set8:
+      open: 2027-03-22
+      due: 2027-04-06
