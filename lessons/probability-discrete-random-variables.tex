@@ -2,21 +2,21 @@
 \documentclass[../main.tex]{subfiles}
 \begin{document} \section{Discrete random variable}
 
-A random variable is discrete if all possible values of \(X(\text{outcome})\) form a discrete set. Discrete random variables \hlwarn{Edited: ``Discrete random variable are'' \(\to\) ``Discrete random variables are''} are described by their PMF or CDF which are two different but commonly used ways to represent the same underlying information in a discrete random variable.
+A random variable is discrete if all possible values of \(X(\text{outcome})\) form a discrete set. Discrete random variables are described by their PMF or CDF which are two different but commonly used ways to represent the same underlying information in a discrete random variable.
 
 \begin{definition}[PMF and CDF]
   Let \(X\) be a discrete random variable.
 
   The \hlmain{probability mass function} (PMF) for \(X\) is a nonnegative function \(f_{X}(x)\) so that
   \[
-    \mathbb{P}({\color{main} X = x})
+    P\left({\color{main} X = x}\right)
     \quad\text{is}\quad
     f_{X}(x).
   \]
 
   The \hlmain{cumulative distribution function} (CDF) for \(X\) is a nonnegative and non-decreasing function \(F_{X}(x)\) so that
   \[
-    \mathbb{P}({\color{main} X \le x})
+    P\left({\color{main} X \le x}\right)
     \quad\text{is}\quad
     F_{X}(x).
   \]
@@ -74,7 +74,7 @@ A random variable is discrete if all possible values of \(X(\text{outcome})\) fo
   \end{center}
 \end{example}
 
-Lastly, calculate \(\mathbb{P}(160 \le X \le 170)\) using its PMF and CDF.
+Lastly, calculate \(P\left(160 \le X \le 170\right)\) using its PMF and CDF.
 
 \blanks*
 
@@ -126,7 +126,7 @@ Lastly, calculate \(\mathbb{P}(160 \le X \le 170)\) using its PMF and CDF.
 
 
 \begin{exercise}[concept check]
-  Suppose a discrete random variable \(X\) takes values \hlwarn{Edited: ``takes value'' \(\to\) ``takes values''} \(3, 5, 10\). If its PMF \(f_{X}(x)\) is given by \(f_{X}(3) = 1/7\), \(f_{X}(5)\) is unknown, and \(f_{X}(10) = 2/5\).  Find the unknown probability.
+  Suppose a discrete random variable \(X\) takes values \(3, 5, 10\). If its PMF \(f_{X}(x)\) is given by \(f_{X}(3) = 1/7\), \(f_{X}(5)\) is unknown, and \(f_{X}(10) = 2/5\).  Find the unknown probability.
 
   \blanks{10}
 \end{exercise}
@@ -177,21 +177,21 @@ Lastly, calculate \(\mathbb{P}(160 \le X \le 170)\) using its PMF and CDF.
     f_{X}(0) = \underline{\hspace{1cm}}, \quad f_{X}(1) = \underline{\hspace{1cm}},  \quad f_{X}(2) = \underline{\hspace{1cm}},  \quad f_{X}(3) = \underline{\hspace{1cm}},  \quad f_{X}(4) = \underline{\hspace{1cm}}.
   \]
   
-  Find \(\mathbb{P}(X = 2)\) and \(\mathbb{P}(2 \le X \le 3)\).
+  Find \(P\left(X = 2\right)\) and \(P\left(2 \le X \le 3\right)\).
 
   \blanks*
 
 \end{exercise}
 \clearpage
 
-We can think of random variables as aggregate \hlwarn{Edited: ``aggregates forms'' \(\to\) ``aggregate forms''} forms of data.  Outcomes in the sample space are grouped by common associated data (e.g., height).  \hlmain{Expectation}, \hlmain{variance} and \hlmain{standard deviation} \hlwarn{Edited: ``standard deviations'' \(\to\) ``standard deviation''} are common ways to describe the shape of data.
+We can think of random variables as aggregate forms of data.  Outcomes in the sample space are grouped by common associated data (e.g., height).  \hlmain{Expectation}, \hlmain{variance} and \hlmain{standard deviation} are common ways to describe the shape of data.
 
 \begin{definition}
   Suppose \(X\) is a discrete random variable with values \(x_{1}, \ldots, x_{n}\) and a PMF \(f_{X}(x)\).
   \begin{enumerate}[itemsep={1ex}]
     \item Its expectation is \(\mu = E(X) = \sum_{i=1}^{n} x_{i} f_{X}(x_{i})\).
     \item Its variance is \(V(X) = E\left( (X - \mu)^{2} \right) = \sum_{i=1}^{n} (x_{i} - \mu)^{2} f_{X}(x_{i})\).
-    \item Its standard deviation is \(\sigma = \sqrt{V(X)}\). \hlwarn{Edited: ``\(V(x)\)'' \(\to\) ``\(V(X)\)''}
+    \item Its standard deviation is \(\sigma = \sqrt{V(X)}\).
   \end{enumerate}
 
   Variance is often denoted as \(\sigma^{2}\).
@@ -270,8 +270,8 @@ Expectation measures the centre of data. Variance and standard deviation measure
 
 \textbf{Summary} of discrete random variable \(X\) whose values are sorted as \(x_{1} < \cdots < x_{n}\).
 \begin{itemize}
-  \item PMF \(f_{X}(x)\) is \(\mathbb{P}(X = x)\).
-  \item CDF \(F_{X}(x)\) is \(\mathbb{P}(X \le x)\).
+  \item PMF \(f_{X}(x)\) is \(P\left(X = x\right)\).
+  \item CDF \(F_{X}(x)\) is \(P\left(X \le x\right)\).
   \item Relations between PMF and CDF.
     \begin{itemize}
       \item \(F_{X}(x_{i}) = \underbrace{f_{X}(x_{1}) + \cdots + f_{X}(x_{i-1})}_{F_{X}(x_{i-1})} + f_{X}(x_{i}) = F_{X}(x_{i-1}) + f_{X}(x_{i})\).

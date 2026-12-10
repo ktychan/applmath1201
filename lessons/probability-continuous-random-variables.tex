@@ -9,21 +9,21 @@ A random variable is a continuous random variable if it takes values on an inter
 
   The \hlmain{probability density function} for \(X\) is a nonnegative continuous function \(f(x)\) so that
   \[
-    \mathbb{P}(a \le X \le b)
+    P\left(a \le X \le b\right)
     \quad\text{is}\quad
     \int_{a}^{b} f(x) \;dx.
   \]
 
   The \hlmain{cumulative distribution function} for \(X\) is a nondecreasing and nonnegative function so that
   \[
-    \mathbb{P}(X \le x)
+    P\left(X \le x\right)
     \quad\text{is}\quad
     F(x).
   \]
 
 \end{definition}
 
-\faStar{} Area under the PDF \hlwarn{Edited: ``PMF'' \(\to\) ``PDF'' (continuous r.v.)} \hlwarn{FIXME: verify this math/content correction} curve over \([a,b]\) is the probability \(\mathbb{P}(a \le X \le b)\).
+\faStar{} Area under the PDF curve over \([a,b]\) is the probability \(P\left(a \le X \le b\right)\).
 
 \begin{center}
   \begin{tikzpicture}
@@ -44,9 +44,9 @@ A random variable is a continuous random variable if it takes values on an inter
     \end{axis}
   \end{tikzpicture}
 \end{center}
-\faExclamationTriangle{} If \(X\) is a continuous random variable, then \(\mathbb{P}(X = c) = 0\) for any constant \(c\).
+\faExclamationTriangle{} If \(X\) is a continuous random variable, then \(P\left(X = c\right) = 0\) for any constant \(c\).
 
-\faStar{} Area under the PDF \hlwarn{Edited: ``PMF'' \(\to\) ``PDF'' (continuous r.v.)} \hlwarn{FIXME: verify this math/content correction} curve over \((-\infty, x]\) is the value of \(F(x)\). Notice that a valid CDF must satisfy \(\lim_{x \to -\infty} F(x) = 0\) and
+\faStar{} Area under the PDF curve over \((-\infty, x]\) is the value of \(F(x)\). Notice that a valid CDF must satisfy \(\lim_{x \to -\infty} F(x) = 0\) and
 \(\lim_{x \to \infty} F(x) = 1\).
 
 \begin{tikzpicture}
@@ -71,7 +71,7 @@ A random variable is a continuous random variable if it takes values on an inter
 \faStar{} A valid PDF \(f_{X}\) must satisfy \(\int_{-\infty}^{\infty} f(x) \;dx = \underline{\hspace{3in}}\). 
 
 \begin{example}
-  Which of the following \hlwarn{Edited: ``followings'' \(\to\) ``following''} are valid PDFs?
+  Which of the following are valid PDFs?
 
   \begin{tikzpicture}
     \begin{axis}[xmin={-2}, xmax={1}, ymin={-0.5}, ymax={2}, title={(a)}, height={2in}, no markers, grid=major, axis lines=middle, enlargelimits, axis equal image, ytick={0,1,2}]
@@ -105,7 +105,7 @@ A random variable is a continuous random variable if it takes values on an inter
 
 Let's pick up some confidence for calculations.  Calculating probability from CDF is very simple.
 \begin{example}
-  Calculate \(\mathbb{P}(-0.5 \le X \le 0.3)\) given that the CDF for a continuous random variable \(X\) is 
+  Calculate \(P\left(-0.5 \le X \le 0.3\right)\) given that the CDF for a continuous random variable \(X\) is 
   \[
     F(x) = 
     \begin{cases}
@@ -121,7 +121,7 @@ Let's pick up some confidence for calculations.  Calculating probability from CD
 
 Calculating probabilities from PDF requires integration.
 \begin{example}
-  Suppose \(a\) is a positive constant. Calculate \(\mathbb{P}( 0 \le X \le a/3 )\) given that a continuous random variable \(X\) is described by the PDF
+  Suppose \(a\) is a positive constant. Calculate \(P\left( 0 \le X \le a/3 \right)\) given that a continuous random variable \(X\) is described by the PDF
   \[
     f(x) = 
     \begin{cases}
@@ -136,7 +136,7 @@ Calculating probabilities from PDF requires integration.
 
 \clearpage
 \begin{exercise}[concept check]
-  Calculate \(\mathbb{P}(-1 < X < 3)\) given that a continuous random variable \(X\) is described by the PDF
+  Calculate \(P\left(-1 < X < 3\right)\) given that a continuous random variable \(X\) is described by the PDF
   \[
     f(x) = 
     \begin{cases}
@@ -167,7 +167,7 @@ We often (in reality and in this course) need to find a PDF for a continuous ran
 Like discrete random variables, continuous random variables have expectation, variance and standard deviation.
 
 \begin{definition}
-  Suppose \(X\) is a continuous random variable with PDF \(f(x)\). \hlwarn{Edited: ``PMF'' \(\to\) ``PDF''; added the missing ``\(\;dx\)'' to both integrals; ``\(V(x)\)'' \(\to\) ``\(V(X)\)''} \hlwarn{FIXME: verify this math/content correction}
+  Suppose \(X\) is a continuous random variable with PDF \(f(x)\).
   \begin{enumerate}[itemsep={1ex}]
     \item Its expectation is \(\mu = E(X) = \int_{-\infty}^{\infty} x f(x) \;dx\).
     \item Its variance is \(V(X) = E\left( (X - \mu)^{2} \right) = \int_{-\infty}^{\infty} (x - \mu)^{2} f(x) \;dx\).
@@ -224,7 +224,7 @@ We are moving closer to simulation. Sometimes (in reality and in this course), w
     \end{cases}
   \]
 
-  Its expectation is \(\mu = \frac{1}{2}(a + b)\) \hlwarn{Edited: ``\(\frac{1}{2}(b - a)\)'' \(\to\) ``\(\frac{1}{2}(a + b)\)'' --- the mean of \(U(a,b)\) is \((a+b)/2\)} \hlwarn{FIXME: verify this math/content correction} and variance is \(\frac{1}{12}(b - a)^{2}\).
+  Its expectation is \(\mu = \frac{1}{2}(a + b)\) and variance is \(\frac{1}{12}(b - a)^{2}\).
 \end{definition}
 
 \begin{center}

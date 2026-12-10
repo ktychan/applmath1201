@@ -1,3 +1,6 @@
 [submodule "guidednotes"]
 	path = guidednotes
 	url = git@github.com:ktychan/guidednotes
+[submodule "webwork"]
+	path = webwork
+	url = git@github.com:ktychan/applmath1201-webwork.git

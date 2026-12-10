@@ -2,13 +2,13 @@
 \documentclass[../main.tex]{subfiles}
 \begin{document} \section{The law of total probability and independence}
 
-The law of total probability mathematically takes advantage \hlwarn{Edited: ``takes advantages of'' \(\to\) ``takes advantage of''} of mutually exclusive and exhaustive events to \hlmain{relate} probabilities.
+The law of total probability mathematically takes advantage of mutually exclusive and exhaustive events to \hlmain{relate} probabilities.
 
-First, let's express \(\mathbb{P}(E \cap F)\) in terms of \(\mathbb{P}(E \mid F)\).
+First, let's express \(P\left(E \cap F\right)\) in terms of \(P\left(E \mid F\right)\).
 
 \blanks{10}
 
-If we divide the sample space into mutually exclusive and exhaustive events \(F_{1}\) and \(F_{2}\) and try to compute \(\mathbb{P}(E)\), then we should get ...
+If we divide the sample space into mutually exclusive and exhaustive events \(F_{1}\) and \(F_{2}\) and try to compute \(P\left(E\right)\), then we should get ...
 
 \blanks{20}
 
@@ -18,22 +18,22 @@ In the abstract, we have ...
 
 \clearpage
 
-If we divide the sample space into mutually exclusive and exhaustive events \(F_{1}, F_{2}, F_{3}\) and try to compute \(\mathbb{P}(E)\), then we should get ...
+If we divide the sample space into mutually exclusive and exhaustive events \(F_{1}, F_{2}, F_{3}\) and try to compute \(P\left(E\right)\), then we should get ...
 
 \blanks{10}
 
-\faStar{} The law of total probability is the above pattern in full generality. Suppose \(F_{1}, \ldots, F_{n}\) are mutually exclusive and exhaustive events in a sample space \(\Omega\). The \hlmain{law of total probability} is a way to express \(\mathbb{P}(E)\) as ...
+\faStar{} The law of total probability is the above pattern in full generality. Suppose \(F_{1}, \ldots, F_{n}\) are mutually exclusive and exhaustive events in a sample space \(\Omega\). The \hlmain{law of total probability} is a way to express \(P\left(E\right)\) as ...
 
 \blanks{10}
 
 \begin{example}
   Suppose we have a bag of red, green and blue cubes and spheres with the following probability data.  
   \[
-    \mathbb{P}(\text{red}) = 30\%, \quad
-    \mathbb{P}(\text{green}) = 60\%, \quad
-    \mathbb{P}(\text{blue}) = 10\%,\quad
-    \mathbb{P}(\text{red cubes}) = 5\%,\quad
-    \mathbb{P}(\text{cube} \mid \text{blue}) = 8\%.
+    P\left(\text{red}\right) = 30\%, \quad
+    P\left(\text{green}\right) = 60\%, \quad
+    P\left(\text{blue}\right) = 10\%,\quad
+    P\left(\text{red cubes}\right) = 5\%,\quad
+    P\left(\text{cube} \mid \text{blue}\right) = 8\%.
   \]
   What is the probability that a randomly chosen object is a green cube?
 
@@ -48,9 +48,9 @@ Now we turn to independence. Intuitively, two events are independent if the occu
 \begin{definition}[independent events]
   Two events \(E,F\) in a common sample space are said to be \hlmain{independent} if 
   \begin{equation} \label{eq:probability-independence}
-    \mathbb{P}(E \mid F) = \mathbb{P}(E)
+    P\left(E \mid F\right) = P\left(E\right)
     \quad\text{or, equivalently,}\quad
-    \mathbb{P}(E \cap F) = \mathbb{P}(E) \mathbb{P}(F).
+    P\left(E \cap F\right) = P\left(E\right) P\left(F\right).
   \end{equation}
 \end{definition}
 
@@ -59,7 +59,7 @@ To help you understand these equivalent definitions, we deduce them from each ot
 \blanks{15}
 
 \begin{example}
-  Let \(E, F\) be events in a common sample space. Let \(\mathbb{P}(E) = 0.3\), \(\mathbb{P}(F) = 0.2\) and \(\mathbb{P}(E \cap F) = 0.06\). \hlwarn{Edited: ``\(\mathbb{P}(B)\)'' \(\to\) ``\(\mathbb{P}(F)\)'' and ``\(\mathbb{P}(A \cap B)\)'' \(\to\) ``\(\mathbb{P}(E \cap F)\)'' to match the events \(E,F\)} \hlwarn{FIXME: verify this math/content correction} Determine if \(E,F\) are independent.
+  Let \(E, F\) be events in a common sample space. Let \(P\left(E\right) = 0.3\), \(P\left(F\right) = 0.2\) and \(P\left(E \cap F\right) = 0.06\). Determine if \(E,F\) are independent.
 
   \blanks*
 \end{example}
@@ -78,7 +78,7 @@ To help you understand these equivalent definitions, we deduce them from each ot
 \end{exercise}
 
 \begin{exercise} 
-  Let \(E,F\) be two events in a sample space \(\Omega\). If \(E,F\) are independent events and \(\mathbb{P}(E) > 0\), does that imply \(E\) and \(F\) are mutually exclusive?
+  Let \(E,F\) be two events in a sample space \(\Omega\). If \(E,F\) are independent events and \(P\left(E\right) > 0\), does that imply \(E\) and \(F\) are mutually exclusive?
 
   \blanks{10} 
 \end{exercise}

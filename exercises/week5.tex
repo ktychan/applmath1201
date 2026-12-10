@@ -110,31 +110,31 @@
 
     Using the formula, we get
     \[
-      y(t) = t^{2} \int t^{-2} t \;dt = t^{2} \int \frac{1}{t} \;dt = t^{2}\left( \ln(t) + C \right).
+      y(t) = t^{2} \int t^{-2} t \;dt = t^{2} \int \frac{1}{t} \;dt = t^{2}\left( \ln\left(t\right) + C \right).
     \]
-    Since \(t > 0\), we don't need take absolute values inside \(\ln(\ldots)\).
+    Since \(t > 0\), we don't need take absolute values inside \(\ln\left(\ldots\right)\).
   \end{solution}
 \end{exercise}
 
 \begin{exercise}
-  Solve the initial-value problem \(t u'(t) + u(t) = \frac{\ln(t)}{t}\) and \(u(1) = 0\).
+  Solve the initial-value problem \(t u'(t) + u(t) = \frac{\ln\left(t\right)}{t}\) and \(u(1) = 0\).
 
   \begin{solution}
     We have a linear, first-order DE but not in standard form. Rewrite it to get
     \[
-      u'(t) + \frac{1}{t} u(t) = \frac{\ln(t)}{t^{2}}.
+      u'(t) + \frac{1}{t} u(t) = \frac{\ln\left(t\right)}{t^{2}}.
     \]
 
     The integrating factor is \(v(t) = e^{\int \frac{1}{t} \;dt} = e^{\ln|t|} = |t|\).  We need to deal with the absolute values.
 
     If \(t > 0\), then \(v(t) = |t| = t\) and 
     \[
-      u(t) = \frac{1}{t} \int t \frac{\ln(t)}{t^{2}} \;dt = \frac{1}{t} \int \frac{\ln(t)}{t} \;dt = \frac{1}{t}\left( \frac{\left( \ln(t) \right)^{2}}{2} + C \right).
+      u(t) = \frac{1}{t} \int t \frac{\ln\left(t\right)}{t^{2}} \;dt = \frac{1}{t} \int \frac{\ln\left(t\right)}{t} \;dt = \frac{1}{t}\left( \frac{\left( \ln\left(t\right) \right)^{2}}{2} + C \right).
     \]
 
     If \(t < 0\), then \(v(t) = |t| = -t\) and
     \[
-      u(t) = \frac{1}{-t} \int -t \frac{\ln(t)}{t^{2}} \;dt = \frac{1}{t} \int \frac{\ln(t)}{t} \;dt = \frac{1}{-t}\left( \frac{\left( \ln(-t) \right)^{2}}{2} + C \right).
+      u(t) = \frac{1}{-t} \int -t \frac{\ln\left(t\right)}{t^{2}} \;dt = \frac{1}{t} \int \frac{\ln\left(t\right)}{t} \;dt = \frac{1}{-t}\left( \frac{\left( \ln\left(-t\right) \right)^{2}}{2} + C \right).
     \]
 
     The two solutions can be combined into just 
@@ -147,7 +147,7 @@
       u(t) = \frac{\left( \ln|t| \right)^{2}}{2|t|}, \text{ for } t \ne 0.
     \]
 
-    \hlwarn{Correction: because \(\ln(t)\) appears in the equation, the domain is really \(t > 0\), so the \(t<0\) branch does not apply here. (In that branch, the middle factor \(\frac{1}{t}\) should read \(\frac{1}{-t}\).) For \(t>0\) the boxed answer \(u(t) = \frac{(\ln t)^{2}}{2t}\) is correct.}
+    \hlwarn{Correction: because \(\ln\left(t\right)\) appears in the equation, the domain is really \(t > 0\), so the \(t<0\) branch does not apply here. (In that branch, the middle factor \(\frac{1}{t}\) should read \(\frac{1}{-t}\).) For \(t>0\) the boxed answer \(u(t) = \frac{(\ln t)^{2}}{2t}\) is correct.}
   \end{solution}
 \end{exercise}
 
@@ -208,29 +208,29 @@
 \end{exercise}
 
 \begin{exercise}
-  Solve the initial-value problem \(y'(t) + \frac{2}{t} y(t) = (t y(t))^{2} \sin(t)\) and \(y(\pi) = 1\).
+  Solve the initial-value problem \(y'(t) + \frac{2}{t} y(t) = (t y(t))^{2} \sin\left(t\right)\) and \(y(\pi) = 1\).
 
   \begin{solution}
     Rewrite the Bernoulli DE in the standard form
     \[
-      y'(t) + \frac{2}{t} y(t) = t^{2} \sin(t) \left( y(t) \right)^{2}.
+      y'(t) + \frac{2}{t} y(t) = t^{2} \sin\left(t\right) \left( y(t) \right)^{2}.
     \]
 
     Substitute \(u = y^{1-2}\) to get
     \[
-      u'(t) - \frac{2}{t} u(t) = -t^{2}\sin(t).
+      u'(t) - \frac{2}{t} u(t) = -t^{2}\sin\left(t\right).
     \]
 
     The integrating factor is \(v(t) = e^{\int -\frac{2}{t} \;dt} = t^{-2}\). We solve the linear, first-order DE to get
     \[
-      u(t) = t^{2} \int -\sin(t) \;dt = t^{2}(\cos(t) + C).
+      u(t) = t^{2} \int -\sin\left(t\right) \;dt = t^{2}(\cos\left(t\right) + C).
     \]
 
-    Using the initial condition \(u(\pi) = 1\) to get \(C = 1 + \frac{1}{\pi^{2}}\) and \(u(t) = t^{2}\left( \cos(t) + 1 + \frac{1}{\pi^{2}} \right)\).
+    Using the initial condition \(u(\pi) = 1\) to get \(C = 1 + \frac{1}{\pi^{2}}\) and \(u(t) = t^{2}\left( \cos\left(t\right) + 1 + \frac{1}{\pi^{2}} \right)\).
 
     Recover the original solution to get
     \[
-      y(t) = \left( t^{2}\left( \cos(t) + 1 + \frac{1}{\pi^{2}} \right) \right)^{-1}.
+      y(t) = \left( t^{2}\left( \cos\left(t\right) + 1 + \frac{1}{\pi^{2}} \right) \right)^{-1}.
     \]
   \end{solution}
 \end{exercise}

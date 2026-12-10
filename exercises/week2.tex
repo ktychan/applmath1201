@@ -62,7 +62,7 @@
       \begin{solution}
         The solution to the given recurrence is \(u_{t} = u_{0} \cdot \left(\frac{1}{2}\right)^{t}\).  Its long term behaviour is 
         \[
-          \lim_{t \to \infty} u_{t} = \lim_{t \to \infty} u_{0} \cdot \left( \frac{1}{2} \right)^{t}  = u_{0} \lim_{t \to \infty} e^{\ln(1/2)t} = u_{0} \lim_{t \to \infty} e^{(\text{negative constant}) t} = 0.
+          \lim_{t \to \infty} u_{t} = \lim_{t \to \infty} u_{0} \cdot \left( \frac{1}{2} \right)^{t}  = u_{0} \lim_{t \to \infty} e^{\ln\left(1/2\right)t} = u_{0} \lim_{t \to \infty} e^{(\text{negative constant}) t} = 0.
         \]
         It means that \(u_{t}\) will \emph{decrease} to \(0\) as \(t\) increases.  
       \end{solution}
@@ -72,7 +72,7 @@
       \begin{solution}
         The solution to the given recurrence is \(u_{t} = u_{0} \cdot \left(\frac{3}{4}\right)^{t}\).  Its long term behaviour is 
         \[
-          \lim_{t \to \infty} u_{t} = \lim_{t \to \infty} u_{0} \cdot \left( \frac{3}{4} \right)^{t}  = u_{0} \lim_{t \to \infty} e^{\ln(3/4)t} = \lim_{t \to \infty} e^{(\text{negative constant}) t} = 0.
+          \lim_{t \to \infty} u_{t} = \lim_{t \to \infty} u_{0} \cdot \left( \frac{3}{4} \right)^{t}  = u_{0} \lim_{t \to \infty} e^{\ln\left(3/4\right)t} = \lim_{t \to \infty} e^{(\text{negative constant}) t} = 0.
         \]
         It means that \(u_{t}\) will \emph{increase} (from the negative initial condition \(u_{0}\)) to \(0\) as \(t\) increases.
         If \(u_{t}\) models a physical quantity, say pressure, then it could be more convenient (depending on the application and/or the scientific culture) to say that the \emph{magnitude} of \(u_{t}\) \emph{decreases} to \(0\) as \(t\) tends to infinity.
@@ -83,7 +83,7 @@
       \begin{solution}
         The solution to the given recurrence is \(u_{t} = - \left(\sqrt{2} \right)^{t}\).  Its long term behaviour is 
         \[
-          \lim_{t \to \infty} u_{t} = \lim_{t \to \infty} -\left( \sqrt{2} \right)^{t} = - \lim_{t \to \infty} e^{\ln(\sqrt{2})t} = -\lim_{t \to \infty} e^{(\text{positive constant}) t} = -\infty.
+          \lim_{t \to \infty} u_{t} = \lim_{t \to \infty} -\left( \sqrt{2} \right)^{t} = - \lim_{t \to \infty} e^{\ln\left(\sqrt{2}\right)t} = -\lim_{t \to \infty} e^{(\text{positive constant}) t} = -\infty.
         \]
         It means that \(u_{t}\) will decrease to \(-\infty\) as \(t\) increases.
       \end{solution}
@@ -327,13 +327,13 @@
       m_{n} = 10 \left( \frac{1}{2} \right)^{n}, \text{ for } n \ge 1.
     \]
 
-    The question translates to solving for \(n\) given \(m_{n} = 0.1\), which means we are going to solve for \(n\) given \(10 \left( \frac{1}{2} \right)^{n} = 0.1\).  A little bit of Calc~1000A manipulation later, we get \(n = \log_{2}(100) \approx 6.643\).
+    The question translates to solving for \(n\) given \(m_{n} = 0.1\), which means we are going to solve for \(n\) given \(10 \left( \frac{1}{2} \right)^{n} = 0.1\).  A little bit of Calc~1000A manipulation later, we get \(n = \log_{2}\left(100\right) \approx 6.643\).
 
     In conclusion, the substance will decay to \(0.1\) gram in \(6.643\) half-lives. 
 
     If using half-life as a unit sounds unfamiliar (or maybe your scientific community wants everything expressed in years), then we do a little unit conversion using that \(1\) half-life is \(300\) years.  In conclusion, the substance will decay to \(0.1\) gram in
     \[
-      t = 300 \; \frac{\text{years}}{\text{half-life}} \times \log_{2}(100)\; \text{half-lives} \approx 1993 \text{ years}.
+      t = 300 \; \frac{\text{years}}{\text{half-life}} \times \log_{2}\left(100\right)\; \text{half-lives} \approx 1993 \text{ years}.
     \]
 
   \end{solution}
@@ -352,7 +352,7 @@
 
     The given information translates to \(C_{n} = 5\) with an unknown \(n\).  We get an equation \(5 = 7 \left( \frac{1}{2} \right)^{n}\). In conclusion, we solve for \(n\) to get
     \[
-      n = \log_{2}(7/5) \text{ half-life} = 5730 \times \log_{2}(7/5) \text{ years}. 
+      n = \log_{2}\left(7/5\right) \text{ half-life} = 5730 \times \log_{2}\left(7/5\right) \text{ years}. 
     \]
 
     This is roughly \(0.4854\) half-life or, equivalently, \(2,781.5\) years.

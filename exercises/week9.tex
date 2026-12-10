@@ -6,7 +6,7 @@
 \section{Week 9 practice problems}
 
 \begin{exercise}
-  Suppose \(E\) and \(F\) are events in a sample space and \(\mathbb{P}(E) = 0.4\) and \(\mathbb{F} = 0.6\). Which statements are true?
+  Suppose \(E\) and \(F\) are events in a sample space and \(P\left(E\right) = 0.4\) and \(\mathbb{F} = 0.6\). Which statements are true?
 
   \begin{enumerate}
     \item \(E\) and \(F\) are mutually exclusive.
@@ -45,13 +45,13 @@
       \item Sketch its PMF.
       \item Write down its cumulative distribution function \(F(x)\).
       \item Sketch its CDF.
-      \item Calculate \(\mathbb{P}(3 < X \le 5)\).
-      \item Calculate \(\mathbb{P}(2 \le X < 9)\).
-      \item Calculate \(\mathbb{P}(4 \le X \le 6)\).
-      \item Calculate \(\mathbb{P}(X \le 6)\).
-      \item Calculate \(\mathbb{P}(X < 3)\).
-      \item Calculate \(\mathbb{P}(X \ge 4)\).
-      \item Calculate \(\mathbb{P}(X \ge 4)\).
+      \item Calculate \(P\left(3 < X \le 5\right)\).
+      \item Calculate \(P\left(2 \le X < 9\right)\).
+      \item Calculate \(P\left(4 \le X \le 6\right)\).
+      \item Calculate \(P\left(X \le 6\right)\).
+      \item Calculate \(P\left(X < 3\right)\).
+      \item Calculate \(P\left(X \ge 4\right)\).
+      \item Calculate \(P\left(X \ge 4\right)\).
       \item Calculate its expectation, variance and standard deviation.
     \end{enumerate}
   \end{multicols}
@@ -140,15 +140,15 @@
           \end{axis}
         \end{tikzpicture}
 
-      \item \(\mathbb{P}(3   < X \le 5) = f(4) + f(5) = 0.3\)
-      \item \(\mathbb{P}(2 \le X \le 9) = f(2) + f(3) + \cdots + f(9) = 1 - f(1) = 0.95\).
-        \hlwarn{Correction: the question asks for \(\mathbb{P}(2 \le X < 9)\), which excludes \(X=9\). The answer is \(1 - f(1) - f(9) = 0.85\).}
-      \item \(\mathbb{P}(4 \le X \le 6) = f(4) + f(5) + f(6) = 0.45\).
-      \item \(\mathbb{P}(X \le 6) = F(6) = 0.75\).
-      \item \(\mathbb{P}(X < 6) = \mathbb{P}(X \le 5) = F(5) = 0.10\).
-        \hlwarn{Correction: the question asks for \(\mathbb{P}(X < 3) = \mathbb{P}(X \le 2) = F(2) = 0.15\). (As written, note also \(F(5) = 0.60\), not \(0.10\).)}
-      \item \(\mathbb{P}(X \ge 4) = 1 - \mathbb{P}(X \le 3) = 1 - F(3) = 0.7\).
-      \item \(\mathbb{P}(X \ge 4) = 1 - \mathbb{P}(X \le 3) = 1 - F(3) = 0.7\).
+      \item \(P\left(3   < X \le 5\right) = f(4) + f(5) = 0.3\)
+      \item \(P\left(2 \le X \le 9\right) = f(2) + f(3) + \cdots + f(9) = 1 - f(1) = 0.95\).
+        \hlwarn{Correction: the question asks for \(P\left(2 \le X < 9\right)\), which excludes \(X=9\). The answer is \(1 - f(1) - f(9) = 0.85\).}
+      \item \(P\left(4 \le X \le 6\right) = f(4) + f(5) + f(6) = 0.45\).
+      \item \(P\left(X \le 6\right) = F(6) = 0.75\).
+      \item \(P\left(X < 6\right) = P\left(X \le 5\right) = F(5) = 0.10\).
+        \hlwarn{Correction: the question asks for \(P\left(X < 3\right) = P\left(X \le 2\right) = F(2) = 0.15\). (As written, note also \(F(5) = 0.60\), not \(0.10\).)}
+      \item \(P\left(X \ge 4\right) = 1 - P\left(X \le 3\right) = 1 - F(3) = 0.7\).
+      \item \(P\left(X \ge 4\right) = 1 - P\left(X \le 3\right) = 1 - F(3) = 0.7\).
       \item We can just apply the relevant formulas.
         \[
           \mu = E(X) = \sum_{x=1}^{9} x f(i) = 4.95, \qquad
@@ -183,13 +183,13 @@
       \item Sketch its CDF.
       \item Write down its probability mass function function \(F(x)\).
       \item Sketch its PMF.
-      \item Calculate \(\mathbb{P}(3 < X \le 5)\).
-      \item Calculate \(\mathbb{P}(2 \le X < 9)\).
-      \item Calculate \(\mathbb{P}(4 \le X \le 6)\).
-      \item Calculate \(\mathbb{P}(X \le 6)\).
-      \item Calculate \(\mathbb{P}(X < 3)\).
-      \item Calculate \(\mathbb{P}(X > 5)\).
-      \item Calculate \(\mathbb{P}(X \ge -2)\).
+      \item Calculate \(P\left(3 < X \le 5\right)\).
+      \item Calculate \(P\left(2 \le X < 9\right)\).
+      \item Calculate \(P\left(4 \le X \le 6\right)\).
+      \item Calculate \(P\left(X \le 6\right)\).
+      \item Calculate \(P\left(X < 3\right)\).
+      \item Calculate \(P\left(X > 5\right)\).
+      \item Calculate \(P\left(X \ge -2\right)\).
       \item Calculate its expectation, variance and standard deviation.
     \end{enumerate}
   \end{multicols}
@@ -278,13 +278,13 @@
           \end{axis}
         \end{tikzpicture}
 
-      \item \(\mathbb{P}(3   < X \le 5) = F(4) - F(2) = 0.85 - 0.72 = 0.13\)
-      \item \(\mathbb{P}(2 \le X <   9) = F(7) - F(1) = 0.93 - 0.61 = 0.32\)
-      \item \(\mathbb{P}(4 \le X \le 6) = f(4) = 0.13\)
-      \item \(\mathbb{P}(X \le 6) = F(6) = 0.85\)
-      \item \(\mathbb{P}(X < 3) = F(3) = 0.72\)
-      \item \(\mathbb{P}(X > 5) = 1 - F(4) = 0.15\)
-      \item \(\mathbb{P}(X \ge -2) = 1 - F(-3) = 0.82\)
+      \item \(P\left(3   < X \le 5\right) = F(4) - F(2) = 0.85 - 0.72 = 0.13\)
+      \item \(P\left(2 \le X <   9\right) = F(7) - F(1) = 0.93 - 0.61 = 0.32\)
+      \item \(P\left(4 \le X \le 6\right) = f(4) = 0.13\)
+      \item \(P\left(X \le 6\right) = F(6) = 0.85\)
+      \item \(P\left(X < 3\right) = F(3) = 0.72\)
+      \item \(P\left(X > 5\right) = 1 - F(4) = 0.15\)
+      \item \(P\left(X \ge -2\right) = 1 - F(-3) = 0.82\)
       \item Apply the relevant formulas
         \[
           \mu = E(X) = 1.28, 
@@ -298,7 +298,7 @@
 \end{exercise}
 
 \begin{exercise}
-  Sketch the PMF for the given discrete random variable \(X\).  Estimate \(\mathbb{P}(-3 < X \le 8)\) and \(\mathbb{P}(X = -1)\).  Without any calculations, estimate its expectation.
+  Sketch the PMF for the given discrete random variable \(X\).  Estimate \(P\left(-3 < X \le 8\right)\) and \(P\left(X = -1\right)\).  Without any calculations, estimate its expectation.
   \begin{center}
     \begin{tikzpicture}
       \begin{axis}[grid=major, title={CDF}, xmin=-5, xmax=12, ytick={0,0.2,0.4,0.6,0.8,1}, ymin=-0.1, ymax=1.1]
@@ -354,7 +354,7 @@
   \end{center}
 
   \begin{solution}
-    Note that \(\mathbb{P}(-3 < X \le 8) = \mathbb{P}(-1 \le X \le 5)\), which is roughly \(0.7\). From the PMF graph, we see that \(\mathbb{P}(X = -1)\) is roughly \(0.2\).
+    Note that \(P\left(-3 < X \le 8\right) = P\left(-1 \le X \le 5\right)\), which is roughly \(0.7\). From the PMF graph, we see that \(P\left(X = -1\right)\) is roughly \(0.2\).
 
     \begin{tikzpicture}
       \begin{axis}[grid=major, xmin=-5, xmax=12, ymin=0, ymax=1, title={PMF}]
@@ -391,10 +391,10 @@
   \end{enumerate}
 
   \begin{solution}
-    Recall that the CDF is defined by \(F(x) = \mathbb{P}(X \le x)\).
+    Recall that the CDF is defined by \(F(x) = P\left(X \le x\right)\).
 
     \begin{enumerate}
-      \item Note that by definition \(\mathbb{P}(X \le x) = \int_{-\infty}^{x} f(x) \;dx\). Therefore, we calculate
+      \item Note that by definition \(P\left(X \le x\right) = \int_{-\infty}^{x} f(x) \;dx\). Therefore, we calculate
         \[
           F(x) = \int_{2}^{x} \frac{2}{9}(t - 2) \;dt = \left[ \frac{2}{9}\left( \frac{x^{2}}{2} - 2x \right) \right]_{2}^{x} = \frac{1}{9}(x - 2)^{2}.
         \]
@@ -433,7 +433,7 @@
 
   \begin{enumerate}
     \item Find its cumulative distribution function.
-    \item Calculate \(\mathbb{P}(1/2 \le X < 5.5)\).
+    \item Calculate \(P\left(1/2 \le X < 5.5\right)\).
     \item Calculate its expectation, variance and standard deviation.
   \end{enumerate}
 
@@ -441,7 +441,7 @@
     This is all about the definitions of PDF and CDF.
 
     \begin{itemize}
-      \item By definition \(F(x) = \mathbb{P}(X \le x) = \int_{-\infty}^{x} f(x) \;dx\).  
+      \item By definition \(F(x) = P\left(X \le x\right) = \int_{-\infty}^{x} f(x) \;dx\).  
         \begin{itemize}
           \item If \(0 \le x \le 1\), then we have
             \[

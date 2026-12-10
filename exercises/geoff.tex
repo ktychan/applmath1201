@@ -53,9 +53,9 @@ These exercises are contributed by Dr. Geoff Wild who taught the course a few ye
           \item $u'(t) = u(t)$
           \item $u''(t) = 1$
           \item $u'(t) = t\,u(t)$
-          \item $u''(t) = u'(t) + \sin t$
-          \item $y'(x) = \sin y(x)$
-          \item $y'(x) = \sin x + y(x)$
+          \item $u''(t) = u'(t) + \sin\left(t\right)$
+          \item $y'(x) = \sin\left(y(x)\right)$
+          \item $y'(x) = \sin\left(x\right) + y(x)$
           \item $x''' = e^{x'} + x$
           \item $v'' - 2\, v' + v = 0$
         \end{enumerate}
@@ -94,7 +94,7 @@ These exercises are contributed by Dr. Geoff Wild who taught the course a few ye
           \item $u(t) = e^{2\, t}$
           \item $u(t) = e^{-t^2/2} + 1$
           \item $u(t) = \frac{t}{2} + \frac{2}{t}$
-          \item $y(x) = \dfrac{\sin x - \cos x}{x}$ 
+          \item $y(x) = \dfrac{\sin\left(x\right) - \cos\left(x\right)}{x}$ 
         \end{enumerate}
       \item A linear combination of the functions $u_1(t)$ and $u_2(t)$ is expressed as, $a\, u_1(t) + b\, u_2(t)$, where $a$ and $b$ are constants. Show that if $u_1(t)$ and $u_2(t)$  both satisfy the same $n$th-order linear homogeneous differential equation then any linear combination of these functions does as well.
       \item An affine linear combination of the functions $u_1(t)$ and $u_2(t)$ is expressed as, $a\, u_1(t) + (1-a)\, u_2(t)$, where $a$ is a constant. Show that if $u_1(t)$ and $u_2(t)$  both satisfy the same $n$th-order linear  differential equation (homogeneous or inhomogeneous) then any affine linear combination of these functions does as well. 
@@ -125,7 +125,7 @@ These exercises are contributed by Dr. Geoff Wild who taught the course a few ye
           \begin{enumerate}
             \item $u'(t) + u(t) = 1$
             \item $u'(t) + tu(t) = 0$
-            \item $u'(t) - u(t) = \sin t$
+            \item $u'(t) - u(t) = \sin\left(t\right)$
             \item $y'(x) = y(x)^2$
           \end{enumerate}
         \end{minipage}
@@ -162,7 +162,7 @@ These exercises are contributed by Dr. Geoff Wild who taught the course a few ye
         \end{equation}
         where $V$ is the rate at which the reaction proceeds when substrate is plentiful, and $K \ll 1$ is the {\it Michaelis constant} which is related to the availability of free enzyme in solution. It can be shown that $u(t)$ satisfies
         \begin{equation}\label{eq:soln}
-          K \ln u(t) + u(t) = -V\, t + 1.
+          K \ln\left(u(t)\right) + u(t) = -V\, t + 1.
         \end{equation}
         Set $K=0.1$ and $V=2$ and solve the initial value problem in \eqref{eq:ivp} on $(0,1]$ using Euler's method with $S=4$. What challenges do you encounter? What can you do to overcome those challenges? Implement your strategy and develop a revised answer. Compare your revised answer to the exact solution in equation \eqref{eq:soln} using a plot.  
     \end{enumerate}
@@ -461,21 +461,21 @@ These exercises are contributed by Dr. Geoff Wild who taught the course a few ye
       \item Let $X(t) = i$ refer to the event that an allele, found in a current population of bees, originated from one carried by a sex-$i$ individual $t$ generations ago ($i=1$ for male; $i=2$ for female). As discussed in Chapter 1,
         \[
           \begin{array}{lcl}
-            \mathbb{P}(X(t+1) = 1) 
+            P\left(X(t+1) = 1\right) 
                         &=& 
-                        0 \cdot \mathbb{P}(X(t)=1) 
+                        0 \cdot P\left(X(t)=1\right) 
                         +
-                        \frac{1}{2} \cdot \mathbb{P}(X(t)=2)
+                        \frac{1}{2} \cdot P\left(X(t)=2\right)
                         \\
-                        \mathbb{P}(X(t+1) = 2)
+                        P\left(X(t+1) = 2\right)
                         &=&
-                        1 \cdot \mathbb{P}(X(t) = 1)
+                        1 \cdot P\left(X(t) = 1\right)
                         +
-                        \frac{1}{2}\cdot \mathbb{P}(X(t) = 2)
+                        \frac{1}{2}\cdot P\left(X(t) = 2\right)
           \end{array}
         \]
         Express this system of equations as the result of a matrix-vector multiplication. Use Perron's theorem to explain why, if we go far enough back in time, an allele is twice as likely to have originated from a female. How does this relate to the conclusion we arrived at in Chapter 1?
-      \item Suppose that we observe a bird at regular, one-minute time intervals. During any one of these time periods we find that the bird is either foraging, preening, or resting. Let $X(t)$ be a random variable such that $X(t) = 1$ if the bird is foraging during time period $t$, $X(t) = 2$ if the bird is preening during time period $t$, and $X(t)=3$ if the bird is resting during time period $t$. In addition, let $p_{i|j}$ denote $\mathbb{P}( X(t+1) = i \, |\, X(t) = j )$. If our observations suggest that 
+      \item Suppose that we observe a bird at regular, one-minute time intervals. During any one of these time periods we find that the bird is either foraging, preening, or resting. Let $X(t)$ be a random variable such that $X(t) = 1$ if the bird is foraging during time period $t$, $X(t) = 2$ if the bird is preening during time period $t$, and $X(t)=3$ if the bird is resting during time period $t$. In addition, let $p_{i|j}$ denote $P\left( X(t+1) = i \, |\, X(t) = j \right)$. If our observations suggest that 
         \[
           p_{i|1} = 
           \begin{cases}

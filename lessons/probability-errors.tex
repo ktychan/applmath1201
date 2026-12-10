@@ -11,23 +11,23 @@ Everyday science uses tests to make predictions. However, tests can be wrong. It
   \begin{itemize}
     \item \textbf{negative} given the condition is \textbf{not present}, then the result is a \hlmain{true negative}.
       \[
-      \text{specificity} = \mathbb{P}(\text{true negatives}) = 
-      \mathbb{P}(\text{negative} \mid \text{not present})
+      \text{specificity} = P\left(\text{true negatives}\right) = 
+      P\left(\text{negative} \mid \text{not present}\right)
       \]
     \item \textbf{positive} given the condition is \textbf{not present}, then the result is a \hlmain{false positive}, and the test admits a \hlmain{type-I error}.
       \[
-      \mathbb{P}(\text{type-I errors}) = \mathbb{P}(\text{false positives}) = 
-      \mathbb{P}(\text{positive} \mid \text{not present})
+      P\left(\text{type-I errors}\right) = P\left(\text{false positives}\right) = 
+      P\left(\text{positive} \mid \text{not present}\right)
       \]
     \item \textbf{positive} given the condition is \textbf{present}, then the result is a \hlmain{true positive}.
       \[
-      \text{sensitivity} = \mathbb{P}(\text{true positives}) = 
-      \mathbb{P}(\text{positive} \mid \text{present})
+      \text{sensitivity} = P\left(\text{true positives}\right) = 
+      P\left(\text{positive} \mid \text{present}\right)
       \]
     \item \textbf{negative} given the condition is \textbf{present}, then the result is a \hlmain{false negative}, and the test admits a \hlmain{type-II error}.
       \[
-      \mathbb{P}(\text{type-II errors}) = \mathbb{P}(\text{false negatives}) = 
-      \mathbb{P}(\text{negative} \mid \text{present})
+      P\left(\text{type-II errors}\right) = P\left(\text{false negatives}\right) = 
+      P\left(\text{negative} \mid \text{present}\right)
       \]
   \end{itemize}
 
@@ -57,10 +57,10 @@ Let's summarize. The four probabilities in Definition~\ref{def:errors} come in p
 \bigskip
 \begin{minipage}{3.5in}
   \begin{align*}
-    \mathbb{P}(\text{true positives}) + \mathbb{P}(\text{true negatives}) &= 1 \\[3ex]
-    \mathbb{P}(\text{true positives}) + \mathbb{P}(\text{false negatives}) &= 1 \\[3ex]
-    \mathbb{P}(\text{false positives}) + \mathbb{P}(\text{true negatives}) &= 1 \\[3ex]
-    \mathbb{P}(\text{false positives}) + \mathbb{P}(\text{false negatives}) &= 1
+    P\left(\text{true positives}\right) + P\left(\text{true negatives}\right) &= 1 \\[3ex]
+    P\left(\text{true positives}\right) + P\left(\text{false negatives}\right) &= 1 \\[3ex]
+    P\left(\text{false positives}\right) + P\left(\text{true negatives}\right) &= 1 \\[3ex]
+    P\left(\text{false positives}\right) + P\left(\text{false negatives}\right) &= 1
   \end{align*}
 \end{minipage}
 \begin{minipage}{3.5in}
@@ -140,7 +140,7 @@ Let's summarize. The four probabilities in Definition~\ref{def:errors} come in p
   \begin{enumerate}
     \item What is the expected number of people who have the disease in this population? How many true positives are expected?
       
-    \item In the same population, how many \hlwarn{Edited: ``how may'' \(\to\) ``how many''} false positives are expected?
+    \item In the same population, how many false positives are expected?
 
     \item An individual in this population is tested for this disease and the test comes back positive. Explain in words whether it is more likely that the individual has the disease or that the test is wrong?
   \end{enumerate}
@@ -149,7 +149,7 @@ Let's summarize. The four probabilities in Definition~\ref{def:errors} come in p
 \end{exercise}
 % How can we figure out the sensitivity and specificity of a test? We appeal to the \emph{weak law of large numbers} which says that, under suitable\footnote{We are not required to know what assumptions count as suitable.} assumptions, we can estimate the probability of an event using repeated trials as follows
 % \[
-%   \mathbb{P}(E) \approx \frac{\text{number of times \(E\) occurs}}{\text{number of repetitions}}.
+%   P(E) \approx \frac{\text{number of times \(E\) occurs}}{\text{number of repetitions}}.
 % \]
 % Note that the event \(E\) on the right-hand side should be interpreted as an \emph{instance} of that event. 
 %

@@ -15,7 +15,7 @@ From above, we distill an abstract property \hlmain{\((\text{operation}) \; (\te
   \end{equation}
   are called \hlmain{an eigenvector \(\vec{v}\) with corresponding eigenvalue \(\lambda\)}.
 
-  Note that a vector is non-zero if \emph{at least} one of its components is not zero. \hlwarn{Edited: ``that vector is'' \(\to\) ``that a vector is'' (both occurrences in this section)}
+  Note that a vector is non-zero if \emph{at least} one of its components is not zero.
 \end{definition}
 
 \begin{example}[how to test for eigenvectors]
@@ -28,7 +28,7 @@ From above, we distill an abstract property \hlmain{\((\text{operation}) \; (\te
 \begin{method}[finding eigenvalue] \label{method:eigenvalues}
   The eigenvalues \(\lambda\) for a given matrix \(A\) are the roots of its characteristic polynomial
   \begin{equation} \label{eq:char-poly}
-    \det(A - \lambda I_{n}) = 0
+    \det\left(A - \lambda I_{n}\right) = 0
   \end{equation}
 
   Solve for \(\lambda\) using the quadratic formula. Note that \(\lambda\) could be real or complex.
@@ -46,7 +46,7 @@ From above, we distill an abstract property \hlmain{\((\text{operation}) \; (\te
   \blanks{20}
 \end{example}
 
-{\footnotesize \faExclamationTriangle{} A useful quick sanity check. The quadratic formula has a \(\pm\) in front of the square root. Therefore, if \(\alpha + \beta i\) is an eigenvalue for a matrix \(A\), then the other eigenvalue must be \(\alpha - \beta i\) assuming \(\alpha,\beta\) are real numbers.  In other words, complex eigenvalues always \hlmain{come in pairs} \(\alpha \pm \beta i\) for \(2 \times 2\) matrices.} \hlwarn{Edited: ``matricies'' \(\to\) ``matrices'' (both occurrences in this section)}
+{\footnotesize \faExclamationTriangle{} A useful quick sanity check. The quadratic formula has a \(\pm\) in front of the square root. Therefore, if \(\alpha + \beta i\) is an eigenvalue for a matrix \(A\), then the other eigenvalue must be \(\alpha - \beta i\) assuming \(\alpha,\beta\) are real numbers.  In other words, complex eigenvalues always \hlmain{come in pairs} \(\alpha \pm \beta i\) for \(2 \times 2\) matrices.}
 \clearpage
 
 \begin{method}[finding eigenvectors] \label{method:eigenvectors}

@@ -213,7 +213,7 @@ Here are some exercises for scientific computing.
 \begin{computing}
   Plot the log-log transformation of \(w = 0.006 \ell^{3}\) on the domain \([e^{0}, e^{3}]\). This is an interval not a Python array.
 
-  Hint: Hand calculate the log-log transformation and plot the result.  Think the following question through: Are you coding up and plotting a function \(\log(\ell)\) versus \(\log(w)\) or code up the transformed function and labelling the axes \(\log(\ell)\) and \(\log(w)\)?
+  Hint: Hand calculate the log-log transformation and plot the result.  Think the following question through: Are you coding up and plotting a function \(\log\left(\ell\right)\) versus \(\log\left(w\right)\) or code up the transformed function and labelling the axes \(\log\left(\ell\right)\) and \(\log\left(w\right)\)?
 
   % \begin{minted}{python}
   % w = [1100, 1400, 1500, 350, 900, 115, 95, 450, 300, 100, 425, 1000, 3, 150, 42, 
@@ -298,7 +298,7 @@ The equilibrium solution for the recursion \(b_{t} = 1.15 b_{t-1} - x\) is \(\ha
 \[
   u_{0} = b_{0} + \hat{b} = 3000 - \frac{x}{0.15} \quad\text{and}\quad u_{t} = 1.15 u_{t-1} \text{ for each } t \ge 1.
 \]
-Use Example~\ref{ex:recurrence-exp} to solve the new recursion to get \(u_{t} = \left(3000 - \frac{x}{0.15}\right)(1.15)^{t}\). Therefore, 
+Use Method~\ref{method:recurrence-exp} to solve the new recursion to get \(u_{t} = \left(3000 - \frac{x}{0.15}\right)(1.15)^{t}\). Therefore, 
 \[
   b_{t} = \left(3000 - \frac{x}{0.15}\right)(1.15)^{t} + \frac{x}{0.15} \text{ for each } t \ge 1.
 \]

@@ -5,7 +5,14 @@
 Visualization is often a helpful method to \emph{make sense} of data collected from empirical studies.
 
 \begin{definition}[log-log space]
-  A point \((x,y)\) in the Euclidean space corresponds to \((\ln(x), \ln(y))\) in the log-log space, and a point \((\alpha,\beta)\) in the log-log space corresponds to \((e^{\alpha}, e^{\beta})\) in the Euclidean space.
+  A point \((x,y)\) in the Euclidean space corresponds to \((\ln\left(x\right), \ln\left(y\right))\) in the log-log space, and a point \((\alpha,\beta)\) in the (natural) log-log space corresponds to \((e^{\alpha}, e^{\beta})\) in the Euclidean space. 
+
+  In symbols, we have
+  \[
+    \underbrace{\left(x,y\right)}_{\text{Euclidean}} \longmapsto \underbrace{\left(\ln\left(x\right), \ln\left(y\right)\right)}_{\text{log-log}}
+    \qquad\text{and}\qquad
+    \underbrace{\left(e^{\alpha}, e^{\beta}\right)}_{\text{Euclidean}} \longmapsfrom \underbrace{\left(\alpha,\beta\right)}_{\text{log-log}}.
+  \]
 \end{definition}
 
 \blanks{5}
@@ -27,13 +34,13 @@ Visualization is often a helpful method to \emph{make sense} of data collected f
 
 % (e^0, e^2), (e^3, e^4)
 \begin{exercise}
-  Consider the point \((20, 50)\) in the Euclidean space. Sketch its corresponding point \hlwarn{Edited: ``points'' \(\to\) ``point'' (singularized, 2 spots)} in the log-log space. Use a calculator to approximate \(\ln(\cdots)\) values.
+  Consider the point \((20, 50)\) in the Euclidean space. Sketch its corresponding point in the log-log space. Use a calculator to approximate \(\ln\left(\cdots\right)\) values.
 
   \blanks{5}
 \end{exercise}
 
 \begin{exercise}
-  Consider the point \((4, 3)\) in the log-log space. Sketch its corresponding point \hlwarn{Edited: ``points'' \(\to\) ``point'' (singularized, 2 spots)} in the Euclidean space. Use a calculator to approximate \(e^{(\cdots)}\) values.
+  Consider the point \((4, 3)\) in the log-log space. Sketch its corresponding point in the Euclidean space. Use a calculator to approximate \(e^{(\cdots)}\) values.
 
   \blanks*
 \end{exercise}
@@ -42,9 +49,9 @@ Visualization is often a helpful method to \emph{make sense} of data collected f
 \begin{definition}[log-log transformation]
   The (natural) log-log transformation of an equation \(y = c x^{\alpha}\) is
   \[
-    \ln(y) = \ln(c) + \alpha \ln(x)
+    \ln\left(y\right) = \ln\left(c\right) + \alpha \ln\left(x\right)
   \]
-  obtained by applying \(\ln(\cdots)\) to both sides of \(y = c x^{\alpha}\).
+  obtained by applying \(\ln\left(\cdots\right)\) to both sides of \(y = c x^{\alpha}\).
 \end{definition}
 
 \blanks{8}
@@ -57,8 +64,8 @@ Visualization is often a helpful method to \emph{make sense} of data collected f
   \begin{tikzpicture}
     \begin{axis}[
       axis equal image,
-      ylabel={\(\ln(y)\)},
-      xlabel={\(\ln(x)\)}, 
+      ylabel={\(\ln\left(y\right)\)},
+      xlabel={\(\ln\left(x\right)\)}, 
       xmin={-3},xmax={3},
       ymin={-3},ymax={3},
       xtick={-2,...,3},ytick={-5,...,3},
@@ -69,16 +76,16 @@ Visualization is often a helpful method to \emph{make sense} of data collected f
 
 \end{example}
 
-Given a model in the form \(\ln(y) = C + \alpha \ln(x)\), we can undo the log-log transformation by applying \(e^{(\cdots)}\) to both sides.
+Given a model in the form \(\ln\left(y\right) = C + \alpha \ln\left(x\right)\), we can undo the log-log transformation by applying \(e^{(\cdots)}\) to both sides.
 
 \begin{example}
-  Sketch the model \(\ln(y) = 2 - 0.5 \ln(x)\) in the log-log space and rewrite it in the form \(y = c x^{\alpha}\).
+  Sketch the model \(\ln\left(y\right) = 2 - 0.5 \ln\left(x\right)\) in the log-log space and rewrite it in the form \(y = c x^{\alpha}\).
 
   \includegraphics{../standalones/plot-log-log-5x5-plain.pdf}
 \end{example}
 \clearpage
 
-We should figure out how to read log-log plots because much \hlwarn{Edited: ``many'' \(\to\) ``much''} real-life data is described as graphs. A picture is worth a thousand words (as long as we read it correctly)!
+We should figure out how to read log-log plots because much real-life data is described as graphs. A picture is worth a thousand words (as long as we read it correctly)!
 
 \begin{exercise}
   The log-log transformation of a model \(y = c x^{\alpha}\) is sketched below.  Identify the model, i.e., figure out \(c\) and \(\alpha\) and write down the equation of the model. 
