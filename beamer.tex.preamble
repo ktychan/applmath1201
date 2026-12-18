@@ -8,7 +8,8 @@
 \usepackage{enumitem}
 \usepackage{qrcode}
 \usepackage{multicol}
-
+\usepackage{cancel}
+\usepackage{booktabs}
 
 \usetheme{metropolis}
 \setbeamercolor{normal text}{fg=WesternDeepFocus}
