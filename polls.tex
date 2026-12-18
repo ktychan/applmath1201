@@ -3,7 +3,10 @@
 
 \input{./beamer.tex.preamble}
 
-\begin{document} 
+\usepackage{xr}
+\externaldocument[main-]{.aux/main}
+
+\begin{document}
 \section{Ice breaker}
 
 \begin{poll}
@@ -19,16 +22,16 @@
   \end{enumerate} 
 \end{poll}
 
-\section{Introduction week}
+\section{Fundamentals of Models}
 
 \begin{poll}[t]
-  Suppose the log-log transformation of two quantities \(P\) versus \(Q\) is a straight line with slope \(0.5\).  Assume they exhibit either isometry or allometry. We must have that \(P\) and \(Q\) exhibit \underline{\hspace{1in}}.  
+  Suppose the log-log transformation of two quantities \(P\) versus \(Q\) is a straight line with slope \(0.5\).  We must have that \(P\) and \(Q\) exhibit \underline{\hspace{1in}}.  
 
   \begin{enumerate} 
-    \item isometry (but I am not certain).
-    \item allometry (but I am not certain).
-    \item isometry (I know for sure).
-    \item allometry (I know for sure).
+    \item isometry
+    \item allometry
+    \item neither
+    \item 
     \item I am not sure.
   \end{enumerate} 
 \end{poll}
@@ -51,7 +54,7 @@
 \section{Recurrence}
 
 \begin{poll}
-  What recurrence equation do you propose for Example~2.5?
+  What recurrence equation do you propose for Example~\ref{main-ex:recursion-investment-model}?
 
   \begin{enumerate}
     \item \(b_{t} = 0.02 b_{t-1}\)
@@ -63,7 +66,7 @@
 \end{poll}
 
 \begin{poll}
-  What model makes sense for Exercise 2.6?  Let's say \(u_{0}\) represents the initial mass of carbon-13.
+  What model makes sense for Exercise~\ref{main-ex:recursion-half-life}?  Let's say \(u_{0}\) represents the initial mass of carbon-13.
 
   \begin{enumerate}
     \item \(u_{0}\) is unknown. \(u_{n} = \frac{1}{2} u_{n-1}\) for all \(n \ge 1\).
@@ -75,7 +78,7 @@
 \end{poll}
 
 \begin{poll}
-  Example~2.13. If \(0 < r < 1\), then the model predicts that the population will \underline{\hspace{1cm}} in the long run.
+  Example~\ref{main-ex:recurrence-long-term-behaviour}. If \(0 < r < 1\), then the model predicts that the population will \underline{\hspace{1cm}} in the long run.
 
   \begin{enumerate}
     \item grow unbounded
@@ -149,7 +152,7 @@
 \end{poll}
 
 \begin{poll}
-  In Example~3.23, what should \(N'(t)\) be when solving for equilibria?
+  In Example~\ref{main-eg:equilibria-logistic}, what should \(N'(t)\) be when solving for equilibria?
 
   \begin{enumerate} 
     \item \(N'(t)\) is some unknown constant.
@@ -175,7 +178,7 @@
 \end{poll}
 
 \begin{poll}
-  In Example~3.30 part 1, how does the population grow according to the model?
+  In Example~\ref{main-ex:diff-eq-logistic-fact-check} part 1, how does the population grow according to the model?
 
   \begin{enumerate}
     \item \(N'(t) = \text{(an unknown constant)} N(t)\).
@@ -189,7 +192,7 @@
 \section{Linear, first-order differential equations}
 
 \begin{poll}
-  What is the integrating factor for Example~5.4?
+  What is the integrating factor for Example~\ref{main-ex:diff-eq-linear-first-order-1}?
 
   \begin{enumerate}
     \item \(2/t\)
@@ -227,11 +230,11 @@
 \end{poll}
 
 \begin{poll}[c]
-  What is the outflow rate of change of sodium chloride in Example~4.4? Include units.
+  What is the outflow rate of change of sodium chloride in Exercise~\ref{main-ex:diff-eq-model-mixing-1}? Include units.
 \end{poll}
 
 \begin{poll}[c]
-  What is the outflow rate of change of sodium chloride in Example~4.4?
+  What is the outflow rate of change of sodium chloride in Exercise~\ref{main-ex:diff-eq-model-mixing-1}?
 
   \begin{enumerate}
     \item \(10 \text{mL}/\text{sec}\) 
@@ -428,7 +431,7 @@
 \end{poll}
 
 \begin{poll}
-  What is \(P\left(\text{false negative}\right)\) in Example~6.33?
+  What is \(P\left(\text{false negative}\right)\) in Example~\ref{main-ex:errors-pregnancy-test}?
 
   \begin{enumerate}
     \item \(1/3\)
@@ -500,7 +503,7 @@
 
 \section{Random Variables}
 \begin{poll}[c]
-  In Example~9.3, what is the probability that at most 3 tosses are required before a tail appears?
+  In Example~\ref{main-ex:drv-coin-tosses-until-tail}, what is the probability that at most 3 tosses are required before a tail appears?
   \begin{enumerate}
     \item \(1/8\)
     \item \(1/2 + 1/4 + 1/8\)
@@ -511,7 +514,7 @@
 \end{poll}
 
 \begin{poll}
-  Which version of Example~9.8 do you think you can make a profit in the long run if the payout is \(3\) cookies?
+  Which version of Example~\ref{main-ex:drv-betting-game} do you think you can make a profit in the long run if the payout is \(3\) cookies?
 
   \begin{enumerate}
     \item The version with a fixed guess.
@@ -523,7 +526,7 @@
 \end{poll}
 
 \begin{poll}
-  Which version of Example~9.8 do you think you can make a profit in the long run if the payout is \(6\) cookies?
+  Which version of Example~\ref{main-ex:drv-betting-game} do you think you can make a profit in the long run if the payout is \(6\) cookies?
 
   \begin{enumerate}
     \item The version with a fixed guess.
@@ -535,7 +538,7 @@
 \end{poll}
 
 \begin{poll}[c]
-  Which functions in Example~9.11 are valid probability density function(s)?
+  Which functions in Example~\ref{main-ex:crv-valid-pdfs} are valid probability density function(s)?
 
   % Note to self: Remember to start a multiple answer poll.
 \end{poll}
@@ -737,21 +740,6 @@
     \item 
     \item I am not sure.
   \end{enumerate}
-\end{poll}
-
-\begin{poll}
-  What information in Example~9.17 (\emph{find \(a\) for \(U(-a,a)\) given its PDF, mean and variance}) is redundant?
-
-    \begin{enumerate}
-      \item The PDF \(f(x) = \frac{1}{2a}\) on \([-a,a]\) and \(0\) elsewhere. 
-      \item The expectation \(\mu = 0\). 
-      \item The variance \(\sigma^{2} = \frac{17.25}{11}\).
-      \item 
-      \item I am not sure.
-    \end{enumerate}
-
-    \pause
-    {\color{main} (a) and (b) are redundant. See Example~9.24.}
 \end{poll}
 
 \section{Past exam questions}

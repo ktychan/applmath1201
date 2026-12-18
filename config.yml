@@ -1,7 +1,7 @@
 # Course configuration — shared by LaTeX, web, and other tools.
 
 author: Kelvin Chan
-author-short: K. Chan
+author-short:
 institute: University of Western Ontario
 logo: ./standalones/WesternU_Horizontal_Full_CMYK
 
