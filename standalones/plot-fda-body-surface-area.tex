@@ -1,0 +1,45 @@
+\documentclass[tikz]{standalone}
+
+\input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+% Body surface area (m^2) against body weight (kg) at the reference weights of Table 3 of U.S. Food
+% and Drug Administration, "Guidance for Industry: Estimating the Maximum Safe Starting Dose in
+% Initial Clinical Trials for Therapeutics in Adult Healthy Volunteers" (July 2005),
+% https://www.fda.gov/media/72309/download (downloaded 2026-12-18). Table 1 of the guidance has the
+% same km factors without the weights and areas. The guidance says the areas "come from published
+% sources with surface area determined experimentally by various methods" (Spector 1956).
+%
+% data-fda-body-surface-area.csv: species, body weight (kg), body surface area (m2), km, in the
+% order of Table 3 (13 animal species, an adult human and a child). Checked: km = W/A for every row,
+% to the table's rounding.
+%
+% Line of best fit through the 15 points (least squares in the log-log space):
+% ln(A) = -2.2783 + 0.6835 ln(W), so A = 0.1025 W^0.6835. Through the mouse and the human alone:
+% alpha = 0.680, c = 0.100. The guidance uses A proportional to W^0.67 (its HED exponent 0.33 = 1 - 0.67).
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    axis equal image,
+    width=3.3in,
+    grid=both,
+    minor tick num=1,
+    xmin=-5, xmax=5, ymin=-6, ymax=2,
+    xtick={-4,-2,...,4}, ytick={-6,-4,...,2},
+    xlabel={\(\ln\left(W\right)\)},
+    ylabel={\(\ln\left(A\right)\)},
+    tick label style={font=\footnotesize},
+    label style={font=\small},
+    ]
+    \addplot[only marks, mark=*, mark size=1.8pt, main, fill opacity=0.8,
+      x filter/.expression={ln(x)}, y filter/.expression={ln(y)}]
+      table[col sep=comma, x index=1, y index=2] {./data-fda-body-surface-area.csv};
+    \node[font=\footnotesize, anchor=north west] at (axis cs:{ln(0.020)},{ln(0.007)}) {mouse};
+    \node[font=\footnotesize, anchor=north west] at (axis cs:{ln(0.150)},{ln(0.025)}) {rat};
+    \node[font=\footnotesize, anchor=north west] at (axis cs:{ln(1.8)},{ln(0.15)}) {rabbit};
+    \node[font=\footnotesize, anchor=north west] at (axis cs:{ln(10)},{ln(0.50)}) {dog};
+    \node[font=\footnotesize, anchor=south east] at (axis cs:{ln(60)},{ln(1.62)}) {adult};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

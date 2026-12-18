@@ -4,7 +4,7 @@
 
 A random variable is discrete if all possible values of \(X(\text{outcome})\) form a discrete set. Discrete random variables are described by their PMF or CDF which are two different but commonly used ways to represent the same underlying information in a discrete random variable.
 
-\begin{definition}[PMF and CDF]
+\begin{definition}[PMF and CDF] \label{def:drv-pmf-cdf}
   Let \(X\) be a discrete random variable.
 
   The \hlmain{probability mass function} (PMF) for \(X\) is a nonnegative function \(f_{X}(x)\) so that
@@ -22,7 +22,7 @@ A random variable is discrete if all possible values of \(X(\text{outcome})\) fo
   \]
 \end{definition}
 
-\begin{example}
+\begin{example} \label{ex:drv-pmf-cdf-intro}
   Describe its PMF and CDF algebraically and pictorially of the discrete random variable \(X\) in Example~\ref{ex:random-variable-intro}. 
 
   \begin{tabular}{l|l}
@@ -98,7 +98,7 @@ Lastly, calculate \(P\left(160 \le X \le 170\right)\) using its PMF and CDF.
   \end{enumerate}
 \end{example}
 
-\begin{exercise}
+\begin{exercise} \label{ex:drv-pmf-from-cdf}
   Suppose the CDF of a discrete random variable \(X\) is given by
   \[
     F_{X}(-1) = 1/3, \quad F_{X}(5) = 5/6, \quad F_{X}(7) = 1.
@@ -125,13 +125,13 @@ Lastly, calculate \(P\left(160 \le X \le 170\right)\) using its PMF and CDF.
 \faStar{} Quick reminder. If \(x_{1} < \cdots < x_{n}\) are all possible values of a discrete \(X\), then \(\sum_{i=1}^{n} f_{X}(x_{i}) = 1\) and \(F_{X}(x_{n}) = 1\).
 
 
-\begin{exercise}[concept check]
+\begin{exercise}[concept check] \label{ex:drv-pmf-unknown-value}
   Suppose a discrete random variable \(X\) takes values \(3, 5, 10\). If its PMF \(f_{X}(x)\) is given by \(f_{X}(3) = 1/7\), \(f_{X}(5)\) is unknown, and \(f_{X}(10) = 2/5\).  Find the unknown probability.
 
   \blanks{10}
 \end{exercise}
 
-\begin{exercise}[concept check]
+\begin{exercise}[concept check] \label{ex:drv-pmf-from-cdf-check}
   The CDF \(F_{X}\) of a discrete random variable \(X\) is given below.  Fill in the blanks below.
 
   \begin{minipage}{0.4\textwidth}
@@ -186,7 +186,7 @@ Lastly, calculate \(P\left(160 \le X \le 170\right)\) using its PMF and CDF.
 
 We can think of random variables as aggregate forms of data.  Outcomes in the sample space are grouped by common associated data (e.g., height).  \hlmain{Expectation}, \hlmain{variance} and \hlmain{standard deviation} are common ways to describe the shape of data.
 
-\begin{definition}
+\begin{definition} \label{def:drv-expectation-variance}
   Suppose \(X\) is a discrete random variable with values \(x_{1}, \ldots, x_{n}\) and a PMF \(f_{X}(x)\).
   \begin{enumerate}[itemsep={1ex}]
     \item Its expectation is \(\mu = E(X) = \sum_{i=1}^{n} x_{i} f_{X}(x_{i})\).

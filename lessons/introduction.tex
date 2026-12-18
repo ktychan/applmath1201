@@ -9,27 +9,52 @@ What is a model? It is a simplified version of the real thing.
 
   \includegraphics[width=2in]{../standalones/image-CN-tower}
   \qquad
-  \includegraphics[width=2in]{../standalones/image-CN-tower}
+  \includegraphics[width=2in]{../standalones/image-CN-tower-sketch}
 
-  {\footnotesize Image \href{https://unsplash.com/photos/cn-tower-skyline-in-toronto-7nCiwcd6bUc}{used} under the \href{https://unsplash.com/license}{Unsplash License}.}
+  {\footnotesize \link{https://unsplash.com/photos/cn-tower-skyline-in-toronto-7nCiwcd6bUc}{Image} used under the Unsplash License.}
 \end{figure}
 
 Scientists observe nature and try to create reasonable predictions of the physical world. Scientific theory describes the real world using models. Here are some familiar ones.
 
 \begin{enumerate}
-  \item The solar system \url{https://eyes.nasa.gov/apps/solar-system/}
+  \item The solar system \link*{https://eyes.nasa.gov/apps/solar-system/}. 
   \item Newton's second law \(F = ma\).
   \item The law of supply and demand in economics.
   \item The ideal gas law \(PV = nRT\).
   \item The exponential (population) growth \(P = P_{0} e^{rt}\).
 \end{enumerate}
-
 \bigskip
 
+Some of these models involve an equation. For example, the ideal gas law expresses the relation among pressure, volume, temperature and certain constants. Science courses, such as Chemistry 1302, explain why such models make sense.  In this course, we explore how calculus enables us to build sophisticated models, and how we can use calculus to make predictions with existing models.
+
 \begin{definition}[mathematical models] \label{def:models}
-  A \hlmain{mathematical model} is one equation or a system of equations, where each variable describes a real world quantity.  Constants in the equations are typically called parameters.
+  A \hlmain{mathematical model} is one equation or a system of equations, where each variable describes a real-world quantity. Constants in the equations are typically called parameters.
 \end{definition}
 
+\blanks*
+\clearpage
 
+A model should make sense physically. In other words, we must add apples to apples in an equation.
 
+\begin{definition}[dimensional homogeneity] \label{def:dimensional-homogeneity}
+  A model, expressed as a mathematical equation, is called \hlmain{dimensionally homogeneous} if the units associated with each of its \emph{terms} are the same.
+\end{definition}
+
+\faPencil*{} ``Dimensionally homogeneous'' is also known as ``dimensionally consistent'' (often in physics).  If a model is dimensionally homogeneous, then it has the potential to be useful. However, if a model is \emph{not} dimensionally homogeneous, then it is not useful or needs to be fixed.
+
+\blanks*
+
+\begin{example} \label{ex:dimensional-homogeneity-time-is-money}
+  Benjamin Franklin wrote \enquote{\itshape Remember time is money} in the essay \link{https://founders.archives.gov/documents/Franklin/01-03-02-0130}{Advice to a Young Tradesman}. Does the model \hlmain{\(\text{time} = \text{money}\)} make sense?
+
+  \blanks*
+\end{example}
+
+\begin{exercise} \label{ex:emc2}
+  Einstein's model \(E = mc^{2}\) is dimensionally homogeneous. The symbol \(E\) represents energy whose unit is \(\text{kg} \cdot \text{m}^{2} \cdot \text{s}^{-2}\). The symbol \(m\) represents mass whose unit is kg. 
+
+  What is the unit of \(c\)?
+
+  \blanks*
+\end{exercise}
 \end{document}

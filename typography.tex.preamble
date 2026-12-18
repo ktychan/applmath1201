@@ -83,9 +83,23 @@
 \newcommand{\ulattn}[1]{{\color{attn}\underline{#1}}}
 \newcommand{\ulwarn}[1]{{\color{warn}\underline{#1}}}
 
-% URL
-\NewDocumentCommand{\link}{O{}m}{%
-  \IfBlankTF{#1}%
-    {\href{#2}{{\small\ttfamily\color{link}{#2}\;\faExternalLink*}}}%
-    {\href{#2}{{\small\ttfamily\color{link}{#1}\;\faExternalLink*}}}%
+% Update notes, written \updatenote{before -> after} (2026-12-18, the author:
+% "fix them using updatenote", "use updatenote like this \updatenote{before -> after}").
+% The same definition as in calc1000, calc1501 and calc2402.
+\newcommand{\updatenote}[1]{{\textcolor{magenta}{Updated. #1}}}
+
+% URL, with the external-link icon after it (2026-12-14, the author: "update
+% the \link macro so that \link* behaves like \url, and \link behaves like
+% \href. both extensions should append the open external icon").
+%   \link*{URL}       prints the URL itself, like \url{URL};
+%   \link{URL}{TEXT}  prints TEXT, linked to URL, like \href{URL}{TEXT}.
+% Copied from calc1501's typography.tex.preamble on 2026-12-18 (the author:
+% "copy link and link* from calc1501").
+\NewDocumentCommand{\link}{s m}{%
+  \IfBooleanTF{#1}%
+    {\href{#2}{{\footnotesize\color{link}\nolinkurl{#2}\;\faExternalLink*}}}%
+    {\linkhref{#2}}%
+}
+\NewDocumentCommand{\linkhref}{m m}{%
+  \href{#1}{{\color{link}#2\;{\small\faExternalLink*}}}%
 }

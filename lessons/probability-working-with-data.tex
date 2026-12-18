@@ -4,7 +4,7 @@
 
 In the preceding sections, we have been working with the assumption that random variables are \emph{given}.  However, scientific experiments produce sample data in the form of concrete numbers (\(1\) apple, \(2\) apples, etc.).  In this section, we discuss statistical techniques to deal with sample data.  Our goal is to make sense of sample expectations, variance and standard deviation in the absence of random variables. 
 
-\begin{definition}[sample data and their summary statistics]
+\begin{definition}[sample data and their summary statistics] \label{def:summary-statistics}
   A set of \hlmain{sample data} is simply a list of numbers typically obtained as measurements.
 
   Given sample data \(x_{1}, x_{2}, \ldots, x_{n}\), define the following summary statistics.
@@ -13,17 +13,21 @@ In the preceding sections, we have been working with the assumption that random 
 
     \item Their \hlmain{sample variance} is \(s^{2} = \frac{1}{n-1} \sum_{i=1}^{n} \left( x_{i} - \overline{X} \right)^{2}\)
 
-    \item Their \hlmain{sample standard deviation} is \(s = \sqrt{s^{2}}\).
+    \item Their \hlmain{sample standard deviation} is \(s = \sqrt{\text{sample variance}}\).
   \end{enumerate}
 
   \medskip
-  The \(z\)-score of a measurement is a \emph{percentage} calculated by \(\frac{\text{value of the measurement} - \text{sample mean}}{\text{sample standard deviation}}\). \hlwarn{Edited: numerator was missing ``\(-\) sample mean''} \hlwarn{FIXME: verify this math/content correction}
+  The \(z\)-score measures how spread out a measurement is from the sample mean and is calculated by
+  \[
+    \frac{\text{value of the measurement} - \text{sample mean}}{\text{sample standard deviation}}
+  \]
+  with number of standard deviations as the unit.
 \end{definition}
 
 We should certainly know these formulas.  However, in practice, calculating statistics for a large amount of sample data is a job for the computer.  We learn what they can do for us.  
 
 The \(z\)-scores allow us to compare apples to oranges in a meaningful way.
-\begin{example}[compare measurements across data sets]
+\begin{example}[compare measurements across data sets] \label{ex:summary-statistics-compare}
   Consider the apple vs orange sales in a grocery store. The sample mean for apples sold per day is \(\overline{A} = 500\) and standard deviation \(50\). The sample mean for oranges sold per day is \(\overline{O} = 300\) and standard deviation \(60\). 
 
   A grocery store puts apples and oranges up on sale and sold \(600\) apples and \(400\) oranges.  Which produce performed better on that day?
@@ -108,7 +112,7 @@ observed_zscore = observed_mean / observed_stddev
           \]
       \end{enumerate}
 
-    \item \textbf{Code}. \url{https://colab.research.google.com/drive/1zeLmvkFXOcv0PVuuae_4oi6YyrxBEcx9}
+    \item \textbf{Code}. \link*{https://colab.research.google.com/drive/1zeLmvkFXOcv0PVuuae_4oi6YyrxBEcx9}
 
       \begin{pythoncode}
 rng = np.random.default_rng()

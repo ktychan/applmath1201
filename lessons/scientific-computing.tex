@@ -28,7 +28,7 @@ A link to a Google Colab tutorial is posted to OWL. You can save a copy to your 
 %
 %     Moreover, anything after a \pythoninline{#} symbol is called a \emph{comment} and is ignored by the computer.  We often put comments in code to remind ourselves what the code does.
 %
-%   \item Numpy (\url{https://numpy.org}) provides Python with commands for scientific computing and is capable of full-scale scientific experiments such as simulating COVID infections.
+%   \item Numpy (\link*{https://numpy.org}) provides Python with commands for scientific computing and is capable of full-scale scientific experiments such as simulating COVID infections.
 %
 %     We only need a tiny fraction of numpy's capabilities. We introduce everything we need to know.
 %
@@ -206,11 +206,11 @@ A link to a Google Colab tutorial is posted to OWL. You can save a copy to your 
 %
 
 Here are some exercises for scientific computing.
-\begin{computing}
+\begin{computing} \label{comp:plot-function}
   Plot the function \(y = \sqrt{1 + x}\) on the domain \([-1,3]\). Label the axes.
 \end{computing}
 
-\begin{computing}
+\begin{computing} \label{comp:plot-log-log}
   Plot the log-log transformation of \(w = 0.006 \ell^{3}\) on the domain \([e^{0}, e^{3}]\). This is an interval not a Python array.
 
   Hint: Hand calculate the log-log transformation and plot the result.  Think the following question through: Are you coding up and plotting a function \(\log\left(\ell\right)\) versus \(\log\left(w\right)\) or code up the transformed function and labelling the axes \(\log\left(\ell\right)\) and \(\log\left(w\right)\)?
@@ -230,7 +230,7 @@ Here are some exercises for scientific computing.
   % \end{minted}
 \end{computing}
 
-\begin{computing}
+\begin{computing} \label{comp:phase-line-plot}
   Create the phase-line plot of the differential equation 
   \[
     u'(t) = u(t) (2 - u(t))^{2}(3 - u(t)/2)
@@ -239,7 +239,7 @@ Here are some exercises for scientific computing.
 \end{computing}
 
 
-\begin{computing}
+\begin{computing} \label{comp:recursion}
   Consider the following recursion
   \[
     b_{0} = 2 \times 10^{9} \quad\text{and}\quad b_{t} = 1.0001 b_{t-1} - 54321 \text{ for each } t \ge 1.
@@ -250,7 +250,7 @@ Here are some exercises for scientific computing.
 \clearpage
 
 The following example is for your interest only and is not an examinable part of the course. 
-\begin{computing}
+\begin{computing} \label{comp:quiz-investment}
   We can use scientific computing to solve a question from Quiz 1.
 
   \begin{quote}
@@ -308,7 +308,7 @@ The requirement \(b_{15} = 0\) gives us an useful equation
 \]
 
 Modern problems require modern calculators:
-\url{https://www.wolframalpha.com/input?i=solve++%283000+-+x%2F0.15%29%281.15%29%5E%2815%29+%2B+x%2F0.15+%3D+0}
+\link*{https://www.wolframalpha.com/input?i=solve++\%283000+-+x\%2F0.15\%29\%281.15\%29\%5E\%2815\%29+\%2B+x\%2F0.15+\%3D+0}
 
 The answer is \( x \approx 513.051 \) which matches the answer found by the scientific computing approach.
 

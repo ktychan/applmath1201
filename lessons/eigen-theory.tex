@@ -8,7 +8,7 @@ The (family of) exponential functions \(v(x) = e^{\lambda x}\) has a feature tha
 
 From above, we distill an abstract property \hlmain{\((\text{operation}) \; (\text{object}) = (\text{constant}) \; (\text{the same object})\)} because it is a \emph{blueprint} for quantitative and qualitative tools to understand systems of recurrence equations and systems of differential equations (next week). In matrix theory, such operations are matrix-vector multiplication, and such objects are called eigenvectors.  
 
-\begin{definition}[eigenvector with corresponding eigenvalue]
+\begin{definition}[eigenvector with corresponding eigenvalue] \label{def:eigenvector}
   Let \(A\) be a square matrix. A constant \(\lambda\) (could be \(0\)) and a \hlsupp{non-zero} vector \(\vec{v}\) satisfying 
   \begin{equation} \label{eq:eigenpair}
     A \vec{v} = \lambda \vec{v},
@@ -18,7 +18,7 @@ From above, we distill an abstract property \hlmain{\((\text{operation}) \; (\te
   Note that a vector is non-zero if \emph{at least} one of its components is not zero.
 \end{definition}
 
-\begin{example}[how to test for eigenvectors]
+\begin{example}[how to test for eigenvectors] \label{ex:eigen-test-eigenvectors}
   Which of \(\vec{u} = \begin{bmatrix} 1 \\ -1 \end{bmatrix}, \vec{v} = \begin{bmatrix} 1 \\ -2 \end{bmatrix}\) is an eigenvector for \(A = \begin{bmatrix} 2 & 0 \\ -6 & -1 \end{bmatrix}\)? If so, find its corresponding eigenvalue. 
 
   \blanks*
@@ -59,22 +59,22 @@ From above, we distill an abstract property \hlmain{\((\text{operation}) \; (\te
   Recall that a vector is non-zero if \emph{at least} one of its components is not zero.
 \end{method}
 
-\begin{example}
+\begin{example} \label{ex:eigenvectors-real}
   Find all eigenvectors for the matrix \(A = \begin{bmatrix} 2 & 0 \\ -6 & -1\end{bmatrix}\) in Example~\ref{ex:eigenvalues-real}.
 
   \blanks*
 \end{example}
 \clearpage
 
-\begin{example}
+\begin{example} \label{ex:eigenvectors-complex}
   Find all eigenvalues for the matrix \(A = \begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}\) in Example~\ref{ex:eigenvalues-complex}.
 
   \blanks*
 \end{example}
 \clearpage
 
-The result of Example~\ref{eq:age-structured-eigenvectors} will be used in Example~\ref{eq:age-structured-recurrence-solution}.
-\begin{exercise} \label{eq:age-structured-eigenvectors}
+The result of Example~\ref{ex:age-structured-eigenvectors} will be used in Example~\ref{ex:age-structured-recurrence-solution}.
+\begin{exercise} \label{ex:age-structured-eigenvectors}
   Find all eigenvectors for \(A = \begin{bmatrix} 0 & 6 \\ 1/4 & 1/2 \end{bmatrix}\).
 
   \blanks*

@@ -13,4 +13,4 @@ all: build.pdf slides.pdf polls.pdf
 clean:
 	rm -f {*,**/*}.pdf
 	rm -f {*,**/*}.synctex.gz
-	rm -rf **/.aux build
+	rm -rf .aux **/.aux build

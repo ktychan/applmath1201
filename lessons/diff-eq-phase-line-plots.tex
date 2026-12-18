@@ -4,9 +4,9 @@
 
 Recall (from the very first lecture of the semester) that models are \emph{imperfect} representations of natural phenomena. Exact solutions to differential equations may or may not be what we \emph{need}. Sometimes, it is good enough to understand the long-term behaviour of solutions. Typically, that means evaluating \(\lim_{t \to \infty} u(t)\).  
 
-When the independent variable \(t\) does not appear in differential equations (other than being function arguments), there is a very fast way to figure out the long-term behaviour of a solution without calculating limits at all. Such differential equations are called \hlmain{autonomous equations}. Example~\ref{eq:diff-eq-logistic-equation-equilibria} extends the qualitative analysis of differential equations on page~\pageref{method:diff-eq-model}.
+When the independent variable \(t\) does not appear in differential equations (other than being function arguments), there is a very fast way to figure out the long-term behaviour of a solution without calculating limits at all. Such differential equations are called \hlmain{autonomous equations}. Example~\ref{ex:diff-eq-logistic-equation-equilibria} extends the qualitative analysis of differential equations on page~\pageref{method:diff-eq-model}.
 
-\begin{example} \label{eq:diff-eq-logistic-equation-equilibria}
+\begin{example} \label{ex:diff-eq-logistic-equation-equilibria}
   Consider \(N'(t) = rN(t) \left( 1 - \frac{N(t)}{K} \right)\). 
 
   \begin{figure}[H] % [h] for here, [ht] for here top, [hb] for here bottom
@@ -26,9 +26,9 @@ When the independent variable \(t\) does not appear in differential equations (o
 \end{example}
 \clearpage
 
-The punchline of Example~\ref{eq:diff-eq-logistic-equation-equilibria} is that predictions similar to \faStar{} can be made reliably \hlmain{for all autonomous equations} --- DEs in which the independent variable does not appear (other than being function arguments).  Plots like the right side of Figure~\ref{fig:logistic-solutions-phase-lines} are called phase-line plots. 
+The punchline of Example~\ref{ex:diff-eq-logistic-equation-equilibria} is that predictions similar to \faStar{} can be made reliably \hlmain{for all autonomous equations} --- DEs in which the independent variable does not appear (other than being function arguments).  Plots like the right side of Figure~\ref{fig:logistic-solutions-phase-lines} are called phase-line plots. 
 
-\begin{definition}[phase-line plot]
+\begin{definition}[phase-line plot] \label{def:diff-eq-phase-line-plot}
   Suppose we have an \emph{autonomous} differential equation
   \[
     u' = g(u),
@@ -42,13 +42,13 @@ The punchline of Example~\ref{eq:diff-eq-logistic-equation-equilibria} is that p
 
 We learn to identify equilibria of autonomous differential equations from a phase-line plot. Review page~\pageref{def:diff-eq-equilibrium} for the technique to find equilibria algebraically.
 
-\begin{example}
+\begin{example} \label{ex:diff-eq-phase-line-equilibria-from-plot}
   The phase-line plot of an autonomous differential equation is provided below. Find its equilibria.
   
   \includegraphics{../standalones/plot-phase-lines-example1}
 \end{example}
 
-\begin{example}
+\begin{example} \label{ex:diff-eq-phase-line-find-equilibria}
   Find equilibria of \(y'(x) = (y(x) + 3)^{200} (3y(x) - 2) (1/3 - 5y(x))\) algebraically. Use a graphing software to find them graphically. Make sure both methods lead to the same equilibria.
 
   \blanks*
@@ -62,7 +62,7 @@ We learn to identify equilibria of autonomous differential equations from a phas
 
 We can now describe the idea in \faStar{} in full generality.
 
-\begin{method}[stability analysis of equilibria of autonomous differential equations] 
+\begin{method}[stability analysis of equilibria of autonomous differential equations] \label{method:diff-eq-stability}
   Suppose \(\bar{u}\) is an equilibrium of an autonomous differential equation \(u' = g(u)\). 
 
   \begin{itemize}
@@ -101,7 +101,7 @@ The stability of an equilibrium \(\bar{u}\) of an autonomous differential equati
 \clearpage
 We can perform phase-line analysis algebraically. \faPencil*{} Remember, \(u(t)\) always moves towards a stable equilibrium and away from an unstable equilibrium as \(t \to \infty\).
 
-\begin{example}
+\begin{example} \label{ex:diff-eq-phase-line-long-term}
   Consider the differential equation \(u'(t) = u(t)  (3 - u(t)/2) ( 2 - u(t) )(u(t) -5)\). 
 
   \blanks{10}
@@ -138,7 +138,7 @@ We can perform phase-line analysis algebraically. \faPencil*{} Remember, \(u(t)\
 \clearpage
 
 
-\begin{example}
+\begin{example} \label{ex:diff-eq-phase-line-long-term-ivp}
   Determine the long-term behaviour of the initial-value problem 
   \[
     u'(t) = (u(t) - 3) (2u(t) - 1) (u(t) - 5) \quad\text{and}\quad u(1) = 4.
@@ -148,7 +148,7 @@ We can perform phase-line analysis algebraically. \faPencil*{} Remember, \(u(t)\
 \end{example}
 
 
-\begin{example}
+\begin{example} \label{ex:diff-eq-phase-line-population-prediction}
   A population \(N(t)\) is modelled by 
   \[
     N'(t) = N(t)^{2} + N(t) - 6 \quad\text{and}\quad u(500) = 2.99.
@@ -158,7 +158,7 @@ We can perform phase-line analysis algebraically. \faPencil*{} Remember, \(u(t)\
   \blanks{10}
 \end{example}
 
-\begin{example}
+\begin{example} \label{ex:diff-eq-phase-line-stability-from-plot}
   Consider the following phase-line plot of an autonomous differential equation.  Identify its equilibria and their stability and fill in the blanks with suitable inequalities.
   \begin{itemize}
     \item If \(\lim_{t \to \infty} u(t) = 3\), then \(\underline{\hspace{1in}} u(\text{0.5}) \underline{\hspace{1in}}\). 
@@ -171,7 +171,7 @@ We can perform phase-line analysis algebraically. \faPencil*{} Remember, \(u(t)\
 
 
 \clearpage
-\begin{example}
+\begin{example} \label{ex:diff-eq-phase-line-cubed-factor}
   Consider the differential equation
   \[
     N'(t) = (N(t) - 1) (N(t) - 3) (N(t) - 20)^{3}.
@@ -192,7 +192,7 @@ We can perform phase-line analysis algebraically. \faPencil*{} Remember, \(u(t)\
 \bigskip
 The next exercise asks you to combine stability analysis and your knowledge from Calculus 1000 to deduce phase-line plots of near an equilibrium that is neither stable nor unstable. 
 
-\begin{exercise}
+\begin{exercise} \label{ex:diff-eq-phase-line-zero-derivative}
   In the plots below, sketch the phase-line plots of four differential equations such that \(g'(\bar{u}) = 0\), but two are stable, and two are neither stable nor unstable.
 
   \begin{center}

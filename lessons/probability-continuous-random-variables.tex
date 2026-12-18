@@ -4,7 +4,7 @@
 
 A random variable is a continuous random variable if it takes values on an interval. The random variable associating time (outcomes) to temperature at YYZ (values) is a continuous random variable. Continuous random variables are described by their PDF or CDF.
 
-\begin{definition}[PDF and CDF]
+\begin{definition}[PDF and CDF] \label{def:crv-pdf-cdf}
   Let \(X\) be a continuous random variable.
 
   The \hlmain{probability density function} for \(X\) is a nonnegative continuous function \(f(x)\) so that
@@ -104,7 +104,7 @@ A random variable is a continuous random variable if it takes values on an inter
 \end{example}
 
 Let's pick up some confidence for calculations.  Calculating probability from CDF is very simple.
-\begin{example}
+\begin{example} \label{ex:crv-probability-from-cdf}
   Calculate \(P\left(-0.5 \le X \le 0.3\right)\) given that the CDF for a continuous random variable \(X\) is 
   \[
     F(x) = 
@@ -120,7 +120,7 @@ Let's pick up some confidence for calculations.  Calculating probability from CD
 \end{example}
 
 Calculating probabilities from PDF requires integration.
-\begin{example}
+\begin{example} \label{ex:crv-probability-unknown-constant}
   Suppose \(a\) is a positive constant. Calculate \(P\left( 0 \le X \le a/3 \right)\) given that a continuous random variable \(X\) is described by the PDF
   \[
     f(x) = 
@@ -135,7 +135,7 @@ Calculating probabilities from PDF requires integration.
 
 
 \clearpage
-\begin{exercise}[concept check]
+\begin{exercise}[concept check] \label{ex:crv-probability-from-pdf}
   Calculate \(P\left(-1 < X < 3\right)\) given that a continuous random variable \(X\) is described by the PDF
   \[
     f(x) = 
@@ -149,7 +149,7 @@ Calculating probabilities from PDF requires integration.
   \blanks{15}
 \end{exercise}
 
-\begin{exercise}[concept check]
+\begin{exercise}[concept check] \label{ex:crv-pdf-from-cdf}
   Find the PDF of a continuous random variable whose CDF is \(F(x) = 1 - e^{-x}\).
 
   \blanks{5}
@@ -166,7 +166,7 @@ We often (in reality and in this course) need to find a PDF for a continuous ran
 
 Like discrete random variables, continuous random variables have expectation, variance and standard deviation.
 
-\begin{definition}
+\begin{definition} \label{def:crv-expectation}
   Suppose \(X\) is a continuous random variable with PDF \(f(x)\).
   \begin{enumerate}[itemsep={1ex}]
     \item Its expectation is \(\mu = E(X) = \int_{-\infty}^{\infty} x f(x) \;dx\).
@@ -199,13 +199,13 @@ Expectation measures the \hlmain{centre} of data. Variance and standard deviatio
 \end{example}
 \clearpage
 
-\begin{example}
+\begin{example} \label{ex:crv-expectation-variance}
   Let \(X\) be a continuous random variable with PDF \(f(x) = 1/5\) on \([-1, 1]\), \(f(x) = 1/10\) on \([2,8]\) and \(0\) everywhere else.  Calculate its expectation, variance and standard deviation.
 
   \blanks{30}
 \end{example}
 
-\begin{exercise}[concept check]
+\begin{exercise}[concept check] \label{ex:crv-variance-check}
 Calculate the variance of a continuous random variable with PDF \(f(x) = \begin{cases} \frac{1}{2a} &\text{ if } |x| < a \\0,&\text{otherwise} \end{cases}\).
 
   \blanks*
@@ -214,7 +214,7 @@ Calculate the variance of a continuous random variable with PDF \(f(x) = \begin{
 
 We are moving closer to simulation. Sometimes (in reality and in this course), we want to randomly generate data that replicate experiments with certain sample mean and sample variance.
 
-\begin{definition}[uniform distribution]
+\begin{definition}[uniform distribution] \label{def:crv-uniform-distribution}
   The uniform distribution \(U(a,b)\) is defined by its probability density function
   \[
     f(x) = 
@@ -282,7 +282,7 @@ plt.hist(X, 10, density=True)
 
 Depending on the capabilities of your software and the requirements of your simulation/experiment, you may need to do a little conversion between specifying a uniform distribution by an interval \(U(a,b)\) or by its expectation and standard deviation.
 
-\begin{method}
+\begin{method} \label{method:crv-uniform-mean-stddev}
   The uniform distribution \(U(-c,c)\) has expectation and standard deviation
   \[
     \mu = 0

@@ -1,0 +1,82 @@
+\documentclass[tikz]{standalone}
+
+\input{../tikz.tex.preamble}
+\input{../typography.tex.preamble}
+
+% Brain mass (g) against body mass (kg) of 1,409 mammal species, from Tsuboi et al. (2018), "Breakdown of
+% brain-body allometry and the encephalization of birds and mammals", Nature Ecology & Evolution 2,
+% 1492-1500, doi:10.1038/s41559-018-0632-1. Data: Tsuboi_etal_NEE_mammal.xlsx of figshare
+% doi:10.6084/m9.figshare.6803276.v1 (CC0), downloaded 2026-12-18, MD5 checked against figshare's
+% (ad4c91be6e79e8d1c3ff03f5ab946ae6).
+%
+% The spreadsheet has 5,056 records (one per specimen group and study) for 1,410 species. One point per
+% species: the geometric means of body mass and brain mass over its adult and unknown-age records
+% (28 young-adult and sub-adult records left out, and with them one species). Brain mass records are
+% used where a species has any (984 species); for the other 425, brain volume times 1.036 g/ml, the
+% density of brain tissue (about 1.03 to 1.04 g/ml, so this moves ln(y) by about 0.035).
+% Rounded to 4 significant figures. Script: ~/Documents/courses/.scratch/am1201-loglog-scripts/species.py.
+%
+% data-mammals-brain-body.csv: species, body mass (kg), brain mass (g), class. Classes for the
+% colours: s = under 1 kg (820 species), m = 1 to 100 kg (499), l = 100 kg and over (90). Rows go
+% heaviest first, so that the small mammals are drawn on top of the crowd near the origin of page 1.
+%
+% Page 1: Euclidean space. Page 2: log-log space, (ln(x), ln(y)) computed by the filters.
+%
+% Until 2026-12-18 (later the same day) the data were the 62 mammals of Allison and Cicchetti (1976),
+% Science 194, 732-734; the author then asked for a larger data set.
+
+\pgfplotsset{
+  mammals/.style={
+    scale only axis,
+    width=2.3in, height=2.3in,
+    grid=major,
+    tick label style={font=\footnotesize},
+    label style={font=\small},
+    scatter/classes={s={mark=*, main}, m={mark=*, supp}, l={mark=*, warn}},
+  },
+  mammal points/.style={
+    scatter,
+    only marks,
+    scatter src=explicit symbolic,
+    mark size=1pt,
+    fill opacity=0.5,
+    draw opacity=0.8,
+  },
+  table/mammal table/.style={
+    col sep=comma,
+    x index=1,
+    y index=2,
+    meta index=3,
+  },
+}
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    mammals,
+    xlabel={body mass \(x\) (kg)},
+    ylabel={brain mass \(y\) (g)},
+    xmin=0, xmax=70000, ymin=0, ymax=8000,
+    xtick={0,20000,...,60000}, ytick={0,2000,...,8000},
+    scaled ticks=false,
+    legend pos=south east,
+    legend style={font=\footnotesize},
+    legend cell align=left,
+    ]
+    \addplot[mammal points] table[mammal table] {./data-mammals-brain-body.csv};
+    \legend{under \(1\) kg, \(1\) to \(100\) kg, \(100\) kg and over}
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[
+    mammals,
+    xlabel={\(\ln\left(x\right)\)},
+    ylabel={\(\ln\left(y\right)\)},
+    xmin=-8, xmax=12, ymin=-8, ymax=12,
+    xtick={-8,-4,...,12}, ytick={-8,-4,...,12},
+    ]
+    \addplot[mammal points, x filter/.expression={ln(x)}, y filter/.expression={ln(y)}] table[mammal table] {./data-mammals-brain-body.csv};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

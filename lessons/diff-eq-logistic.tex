@@ -9,18 +9,18 @@ We develop and analyze a more realistic population model called the \hlmain{logi
   \item one of two fundamental models in biology. The other one is called the Lotka-Volterra model.
 \end{itemize}
 
-{\footnotesize \faYoutube{} Not too excited about population? A solution to the logistic equation, called the Sigmoid curve, is used in early theory of machine learning as an activation function for neural networks. Here is a 20-minute video on neural networks by Grant Sanderson (3Blue1Brown): \url{https://youtu.be/aircAruvnKk}.}
+{\footnotesize \faYoutube{} Not too excited about population? A solution to the logistic equation, called the Sigmoid curve, is used in early theory of machine learning as an activation function for neural networks. Here is a 20-minute video on neural networks by Grant Sanderson (3Blue1Brown): \link*{https://youtu.be/aircAruvnKk}.}
 
 Everyday scientific developments are results of attempting to extend an existing idea just a tiny bit further.  Thinking back to the very first lecture of the term, we discussed how \emph{assumptions and simplifications} affect the validity and utility of models.  To advance science, we attempt to tweak assumptions to capture factors simplified away by existing ideas. 
 % when assumptions break, our model is no longer valid. can't put diesel into a gas car.
 % when there are too many simplifications, our model is no longer useful. 
 
-In Example~\ref{ex:diff-eq-intro}, we discussed the population model \(N'(t) = (B - D) N(t)\) with the assumption that \emph{per capita birth and death rates} were \underline{\hspace{2in}}.  This assumption makes the math simple but not terribly realistic.  We demonstrate how a crowding constraint can be incorporated into a model by retracing the development of the logistic model.  The following is taken from \emph{How Ecologists Develop the Logistic Model} by Pfaff, PRIMUS (\url{https://doi.org/10.1080/10511970.2024.2310249}).
+In Example~\ref{ex:diff-eq-intro}, we discussed the population model \(N'(t) = (B - D) N(t)\) with the assumption that \emph{per capita birth and death rates} were \underline{\hspace{2in}}.  This assumption makes the math simple but not terribly realistic.  We demonstrate how a crowding constraint can be incorporated into a model by retracing the development of the logistic model.  The following is taken from \emph{How Ecologists Develop the Logistic Model} by Pfaff, PRIMUS (\link*{https://doi.org/10.1080/10511970.2024.2310249}).
 
 \blanks*
 \clearpage
 
-\begin{definition}[logistic model]
+\begin{definition}[logistic model] \label{def:diff-eq-logistic-model}
   The population model \(N(t)\) with a growth factor \(r > 0\) and a carrying capacity \(K\) satisfies the differential equation
   \begin{equation} \label{eq:diff-eq-logistic}
     N'(t) = r N(t) \left( 1 - \frac{N(t)}{K} \right).
@@ -29,7 +29,7 @@ In Example~\ref{ex:diff-eq-intro}, we discussed the population model \(N'(t) = (
   The carrying capacity \(K\) is a constant representing the size of a population that the modelled environment can sustain over time.
 \end{definition}
 
-Visualization. \faExternalLink*{} \url{https://colab.research.google.com/drive/193VoMFnAjlcJ7laTlG4G2ioIw-nCkZ6j}
+Visualization. \faExternalLink*{} \link*{https://colab.research.google.com/drive/193VoMFnAjlcJ7laTlG4G2ioIw-nCkZ6j}
 
 We advertised that the logistic model accounts for the crowding effect. Is it really true? We analyze the logistic model \emph{without solving the differential equation}. 
 

@@ -25,7 +25,7 @@
 \section{Fundamentals of Models}
 
 \begin{poll}[t]
-  Suppose the log-log transformation of two quantities \(P\) versus \(Q\) is a straight line with slope \(0.5\).  We must have that \(P\) and \(Q\) exhibit \underline{\hspace{1in}}.  
+  Definition~\ref{main-def:isometry-allometry}. Suppose the log-log transformation of two quantities \(P\) versus \(Q\) is a straight line with slope \(0.5\).  We must have that \(P\) and \(Q\) exhibit \underline{\hspace{1in}}.  
 
   \begin{enumerate} 
     \item isometry
@@ -36,9 +36,8 @@
   \end{enumerate} 
 \end{poll}
 
-
 \begin{poll}
-  Do you side with intern A or B?
+  Example~\ref{main-ex:toucan}. Do you side with intern A or B?
 
   \begin{enumerate}
     \item Intern A.
@@ -50,11 +49,10 @@
 
 \end{poll}
 
-
 \section{Recurrence}
 
 \begin{poll}
-  What recurrence equation do you propose for Example~\ref{main-ex:recursion-investment-model}?
+  Example~\ref{main-ex:recursion-investment-model}. What recurrence equation do you propose?
 
   \begin{enumerate}
     \item \(b_{t} = 0.02 b_{t-1}\)
@@ -66,7 +64,7 @@
 \end{poll}
 
 \begin{poll}
-  What model makes sense for Exercise~\ref{main-ex:recursion-half-life}?  Let's say \(u_{0}\) represents the initial mass of carbon-13.
+  Exercise~\ref{main-ex:recursion-half-life}. What model makes sense?  Let's say \(u_{0}\) represents the initial mass of carbon-13.
 
   \begin{enumerate}
     \item \(u_{0}\) is unknown. \(u_{n} = \frac{1}{2} u_{n-1}\) for all \(n \ge 1\).
@@ -89,9 +87,8 @@
   \end{enumerate}
 \end{poll}
 
-
 \begin{poll}
-  What is a suitable substitution for the recurrence \(p_{0} = 1\) and \(p_{t} = \tfrac{1}{2} p_{t-1} - \tfrac{1}{2}\) for integers \(t \ge 1\)?
+  Exercise~\ref{main-ex:recurrence-solve-formula-substitution}. What is a suitable substitution for the recurrence \(p_{0} = 1\) and \(p_{t} = \tfrac{1}{2} p_{t-1} - \tfrac{1}{2}\) for integers \(t \ge 1\)?
 
   \begin{enumerate} 
     \item \(p_{t} = u_{t} - 1\) and \(u_{0} = 2\).
@@ -105,7 +102,7 @@
 \section{Differential Equations}
 
 \begin{poll}
-  If \(k < 0\), then 
+  Example~\ref{main-eg:DE-qualitative}. If \(k < 0\), then 
 
   \begin{enumerate} 
     \item \(P\) should increase or not change as \(t\) increases.
@@ -117,7 +114,7 @@
 \end{poll}
 
 \begin{poll}
-  Which of the following functions are solutions to \(u'(t) = tu(t)\)?
+  Example~\ref{main-eg:de-solution-intro}. Which of the following functions are solutions to \(u'(t) = tu(t)\)?
 
   \begin{enumerate} 
     \item \(f_{1}(t) = e^{t^{2}}\).
@@ -129,7 +126,7 @@
 \end{poll}
 
 \begin{poll}
-  Which of the following Calc 1000A problems is equivalent to solving \(y' = x^{2}\) with \(y(0) = 4\)?
+  Example~\ref{main-ex:diff-eq-IVP-calc-1000}. Which of the following Calc 1000A problems is equivalent to solving \(y' = x^{2}\) with \(y(0) = 4\)?
   \begin{enumerate} 
     \item Find antiderivatives of \(x^{2}\).
     \item Integrate \(x^{2}\).
@@ -140,7 +137,7 @@
 \end{poll}
 
 \begin{poll}
-  Find all equilibria for \(N' = (2N - 3)(7N-5)^{2}\).
+  Example~\ref{main-eg:equilibria-logistic}. Find all equilibria for \(N' = (2N - 3)(7N-5)^{2}\).
 
   \begin{enumerate}
     \item \(\bar{N} = 3/2\) or \(\bar{N} = 7/5\).
@@ -152,7 +149,7 @@
 \end{poll}
 
 \begin{poll}
-  In Example~\ref{main-eg:equilibria-logistic}, what should \(N'(t)\) be when solving for equilibria?
+  Example~\ref{main-eg:equilibria-logistic}. What should \(N'(t)\) be when solving for equilibria?
 
   \begin{enumerate} 
     \item \(N'(t)\) is some unknown constant.
@@ -166,7 +163,7 @@
 \section{The logistic model}
 
 \begin{poll}
-  Consider the model \(N' = 2 N(1 - N/5)\) with \(N(-5) = 0.0005\). When does the population experience growth rate \(r = 2\)?
+  Definition~\ref{main-def:diff-eq-logistic-model}. Consider the model \(N' = 2 N(1 - N/5)\) with \(N(-5) = 0.0005\). When does the population experience growth rate \(r = 2\)?
 
   \begin{enumerate}
     \item All the time.
@@ -178,7 +175,7 @@
 \end{poll}
 
 \begin{poll}
-  In Example~\ref{main-ex:diff-eq-logistic-fact-check} part 1, how does the population grow according to the model?
+  Example~\ref{main-ex:diff-eq-logistic-fact-check}, part 1. How does the population grow according to the model?
 
   \begin{enumerate}
     \item \(N'(t) = \text{(an unknown constant)} N(t)\).
@@ -192,7 +189,7 @@
 \section{Linear, first-order differential equations}
 
 \begin{poll}
-  What is the integrating factor for Example~\ref{main-ex:diff-eq-linear-first-order-1}?
+  Example~\ref{main-ex:diff-eq-linear-first-order-1}. What is the integrating factor?
 
   \begin{enumerate}
     \item \(2/t\)
@@ -204,7 +201,7 @@
 \end{poll}
 
 \begin{poll}[c]
-  What is the general solution for \(e^{t}u'(t) - u(t) - 1 = 0\)?
+  Exercise~\ref{main-ex:diff-eq-linear-first-order-fairy-dust}. What is the general solution for \(e^{t}u'(t) - u(t) - 1 = 0\)?
 
   \begin{enumerate}
     \item \(u(t) = e^{-e^{t}} + C\)
@@ -218,7 +215,7 @@
 \section{Mixing problems}
 
 \begin{poll}
-  Which of the following statements are true?
+  Example~\ref{main-eg:diff-eq-model-intro}. Which of the following statements are true?
 
   \begin{enumerate} 
     \item The liquid outflow rate is constant.
@@ -230,11 +227,11 @@
 \end{poll}
 
 \begin{poll}[c]
-  What is the outflow rate of change of sodium chloride in Exercise~\ref{main-ex:diff-eq-model-mixing-1}? Include units.
+  Exercise~\ref{main-ex:diff-eq-model-mixing-1}. What is the outflow rate of change of sodium chloride? Include units.
 \end{poll}
 
 \begin{poll}[c]
-  What is the outflow rate of change of sodium chloride in Exercise~\ref{main-ex:diff-eq-model-mixing-1}?
+  Exercise~\ref{main-ex:diff-eq-model-mixing-1}. What is the outflow rate of change of sodium chloride?
 
   \begin{enumerate}
     \item \(10 \text{mL}/\text{sec}\) 
@@ -246,7 +243,7 @@
 \end{poll}
 
 \begin{poll}[c]
-  What if there is an additional condition that the rate of change of the substance is proportional to its mass with a proportionality constant \(k\)?
+  Exercise~\ref{main-ex:diff-eq-model-mixing-1}. What if there is an additional condition that the rate of change of the substance is proportional to its mass with a proportionality constant \(k\)?
 
   \begin{enumerate}
     \item Add \(k u(t)\) to the right-hand side.
@@ -260,7 +257,7 @@
 \section{Classification}
 
 \begin{poll}[t]
-  Classify the differential equation \(u'(t) = u(t) + t^{2} + 1\). Choose all that apply.
+  Definition~\ref{main-def:diff-eq-classification-linear-first-order}. Classify the differential equation \(u'(t) = u(t) + t^{2} + 1\). Choose all that apply.
 
   \begin{enumerate}
     \item Linear
@@ -274,7 +271,7 @@
 \section{Bernoulli substitution}
 
 \begin{poll}[t]
-  Do we apply the Bernoulli substitution to the independent or the dependent variable of the differential equation?
+  Method~\ref{main-method:bernoulli-sub}. Do we apply the Bernoulli substitution to the independent or the dependent variable of the differential equation?
 
   \begin{enumerate} 
     \item The dependent variable.
@@ -286,7 +283,7 @@
 \end{poll}
 
 \begin{poll}[t]
-  To which differential equation does the Bernoulli equation apply?
+  Example~\ref{main-ex:diff-eq-bernoulli-when}. To which differential equation does the Bernoulli equation apply?
 
   \begin{enumerate} 
     \item \(v'(t) + (3v(t))^{2} = 1\)
@@ -298,7 +295,7 @@
 \end{poll}
 
 \begin{poll}[t]
-  Choose an appropriate substitution to transform
+  Method~\ref{main-method:bernoulli-sub}. Choose an appropriate substitution to transform
   \[
     s'(t) + (t-1)s(t)^{9} = s(t) t^{10}.
   \]
@@ -313,7 +310,7 @@
 \end{poll}
 
 \begin{poll}[t]
-  What is the Bernoulli substitution for the logistic equation?
+  Exercise~\ref{main-ex:diff-eq-bernoulli-logistic}. What is the Bernoulli substitution for the logistic equation?
 
   \begin{enumerate}
     \item \(u(t) = N(t)^{-1}\) and \(u'(t) = -N(t)^{-2}\).
@@ -327,7 +324,7 @@
 \section{Autonomous equations}
 
 \begin{poll}
-  How many equilibria does \(y'(x) = (y(x) + 3)^{200} (3y(x) - 2) (1/3 - 5y(x))\) have?
+  Example~\ref{main-ex:diff-eq-phase-line-find-equilibria}. How many equilibria does \(y'(x) = (y(x) + 3)^{200} (3y(x) - 2) (1/3 - 5y(x))\) have?
 
   \begin{enumerate}
     \item None.
@@ -338,9 +335,8 @@
   \end{enumerate}
 \end{poll}
 
-
 \begin{poll}
-  Consider the differential equation \[u'(t) = u(t)(3 - u(t)/2)(2 - u(t))(u(t) - 5).\]
+  Example~\ref{main-ex:diff-eq-phase-line-long-term}. Consider the differential equation \[u'(t) = u(t)(3 - u(t)/2)(2 - u(t))(u(t) - 5).\]
 
   Evaluate \(\lim_{t \to \infty} u(t)\) given \(u(0) = 1\).
 \end{poll}
@@ -348,7 +344,7 @@
 \section{Probability}
 
 \begin{poll}[c]
-  Let's play a classic probability game.
+  Exercise~\ref{main-ex:probability-three-houses}. Let's play a classic probability game.
 
   A street has three houses, painted either black or white. We know one house is painted black. What is the chance that one of the houses is painted white?
 
@@ -365,7 +361,7 @@
 \end{poll}
 
 \begin{poll}[t]
-  Dr. Wurst's hot dog test returns a \underline{\hspace{2cm}} for me.
+  Definition~\ref{main-def:errors}. Dr. Wurst's hot dog test returns a \underline{\hspace{2cm}} for me.
 
   \begin{enumerate}
     \item true negative
@@ -377,13 +373,13 @@
 \end{poll}
 
 \begin{poll}[c]
-  Does it make sense to say ``the probability of winning the lottery is \(50\%\)?''
+  Definition~\ref{main-def:probability-of-an-event}. Does it make sense to say ``the probability of winning the lottery is \(50\%\)?''
 
   Articulate your reasoning. 
 \end{poll}
 
 \begin{poll}
-  If we know \(P\left(E \cup F\right) = 1\), can we be sure that \(E \cup F\) is the entire sample space?
+  Example~\ref{main-ex:mutually-exclusive-exhaustive-relations}. If we know \(P\left(E \cup F\right) = 1\), can we be sure that \(E \cup F\) is the entire sample space?
 
  \begin{enumerate}
     \item Yes.
@@ -395,7 +391,7 @@
 \end{poll}
 
 \begin{poll}
-  Which of the following \emph{together} imply that \(E_{1},E_{2}\) are mutually exclusive and exhaustive?
+  Example~\ref{main-ex:mutually-exclusive-exhaustive-relations}. Which of the following \emph{together} imply that \(E_{1},E_{2}\) are mutually exclusive and exhaustive?
 
   \begin{enumerate}
     \item \(P\left(E_{1} \cap E_{2}\right) = 0\)
@@ -407,7 +403,7 @@
 \end{poll}
 
 \begin{poll}
-  If we know \(P\left(E \cap F\right) = 0\), can we be sure that \(E\) and \(F\) are mutually exclusive?
+  Example~\ref{main-ex:mutually-exclusive-exhaustive-relations}. If we know \(P\left(E \cap F\right) = 0\), can we be sure that \(E\) and \(F\) are mutually exclusive?
 
 \begin{enumerate}
     \item Yes.
@@ -419,7 +415,7 @@
 \end{poll}
 
 \begin{poll}
-  If we know \(P\left(E_{1} \cap E_{2} \cap E_{3}\right) = 0\), can we be sure that \(E_{1}, E_{2}, E_{3}\) are mutually exclusive?
+  Example~\ref{main-ex:mutually-exclusive-three-or-more}. If we know \(P\left(E_{1} \cap E_{2} \cap E_{3}\right) = 0\), can we be sure that \(E_{1}, E_{2}, E_{3}\) are mutually exclusive?
 
   \begin{enumerate}
     \item Yes.
@@ -431,7 +427,7 @@
 \end{poll}
 
 \begin{poll}
-  What is \(P\left(\text{false negative}\right)\) in Example~\ref{main-ex:errors-pregnancy-test}?
+  Example~\ref{main-ex:errors-pregnancy-test}. What is \(P\left(\text{false negative}\right)\)?
 
   \begin{enumerate}
     \item \(1/3\)
@@ -442,7 +438,7 @@
 \end{poll}
 
 \begin{poll}
-  Which of the following equations are true?
+  Definition~\ref{main-def:errors}. Which of the following equations are true?
 
   \begin{enumerate}
     \item \(P\left(\text{true positives}\right) + P\left(\text{true negatives}\right) = 1\)
@@ -454,7 +450,7 @@
 \end{poll}
 
 \begin{poll}
-  If we were to choose a test to screen for migraine, we want ...
+  Definition~\ref{main-def:errors}. If we were to choose a test to screen for migraine, we want ...
 
   \begin{enumerate}
     \item true positive rate to be high.
@@ -466,7 +462,7 @@
 \end{poll}
 
 \begin{poll}
-  A test for a life-threatening nut allergy has a high false negative rate. 
+  Definition~\ref{main-def:errors}. A test for a life-threatening nut allergy has a high false negative rate. 
 
   \begin{enumerate}
     \item There will be dangerous consequences.
@@ -478,7 +474,7 @@
 \end{poll}
 
 \begin{poll}
-  A test for lactose intolerance has a high false negative rate. 
+  Definition~\ref{main-def:errors}. A test for lactose intolerance has a high false negative rate. 
 
   \begin{enumerate}
     \item There will be dangerous consequences.
@@ -490,7 +486,7 @@
 \end{poll}
 
 \begin{poll}
-  Consider \(P\left(\text{rain}\right)\) and \(P\left(\text{rain} \mid \text{wearing black socks}\right)\) for days in February. Do you expect them to be different?
+  Definition~\ref{main-def:independence}. Consider \(P\left(\text{rain}\right)\) and \(P\left(\text{rain} \mid \text{wearing black socks}\right)\) for days in February. Do you expect them to be different?
 
   \begin{enumerate}
     \item Yes!
@@ -502,8 +498,9 @@
 \end{poll}
 
 \section{Random Variables}
+
 \begin{poll}[c]
-  In Example~\ref{main-ex:drv-coin-tosses-until-tail}, what is the probability that at most 3 tosses are required before a tail appears?
+  Example~\ref{main-ex:drv-coin-tosses-until-tail}. What is the probability that at most 3 tosses are required before a tail appears?
   \begin{enumerate}
     \item \(1/8\)
     \item \(1/2 + 1/4 + 1/8\)
@@ -514,7 +511,7 @@
 \end{poll}
 
 \begin{poll}
-  Which version of Example~\ref{main-ex:drv-betting-game} do you think you can make a profit in the long run if the payout is \(3\) cookies?
+  Example~\ref{main-ex:drv-betting-game}. Which version do you think you can make a profit in the long run if the payout is \(3\) cookies?
 
   \begin{enumerate}
     \item The version with a fixed guess.
@@ -526,7 +523,7 @@
 \end{poll}
 
 \begin{poll}
-  Which version of Example~\ref{main-ex:drv-betting-game} do you think you can make a profit in the long run if the payout is \(6\) cookies?
+  Example~\ref{main-ex:drv-betting-game}. Which version do you think you can make a profit in the long run if the payout is \(6\) cookies?
 
   \begin{enumerate}
     \item The version with a fixed guess.
@@ -538,13 +535,12 @@
 \end{poll}
 
 \begin{poll}[c]
-  Which functions in Example~\ref{main-ex:crv-valid-pdfs} are valid probability density function(s)?
+  Example~\ref{main-ex:crv-valid-pdfs}. Which functions are valid probability density function(s)?
 
-  % Note to self: Remember to start a multiple answer poll.
 \end{poll}
 
 \begin{poll}
-  Suppose \(X\) is a continuous random variable. Which of the following is true?
+  Exercise~\ref{main-ex:crv-pdf-from-cdf}. Suppose \(X\) is a continuous random variable. Which of the following is true?
 
   \begin{enumerate}
     \item \(f'(x) = F(x)\)
@@ -555,9 +551,8 @@
   \end{enumerate}
 \end{poll}
 
-
 \begin{poll}
-  If we are given the CDF \(F(x)\) of a continuous random variable \(X\) and want to calculate \(E(X)\), what do we calculate?
+  Definition~\ref{main-def:crv-expectation}. If we are given the CDF \(F(x)\) of a continuous random variable \(X\) and want to calculate \(E(X)\), what do we calculate?
 
   \begin{multicols}{2}
     \begin{enumerate}
@@ -571,11 +566,10 @@
   \end{multicols}
 \end{poll}
 
-
 \section{Simulation}
 
 \begin{poll}
-  If a placebo experiment's z-score is more extreme than that of the original experiment, then it should be labelled
+  Example~\ref{main-ex:simulation}. If a placebo experiment's z-score is more extreme than that of the original experiment, then it should be labelled
 
   \begin{multicols}{2}
     \begin{enumerate}
@@ -590,7 +584,7 @@
 \end{poll}
 
 \begin{poll}
-  Which probability is the likelihood that our hypothesis \hlsupp{\emph{ABC causes \cancel{weight} mass loss}} is wrong?
+  Example~\ref{main-ex:simulation}. Which probability is the likelihood that our hypothesis \hlsupp{\emph{ABC causes \cancel{weight} mass loss}} is wrong?
 
   \begin{enumerate}
     \item \(P\left(\text{false positive}\right)\)
@@ -604,7 +598,7 @@
 \section{Linear algebra}
 
 \begin{poll}
-  Which of the following is equal to \(\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix} \begin{bmatrix}x_{1} \\ x_{2}\end{bmatrix}\)?
+  Example~\ref{main-ex:linalg-vectors-matrix-to-system}. Which of the following is equal to \(\begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix} \begin{bmatrix}x_{1} \\ x_{2}\end{bmatrix}\)?
   \begin{multicols}{2}
     \begin{enumerate}
       \item \(\begin{bmatrix} x_{1} + 2 x_{2} \\ 3x_{1} + 4x_{2} \end{bmatrix}\)
@@ -616,9 +610,8 @@
   \end{multicols}
 \end{poll}
 
-
 \begin{poll}[c]
-  Consider the transition diagram. Which statements are true?
+  Exercise~\ref{main-ex:age-structure-transition-diagram}. Consider the transition diagram. Which statements are true?
   \begin{center}
     \includegraphics{./standalones/diagram_transition.pdf}
   \end{center}
@@ -635,7 +628,7 @@
 \end{poll}
 
 \begin{poll}
-  Mental math only: Solve \(\left\{\begin{array}{rcrcr}  2 v_{1} && &=& v_{1} \\ -6 v_{1} &-& v_{2} &=& -v_{2} \end{array}\right.\).
+  Example~\ref{main-ex:eigenvectors-real}. Mental math only: Solve \(\left\{\begin{array}{rcrcr}  2 v_{1} && &=& v_{1} \\ -6 v_{1} &-& v_{2} &=& -v_{2} \end{array}\right.\).
 
   \begin{enumerate}
     \item What do I do with \(v_{2} = v_{2}\) or \(0 = 0\)?
@@ -647,7 +640,7 @@
 \end{poll}
 
 \begin{poll}
-  Which of the following vectors is an eigenvector for \(A = \begin{bmatrix} 2 & 0 \\ -6 & -1 \end{bmatrix}\)?
+  Example~\ref{main-ex:eigen-test-eigenvectors}. Which of the following vectors is an eigenvector for \(A = \begin{bmatrix} 2 & 0 \\ -6 & -1 \end{bmatrix}\)?
 
   \begin{multicols}{2}
     \begin{enumerate}
@@ -661,7 +654,7 @@
 \end{poll}
 
 \begin{poll}
-  Find eigenvectors of \(\begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}\) with eigenvalue \(i\).
+  Example~\ref{main-ex:eigenvectors-complex}. Find eigenvectors of \(\begin{bmatrix} 0 & 1 \\ -1 & 0 \end{bmatrix}\) with eigenvalue \(i\).
 
   \begin{multicols}{2}
     \begin{enumerate}
@@ -675,7 +668,7 @@
 \end{poll}
 
 \begin{poll}
-  True or false? If \(\vec{v}\) is an eigenvector for \(A\), then \(-\vec{v}\) is also an eigenvector for \(A\).
+  Definition~\ref{main-def:eigenvector}. True or false? If \(\vec{v}\) is an eigenvector for \(A\), then \(-\vec{v}\) is also an eigenvector for \(A\).
 
   \begin{enumerate}
     \item True
@@ -687,7 +680,7 @@
 \end{poll}
 
 \begin{poll}
-  What changes to the solution of this example if we use a different set of eigenvectors?
+  Example~\ref{main-ex:age-structured-recurrence-solution}. What changes to the solution of this example if we use a different set of eigenvectors?
 
   \begin{enumerate}
     \item The solution would be wrong because there is only one choice for the two eigenvectors.
@@ -713,7 +706,7 @@
 \end{poll}
 
 \begin{poll}
-  Are you in favour of relocating sharks?
+  Example~\ref{main-ex:predator-prey-tuna-sharks}. Are you in favour of relocating sharks?
 
   \begin{enumerate}
     \item Yes.
@@ -731,7 +724,7 @@
 \end{poll}
 
 \begin{poll}
-  A dominant eigenvector is \ldots{}
+  Method~\ref{main-method:long-term-behaviour-dominant}. A dominant eigenvector is \ldots{}
 
   \begin{enumerate}
     \item the longest eigenvector.

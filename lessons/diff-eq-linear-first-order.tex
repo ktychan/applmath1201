@@ -21,7 +21,7 @@ Solving a differential equation is one way to make sense of the unknown function
   \end{equation}
 \end{thm}
 
-\begin{example}
+\begin{example} \label{ex:diff-eq-linear-first-order-tube-ivp}
   Solve the IVP \(G'(t) = 1 - 0.1 G(t)\) and \(G(0) = 0\) from Example~\ref{eg:diff-eq-model-intro}.
 
   \blanks{20}
@@ -83,7 +83,7 @@ Solving initial-value problems requires us to combine the general solution and t
   \blanks{20}
 \end{example}
 
-\begin{exercise}[concept check]
+\begin{exercise}[concept check] \label{ex:diff-eq-linear-first-order-1-another-ivp}
   Continue from Example~\ref{ex:diff-eq-linear-first-order-1}. Solve the initial-value problem 
   \[
     u'(t) + \frac{2}{t} u(t) = t^{2} \quad\text{and}\quad u(10) = \sqrt{2}.
@@ -94,7 +94,7 @@ Solving initial-value problems requires us to combine the general solution and t
 \clearpage
 
 In real-life applications, we often wish to understand the long-term behaviour of our models. However, be very careful about when to use phase-line analysis. \hlwarn{Phase-line analysis only applies to autonomous equations.} The following DE is NOT autonomous. Therefore, we solve the DE and calculate the required limit as we did in Calc~1000A.
-\begin{exercise}
+\begin{exercise} \label{ex:diff-eq-linear-first-order-fairy-dust}
   The mass of radioactive\footnote{Fairy dust is probably radioactive because they seem to lose their magic exponentially quickly.} fairy dust \(u(t)\) satisfies
   \[
     e^{t}u'(t) - u(t) - 1 = 0 \text{ with an unknown mass at \(t = 0\)}.
@@ -105,7 +105,7 @@ In real-life applications, we often wish to understand the long-term behaviour o
 \end{exercise}
 \clearpage
 
-\begin{exercise}[concept check]
+\begin{exercise}[concept check] \label{ex:diff-eq-linear-first-order-ivp-check}
   Solve the initial-value problem \(u'(t) - \frac{2}{t+1} u(t) = t\) and \(u(0) = \pi \).
 
   \blanks*

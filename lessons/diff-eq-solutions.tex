@@ -4,7 +4,7 @@
 
 In a differential equation, the \hlmain{dependent} variable, say \(u(t)\), is the \hlmain{unknown}. \emph{One} way to make sense of a differential equation is to try to \emph{solve it} --- express the unknown as down-to-earth functions (plural!) of the independent variable \(t\). 
 
-\begin{definition}[solutions (plural!) of differential equations]
+\begin{definition}[solutions (plural!) of differential equations] \label{def:diff-eq-solution}
   Suppose we have a differential equation whose unknown is \(u(t)\).
 
   A function \(f(t)\) is \hlmain{a solution of the differential equation} if we can \hlsupp{produce an equality} \emph{after} replacing \(u(t)\) in the DE with \(f(t)\).  
@@ -23,7 +23,7 @@ In a differential equation, the \hlmain{dependent} variable, say \(u(t)\), is th
 \clearpage
 
 Here is a suggestion to manage a long computation especially if you tend to make little calculation mistakes.
-\begin{method}
+\begin{method} \label{method:diff-eq-check-solution}
   Suppose we want to check if a proposed function \(f(t)\) is a solution to a given differential equation whose unknown is \(u(t)\).
 
   \textbf{Prepare}.
@@ -42,7 +42,7 @@ Here is a suggestion to manage a long computation especially if you tend to make
   \textbf{Decide}. Assuming no mistake was made, if you get \(0\) at the end, then \(f(t)\) is a solution; otherwise, \(f(t)\) is not a solution.
 \end{method}
 
-\begin{exercise}[concept check]
+\begin{exercise}[concept check] \label{ex:diff-eq-check-solution}
   Which of the following is a solution to \(\frac{dy}{dt} - 2y = 2t - 1\)?
   \[
     f_{1}(t) = 3e^{2t} - 1, \qquad f_{2}(t) = 3e^{2t} - 2.
@@ -53,7 +53,7 @@ Here is a suggestion to manage a long computation especially if you tend to make
 \clearpage
 
 
-\begin{definition}[Solutions to IVP]
+\begin{definition}[Solutions to IVP] \label{def:diff-eq-ivp-solution}
   Suppose we have an initial-value problem whose initial condition is \(u(0)\).  
 
   A function \(f(t)\) is \emph{the} (one and only) solution to the IVP if 
@@ -74,7 +74,7 @@ Exercise~\ref{eg:de-solution-intro-ivp} is a sequel of Example~\ref{eg:de-soluti
 \end{exercise}
 
 Pro-tip: Always check the initial condition first.
-\begin{exercise}
+\begin{exercise} \label{ex:diff-eq-check-ivp-solution}
   Which of the following is the solution to \(y(x)y'(x) = x\) with initial condition \(y(0) = -1\)?
   \[
     \qquad \sqrt{2x} - 1, \qquad \sqrt{2x - 1}, \qquad -\sqrt{2x + 1}.

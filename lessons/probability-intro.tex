@@ -20,27 +20,27 @@ In probability, the word \emph{event} should be understood as ``\emph{in the eve
 \end{example}
 
 Events and their sample space \emph{together} give us the language of probability.
-\begin{definition}[probability]
+\begin{definition}[probability] \label{def:probability-of-an-event}
   The \hlmain{probability of an event} \(E\) in a sample space \(\Omega\) is defined to be
   \begin{equation} \label{eq:probability}
     P\left(E\right) = \frac{\text{number of outcomes in \(E\)}}{\text{total number of outcomes in \(\Omega\)}}.
   \end{equation}
 \end{definition}
 A probability is a number \underline{\hspace{3in}}. To calculate a probability from first principles is to identify the sample space, the event and \emph{then} use Equation~\eqref{eq:probability}.
-\begin{example}
+\begin{example} \label{ex:probability-die-even}
   Find the probability of getting an even number after rolling a six-sided die \emph{once}.
 
   \blanks*
 \end{example}
 \clearpage
 
-\begin{example}
+\begin{example} \label{ex:probability-two-coins}
   We flip a coin twice.  What is the probability that we get at least one tail?
 
   \blanks{20}
 \end{example}
 
-\begin{example}[human genetics]
+\begin{example}[human genetics] \label{ex:probability-genetics}
   Consider a simple genetic trait controlled by a single gene \(A\) which can be either dominant (denoted by \(A+\)) or recessive (denoted by \(A-\)).
 
   Humans carry two copies of most genes, one from each biological parent. Suppose a child inherits a trait from their parents who each carry one dominant and one recessive gene. What is the probability that the child carries
@@ -53,13 +53,13 @@ A probability is a number \underline{\hspace{3in}}. To calculate a probability f
 \end{example}
 \clearpage
 
-\begin{exercise}[concept check]
+\begin{exercise}[concept check] \label{ex:probability-two-dice}
   We roll two four-sided dice, one blue and one red.  Assuming the faces are labelled \(1,2,3,4\), what is the probability that the sum is \(6\)?
 
   \blanks{15}
 \end{exercise}
 
-\begin{exercise}[concept check]
+\begin{exercise}[concept check] \label{ex:probability-marbles}
   Suppose we have two bags of marbles.  The first bag has a white and a black marble.  The second bag has a red, a blue and a green marble.
 
   Consider an experiment where we draw one marble from each bag.  Determine the sample space and find the probability of drawing a white and a green marble. 
@@ -67,7 +67,7 @@ A probability is a number \underline{\hspace{3in}}. To calculate a probability f
   \blanks{15}
 \end{exercise}
 
-\begin{exercise}[concept check]
+\begin{exercise}[concept check] \label{ex:probability-alleles}
   Alleles are variants of genes that determine traits.  A gene that determines eye colour might have an allele for brown eyes and an allele for blue eyes.
 
   Suppose for a particular trait, an organism inherits \(0,1,2\) alleles from its mother and \(0\) or \(1\) alleles from its father, what is the probability that the organism inherits \(2\) alleles?
@@ -78,7 +78,7 @@ A probability is a number \underline{\hspace{3in}}. To calculate a probability f
 
 The following is a variant of a classic probability puzzle. You only need Definition~\ref{def:probability} to solve it. You do not need\footnote{Conditional probability only helps write the solution succinctly.} the concept of conditional probability.
 
-\begin{exercise}[challenge of the week]
+\begin{exercise}[challenge of the week] \label{ex:probability-three-houses}
   Suppose a street has three houses all painted either black or white. It is known that one of them is painted black. What is the probability that the street has at least one white house?
 
   {\footnotesize The usual way to pose this puzzle goes like this. A family has three children. If we know one of the kids is a boy, what is the probability that the family has at least one girl?}

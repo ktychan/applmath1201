@@ -57,19 +57,19 @@ We have a relation, called the \emph{principle of inclusion-exclusion},
 
 Here are two typical calculations using probability laws, one using a Venn diagram and the other using algebraic relations.
 
-\begin{example}
+\begin{example} \label{ex:probability-laws-sets}
   Suppose the sample space is \(\Omega = \{1,2,\ldots,8\}\). Let \(A = \{1,2,8\}\), \(B = \{2,5,8\}\) and \(C = \{3,4,5,6\}\).  Find the probability \(P\left( C^{c} \cup (A \cap B) \right)\).
   
   \blanks{15}
 \end{example}
 
-\begin{example}
+\begin{example} \label{ex:probability-laws-complement-of-union}
   Suppose \(P\left(E\right) = 0.6\), \(P\left(F\right) = 0.45\) and \(P\left(E \cap F\right) = 0.4\). Calculate \(P\left( (E \cup F)^{c}\right)\).
 
   \blanks{15}
 \end{example}
 
-\begin{exercise}
+\begin{exercise} \label{ex:probability-laws-union-with-complement}
   Given \(P\left(E\right) = 0.5\), \(P\left(F\right) = 0.2\) and \(P\left(E \cap F\right) = 0.05\). Find \(P\left(E \cup F^{c}\right)\).
 
   \blanks*
@@ -91,7 +91,7 @@ Here are two typical calculations using probability laws, one using a Venn diagr
 
 It is often natural to group outcomes by non-overlapping characteristic, e.g., grouping of patients by age group. The probability term is \hlmain{mutually exclusive} and \hlmain{exhaustive} events.
 
-\begin{definition}[mutually exclusive and exhaustive]
+\begin{definition}[mutually exclusive and exhaustive] \label{def:mutually-exclusive-exhaustive}
   Two events \(E, F\) in a sample space \(\Omega\) are \hlmain{mutually exclusive} if \(E \cap F\) is empty. 
 
   Events \(E_{1}, \ldots, E_{n}\) in a sample space \(\Omega\) are \hlmain{mutually exclusive and exhaustive} if \hlattn{every} outcome in \(\Omega\) belongs to \hlattn{exactly one} of these events, no outcome is left behind and no outcome outside of the sample space is included. The precise relations are
@@ -104,7 +104,7 @@ It is often natural to group outcomes by non-overlapping characteristic, e.g., g
 
 
 % \begin{example}
-%   The next Ontario election is on February 27, 2025 (\url{https://www.elections.on.ca}). Let \(\Omega\) be Ontario voters. Which of the following describe mutually exclusive and exhaustive events for \(\Omega\)?
+%   The next Ontario election is on February 27, 2025 (\link*{https://www.elections.on.ca}). Let \(\Omega\) be Ontario voters. Which of the following describe mutually exclusive and exhaustive events for \(\Omega\)?
 %
 %   \begin{enumerate}[label=(\alph*)]
 %     \item \(\{ \text{ under 21 }\}, \{ \text{ university students } \}, \{ \text{ everybody else } \}\)
@@ -114,7 +114,7 @@ It is often natural to group outcomes by non-overlapping characteristic, e.g., g
 %   \end{enumerate}
 % \end{example}
 
-\begin{example}
+\begin{example} \label{ex:mutually-exclusive-which}
   Let \(\Omega = \{1,2,3,4,5,6\}\) be the sample space. Which events are mutually exclusive?
 
   \begin{enumerate}[label=(\alph*)]
@@ -127,7 +127,7 @@ It is often natural to group outcomes by non-overlapping characteristic, e.g., g
 \end{example}
 \vfill{}
 
-\begin{exercise}[concept check]
+\begin{exercise}[concept check] \label{ex:mutually-exclusive-exhaustive-which}
   Let \(\Omega = \{1,2,\ldots,10\}\) be the sample space. Which events together are mutually exclusive and exhaustive?
 
     \begin{enumerate}[label=(\alph*)]
@@ -142,7 +142,7 @@ It is often natural to group outcomes by non-overlapping characteristic, e.g., g
 \clearpage
 
 We can recognize mutually exclusive and exhaustive events from relations of their probabilities.
-\begin{example}
+\begin{example} \label{ex:mutually-exclusive-exhaustive-relations}
   Assume \(E_{1}, E_{2}\) are events in a sample space \(\Omega\).  Which of the following \emph{together} imply that \(E_{1}, E_{2}\) are mutually exclusive and exhaustive?
   \begin{enumerate}[label=(\alph*)]
     \item \(P\left(E_{1} \cap E_{2}\right) = 0\).

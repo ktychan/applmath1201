@@ -2,10 +2,31 @@
 \documentclass[../main.tex]{subfiles}
 \begin{document} \section{Power rule models \texorpdfstring{\(y =  c x^{\alpha}\)}{} and log-log transformation}
 
-Visualization is often a helpful method to \emph{make sense} of data collected from empirical studies.
+Visualization is often a helpful method to \emph{make sense} of data collected from empirical studies. In this section, we study data and mathematical techniques related to the power rule models
+\[
+  y = (\text{constant}) x^{\alpha}.
+\]
 
-\begin{definition}[log-log space]
-  A point \((x,y)\) in the Euclidean space corresponds to \((\ln\left(x\right), \ln\left(y\right))\) in the log-log space, and a point \((\alpha,\beta)\) in the (natural) log-log space corresponds to \((e^{\alpha}, e^{\beta})\) in the Euclidean space. 
+The plots in Figure~\ref{fig:log-log-spacing} show the brain mass and body mass of \(1,409\) mammal species, from \emph{Breakdown of brain--body allometry and the encephalization of birds and mammals} by Tsuboi et al., Nature Ecology \& Evolution (\link*{https://doi.org/10.1038/s41559-018-0632-1}). The data are obtained from \link*{https://doi.org/10.6084/m9.figshare.6803276.v1}.
+
+% Data and source: ../standalones/plot-mammals-brain-body.tex.
+\begin{figure}[H]
+  \centering
+
+  \hfill{}
+  \includestandalone[page=1]{../standalones/plot-mammals-brain-body}
+  \hfill{}
+  \includestandalone[page=2]{../standalones/plot-mammals-brain-body}
+  \hfill{}
+
+  \caption{Brain mass \(y\) (g) against body mass \(x\) (kg) of \(1,409\) mammal species, in the Euclidean space (left) and in the log-log space (right).}
+  \label{fig:log-log-spacing}
+\end{figure}
+
+The left plot is not very informative because it is dominated by the data from heavier\footnote{It turns out whales can weigh more than 60 tonnes.} mammals.  The right plot shows all data points in log (base \(e\)) scales.  The transformation from Euclidean (the usual \(xy\)-coordinates) to log-scales is called the \emph{log-log transformation}.
+
+\begin{definition}[log-log space] \label{def:log-log-space}
+  A point \((x,y)\) with \(x > 0\) and \(y > 0\) in the Euclidean space corresponds to \((\ln\left(x\right), \ln\left(y\right))\) in the log-log space, and a point \((\alpha,\beta)\) in the (natural) log-log space corresponds to \((e^{\alpha}, e^{\beta})\) in the Euclidean space. 
 
   In symbols, we have
   \[
@@ -14,8 +35,21 @@ Visualization is often a helpful method to \emph{make sense} of data collected f
     \underbrace{\left(e^{\alpha}, e^{\beta}\right)}_{\text{Euclidean}} \longmapsfrom \underbrace{\left(\alpha,\beta\right)}_{\text{log-log}}.
   \]
 \end{definition}
+\blanks*
+\clearpage
 
-\blanks{5}
+% (e^0, e^2), (e^3, e^4)
+\begin{exercise} \label{ex:log-log-euclidean-to-log-log}
+  Consider the point \((20, 50)\) in the Euclidean space. Sketch its corresponding point in the log-log space. Use a calculator to approximate \(\ln\left(\cdots\right)\) values.
+
+  \blanks{10}
+\end{exercise}
+
+\begin{exercise} \label{ex:log-log-log-log-to-euclidean}
+  Consider the point \((4, 3)\) in the log-log space. Sketch its corresponding point in the Euclidean space. Use a calculator to approximate \(e^{(\cdots)}\) values.
+
+  \blanks{10}
+\end{exercise}
 
 \begin{figure}[H] % [h] for here, [ht] for here top, [hb] for here bottom
   \centering
@@ -31,35 +65,35 @@ Visualization is often a helpful method to \emph{make sense} of data collected f
 \end{figure}
 
 \faExclamationTriangle{} Axis labels tell us whether a plot is given in Euclidean or log-log space.
-
-% (e^0, e^2), (e^3, e^4)
-\begin{exercise}
-  Consider the point \((20, 50)\) in the Euclidean space. Sketch its corresponding point in the log-log space. Use a calculator to approximate \(\ln\left(\cdots\right)\) values.
-
-  \blanks{5}
-\end{exercise}
-
-\begin{exercise}
-  Consider the point \((4, 3)\) in the log-log space. Sketch its corresponding point in the Euclidean space. Use a calculator to approximate \(e^{(\cdots)}\) values.
-
-  \blanks*
-\end{exercise}
-
 \clearpage
-\begin{definition}[log-log transformation]
-  The (natural) log-log transformation of an equation \(y = c x^{\alpha}\) is
+
+We play with the data from Tsuboi et al. It is hard to see a trend in the Euclidean plot. However, most data points in the log-log plot follow a somewhat linear relation. We are going to eyeball a line (rather than using precise statistical methods) and write down its equation.
+
+\blanks{5}
+
+\begin{figure}[H]
+  \centering
+
+  \hfill{}
+  \includestandalone[page=1]{../standalones/plot-mammals-brain-body}
+  \hfill{}
+  \includestandalone[page=2]{../standalones/plot-mammals-brain-body}
+  \hfill{}
+\end{figure}
+
+What does this equation mean?
+
+\begin{definition}[log-log transformation] \label{def:log-log-transformation}
+  For \(c > 0\) and \(x > 0\), the log-log transformation gives a correspondence between power rule models and their log-log space equivalent expressions:
   \[
-    \ln\left(y\right) = \ln\left(c\right) + \alpha \ln\left(x\right)
+    \underbrace{y = c x^{\alpha}}_{\text{in Euclidean space}}
+    \qquad\longleftrightarrow\qquad
+    \underbrace{\ln\left(y\right) = \ln\left(c\right) + \alpha \ln\left(x\right)}_{\text{in log-log space}}
   \]
-  obtained by applying \(\ln\left(\cdots\right)\) to both sides of \(y = c x^{\alpha}\).
 \end{definition}
 
-\blanks{8}
-
-\begin{example}
-  Sketch the model \(y = 0.135 (\sqrt{x})^{3}\) in the log-log space. 
-
-  Takeaway: A power rule model \(y = c x^{\alpha}\) appears as a \underline{\hspace{2in}} in log-log space.
+\begin{example} \label{ex:log-log-sketch-power-rule}
+  Express the model in log-log space that you wrote down above as a power rule model and sketch it. 
 
   \begin{tikzpicture}
     \begin{axis}[
@@ -68,77 +102,70 @@ Visualization is often a helpful method to \emph{make sense} of data collected f
       xlabel={\(\ln\left(x\right)\)}, 
       xmin={-3},xmax={3},
       ymin={-3},ymax={3},
-      xtick={-2,...,3},ytick={-5,...,3},
+      xtick={-3,...,3},ytick={-5,...,3},
       grid=major,
       ]
     \end{axis}
   \end{tikzpicture}
-
-\end{example}
-
-Given a model in the form \(\ln\left(y\right) = C + \alpha \ln\left(x\right)\), we can undo the log-log transformation by applying \(e^{(\cdots)}\) to both sides.
-
-\begin{example}
-  Sketch the model \(\ln\left(y\right) = 2 - 0.5 \ln\left(x\right)\) in the log-log space and rewrite it in the form \(y = c x^{\alpha}\).
-
-  \includegraphics{../standalones/plot-log-log-5x5-plain.pdf}
 \end{example}
 \clearpage
 
-We should figure out how to read log-log plots because much real-life data is described as graphs. A picture is worth a thousand words (as long as we read it correctly)!
+\faStar{} An important takeaway is that a power rule model \(y = c x^{\alpha}\) appears as a line in the log-log space.  In the log-log space, the line is \(\ln(y) = \ln(c) + \alpha \ln(x)\), and
+\begin{itemize}
+  \item its vertical intercept is \(\ln(c)\), and
+  \item its slope is \(\alpha\).
+\end{itemize}
 
-\begin{exercise}
+\begin{example} \label{ex:log-log-rewrite-power-rule}
+  Sketch the model \(\ln\left(y\right) = 2 - 0.5 \ln\left(x\right)\) in the log-log space and rewrite it in the form \(y = c x^{\alpha}\).
+
+  \includegraphics{../standalones/plot-log-log-5x5-plain.pdf}
+  \blanks*
+\end{example}
+
+
+\begin{exercise} \label{ex:log-log-identify-power-rule}
   The log-log transformation of a model \(y = c x^{\alpha}\) is sketched below.  Identify the model, i.e., figure out \(c\) and \(\alpha\) and write down the equation of the model. 
 
   Approximate all numbers to three decimal places.
 
   \includegraphics{../standalones/plot-log-log-example.pdf}
-\end{exercise}
-
-``Do taller people live longer?'' is a typical question for which a science-informed answer is about proportions. In this case, the exponent in \(y = c x^{\alpha}\) contains the important information, and the constant \(c\) has no effect (you'll see why in Example~\ref{ex:propto}). The \(\propto\) notation is often used.
-\begin{definition} \label{ex:propto}
-  If \(y = (\text{non-zero constant}) x^{\alpha}\), then we write \(y \propto x^{\alpha}\). 
-
-  Conversely, if we write \(y \propto x^{\alpha}\), then \(y = (\text{non-zero constant}) x^{\alpha}\).
-\end{definition}
-
-\faStar{} The \(\propto\) notation dramatically simplifies calculations \hlmain{when we only care about proportions}.
-
-\begin{example}
-  If the radius of a sphere doubles, how does its volume change? Note \(V = \frac{4}{3} \pi r^{3}\).
-
   \blanks*
-\end{example}
-
+\end{exercise}
 \clearpage
-\begin{example}
-  Suppose \(y \propto x^{-1/2}\). If \(x\) is halved, how does \(y\) change?
 
-  \blanks{20}
-\end{example}
+Here is a real-life example that uses power rule models.
 
-Use the \(\propto\) notation to quickly perform the following calculations.
-\begin{exercise}
-  Suppose \(y \propto x^{1/3}\). If \(x\) is scaled by \(1.1\), how does \(y\) change?
+\begin{exercise}[first doses in humans] \label{ex:log-log-drug-dosing}
+  Before a new drug is given to people for the first time, it is tested on animals. The U.S. Food and Drug Administration converts the highest dose that harms none of the animals into a human equivalent dose, assuming that doses scale with body surface area. The plot below shows the body weight \(W\) (kg) and the body surface area \(A\) (\(\text{m}^{2}\)) of \(13\) animal species, an adult and a child in the log-log space. The data are from Table~3 of \emph{Estimating the Maximum Safe Starting Dose in Initial Clinical Trials for Therapeutics in Adult Healthy Volunteers} by the U.S. Food and Drug Administration (\link*{https://www.fda.gov/media/72309/download}).
 
-  \blanks{5}
-\end{exercise}
+  \begin{center}
+    \includestandalone{../standalones/plot-fda-body-surface-area}
+  \end{center}
 
-\begin{exercise}
-  Suppose \(y \propto x^{-1/4}\). If \(x\) is scaled by \(0.65\), how does \(y\) change?
+  \begin{enumerate}[wide]
+    \item A mouse weighs \(0.020\) kg and has a body surface area of \(0.007\) \(\text{m}^{2}\). An adult weighs \(60\) kg and has a body surface area of \(1.62\) \(\text{m}^{2}\). Sketch a line by connecting these two data points to create a model \(A = c W^{\alpha}\). Use your sketch and the log-log transformation to find this model.
 
-  \blanks{5}
-\end{exercise}
+      \blanks*
+      \clearpage
 
-\begin{exercise}
-  Suppose \(y \propto x^{-1/4}\). If \(x\) is scaled by \(1.15\), how does \(y\) change?
+    \item A dose of \(25\) mg/kg (of some drug) harms none of the rabbits in a test, and the rabbits weigh \(4\) kg. Find the dose \(d\) in mg/kg that gives a \(60\) kg adult the same dose per body surface area as a rabbit. The first dose given to people is this dose divided by a safety factor, usually \(10\).
 
-  \blanks{5}
-\end{exercise}
+      Use your model from part 1 to make the prediction as follows.
+      \begin{enumerate}[label=(\alph*)]
+        \item A rabbit receives \(25 \times 4\) mg of the drug in total. Use your model to predict the body surface area of a \(4\) kg rabbit, and find the rabbit's dose per body surface area in mg/\(\text{m}^{2}\).
 
-\begin{exercise}
-  If the radius of a sphere doubles, how does its surface area change? Note \(S = 4 \pi r^{2}\).
+          \blanks*
 
-  \blanks{5}
+        \item An adult receives \(60d\) mg of the drug in total. Use your model to predict the body surface area of a \(60\) kg adult, and write down the adult's dose per body surface area in terms of \(d\).
+          \blanks*
+
+        \item Set the two doses per body surface area equal, and solve for \(d\).
+
+          \blanks*
+      \end{enumerate}
+
+      Compare your answer with the one in Appendix~B of the guidance, on page~20 (page~23 of the linked PDF file on the previous page).
+  \end{enumerate}
 \end{exercise}
 \end{document}

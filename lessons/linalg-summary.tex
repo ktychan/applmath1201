@@ -18,7 +18,7 @@ We can distill a general concept from solving \(A \vec{x} = \vec{b}\) called the
 
 \faStar{} If \(A\) is a square matrix and \(\det\left(A\right) \ne 0\), then \(A\) is invertible. 
 
-\begin{example}
+\begin{example} \label{ex:linalg-summary-invertible}
   Is \(A = \begin{bmatrix} 0 & -1 & 1 \\ 1 & 9 & -1 \\ 1 & 0 & -1\end{bmatrix}\) invertible?
 
   \blanks*
@@ -28,7 +28,7 @@ We can distill a general concept from solving \(A \vec{x} = \vec{b}\) called the
 
 \faStar{} We solved a few equations of the form \(\alpha \vec{u} + \beta \vec{v} = \vec{x}(0)\). The general terminology for this operation is called ``write \(\vec{x}(0)\) as a \hlmain{linear combination} of \(\vec{u}\) and \(\vec{v}\).''
 
-\begin{example}
+\begin{example} \label{ex:linalg-summary-linear-combination}
   Write \(\begin{bmatrix} 1 \\ -1 \end{bmatrix}\) as a linear combination of \(\vec{u} = \begin{bmatrix} -1 \\ 0 \end{bmatrix}\) and \(\vec{u} = \begin{bmatrix} 1 \\ 1 \end{bmatrix}\). 
 
   \blanks{10}
@@ -129,7 +129,7 @@ However, the \(A\) in a recurrence \(\vec{x}(t+1) = A \vec{x}(t)\) is NOT a ``ch
 
 \bigskip
 
-\begin{example}
+\begin{example} \label{ex:linalg-summary-rotation-vector-field}
   Let \(A = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}\).  Use the provided calculations to sketch the vector field for \(F(\vec{x}) = A \vec{x}\) and \(\vec{x}(t+1) = A \vec{x}(t)\).
   \[
     A \begin{bmatrix}  1 \\ 0 \end{bmatrix} = \begin{bmatrix}    0 \\   1 \end{bmatrix},  \quad

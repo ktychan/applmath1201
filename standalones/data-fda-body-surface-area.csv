@@ -1,0 +1,16 @@
+species,body weight (kg),body surface area (m2),km
+Human,60,1.62,37
+Child,20,0.8,25
+Mouse,0.02,0.007,3
+Hamster,0.08,0.016,5
+Rat,0.15,0.025,6
+Ferret,0.3,0.043,7
+Guinea pig,0.4,0.05,8
+Rabbit,1.8,0.15,12
+Dog,10,0.5,20
+Monkey,3,0.25,12
+Marmoset,0.35,0.06,6
+Squirrel monkey,0.6,0.09,7
+Baboon,12,0.6,20
+Micro-pig,20,0.74,27
+Mini-pig,40,1.14,35

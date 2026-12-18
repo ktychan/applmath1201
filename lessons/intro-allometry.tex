@@ -1,7 +1,7 @@
 %! TeX program = lualatex
 \documentclass[../main.tex]{subfiles}
 \begin{document} \section{Scaling, isometry and allometry}
-In Example~\ref{ex:toucan}, the ecologist's team made an assumption about the scaling relation between lengths of birds and their volume. As a result, a data point is poorly predicted by the model, making it an outlier.
+In Exercise~\ref{ex:toucan}, the ecologist's team made an assumption about the scaling relation between lengths of birds and their volume. As a result, a data point is poorly predicted by the model, making it an outlier.
 
 \begin{minipage}{.5\textwidth}
   \includegraphics{../standalones/plot-birds-of-costa-rica}
@@ -12,7 +12,7 @@ In Example~\ref{ex:toucan}, the ecologist's team made an assumption about the sc
   {\footnotesize{} Images reproduced under the terms of the Enhanced Licensing agreement, Adobe Inc.}
 \end{minipage}
 
-Which of the above birds correspond to the outlying data point?
+Which of the above birds corresponds to an outlying data point? 
 
 \blanks{3}
 
@@ -31,9 +31,9 @@ What caveats should accompany our model and its predictions?
 \blanks*
 
 \clearpage
-Let's build some vocabulary for building simple models using scaling relations, c.f. Example~\ref{ex:toucan}.
+Let's build some vocabulary for building simple models using scaling relations, cf. Exercise~\ref{ex:toucan}.
 
-\begin{definition}
+\begin{definition} \label{def:isometry-allometry}
   Suppose two quantities \(x,y\) are related by a power rule \(y = c x^{\alpha}\) for some constant \(c > 0\).
   \begin{itemize}
     \item If \(\alpha = 1\), then \(x\) and \(y\) exhibit isometry (proportional change).
@@ -41,108 +41,194 @@ Let's build some vocabulary for building simple models using scaling relations, 
   \end{itemize}
 \end{definition}
 
-\begin{example}
-  Consider lengths, volumes and mass of birds as discussed in Example~\ref{ex:toucan}.
+\begin{example} \label{ex:allometry-birds}
+  Consider lengths, volumes and masses of birds as discussed in Exercise~\ref{ex:toucan}.
 
   \begin{enumerate}[wide]
     \item Do length and mass exhibit isometry or allometry? Explain your reasoning.
 
-      \blanks{8}
+      \blanks{10}
 
     \item Do volume and mass exhibit isometry or allometry? Explain your reasoning.
 
-      \blanks{8}
+      \blanks{10}
   \end{enumerate}
 \end{example}
 
-Now we can do something real!! {\emojifont{🧠}} 
-\begin{example}
-  An excerpt from \emph{The allometry of brain size in mammals} by Burger, George, Leadbetter and Shaikh, Journal of Mammalogy (\url{https://doi.org/10.1093/jmammal/gyz043}).
+``Do taller people live longer?'' is a typical question about proportions (scaling relations). In this case, the exponent in \(y = c x^{\alpha}\) contains the important information, and the constant \(c\) has no effect (you'll see why in Definition~\ref{def:propto}). The \(\propto\) notation is often used.
+
+\begin{definition} \label{def:propto}
+  If \(y = (\text{non-zero constant}) x^{\alpha}\), then we write \(y \propto x^{\alpha}\). 
+
+  Conversely, if we write \(y \propto x^{\alpha}\), then \(y = (\text{non-zero constant}) x^{\alpha}\).
+\end{definition}
+\blanks*
+\clearpage
+
+The language ``increases by \(x\%\)'' and ``decreases by \(y\%\)'' shows up a lot in science. Remember that ``increases by \(x\%\)'' means to scale by \(1+x/100\) and that ``decreases by \(y\%\)'' means to scale by \(1 - y/100\).  For example, a \(5\%\) increase means to scale by \(1.05\), and a \(1\%\) decrease means to scale by \(0.99\).
+
+\begin{example} \label{ex:log-log-propto-sphere-volume}
+  If the radius of a sphere doubles, then its volume is scaled by \underline{\hspace{1in}}, that is, its volume \underline{\hspace{1in}} (increases or decreases?) by \(\underline{\hspace{1cm}}\%\). Note \(V = \frac{4}{3} \pi r^{3}\).
+
+  \blanks*
+\end{example}
+
+\begin{example} \label{ex:allometry-brain-body}
+  An excerpt from \emph{The allometry of brain size in mammals} by Burger, George, Leadbetter and Shaikh, Journal of Mammalogy (\link*{https://doi.org/10.1093/jmammal/gyz043}), with a correction in square brackets (the paper prints \(-1.26\)).
   \begin{quote}
-    The brain–body size allometry across all mammals is \(\text{(Brain)} = −1.26 \text{(Body)}^{0.75}\).
+    The brain–body size allometry across all mammals is \(\text{(Brain)} = \left[10^{−1.26}\right] \text{(Body)}^{0.75}\).
   \end{quote}
 
-  If body size increases by \(10\%\), how does brain size change? Ignore\footnote{We really shouldn't. But Kelvin didn't have time to read through the article to find this info. Oh well...} units for the moment. 
+  If body size increases by \(10\%\), then brain size is scaled by \underline{\hspace{1in}}, that is, brain size \underline{\hspace{1in}} (increases or decreases?) by \(\underline{\hspace{1cm}}\%\).
+
+  \blanks*
+\end{example}
+\clearpage
+
+The exercises on this page are about the definition of \(\propto\). When you don't know what to do with \(y \propto x^{\alpha}\), just work with \(y = c x^{\alpha}\) instead. You may find the following relation rather convenient when \(\alpha \ne 0\).
+\begin{equation} \label{eq:allometry-propto-invert}
+  y \propto x^{\alpha} 
+  \longleftrightarrow
+  x \propto y^{1/\alpha}.
+\end{equation}
+Why does Equation~\eqref{eq:allometry-propto-invert} make sense?
+\blanks{15}
+
+Equation~\eqref{eq:allometry-propto-invert} is useful for combining multiple power rule models.
+\begin{example} \label{ex:allometry-combine}
+  Suppose \(y \propto x^{3}\) and \(z \propto x^{2}\). Find \(\gamma\) such that \(y \propto z^{\gamma}\).
 
   \blanks*
 \end{example}
 
+\begin{exercise} \label{ex:allometry-weekly-challenge}
+  Suppose \(y \propto x^{-1/3}\) and \(z \propto x^{2}\).  If \(y\) increases by \(5\%\), then \(z\) is scaled by \underline{\hspace{1in}}, that is, \(z\) \underline{\hspace{1in}} (increases or decreases?) by \(\underline{\hspace{1cm}}\%\). 
+
+  \blanks*
+\end{exercise}
 \clearpage
+
+\begin{exercise} \label{ex:log-log-propto-halved}
+  Suppose \(y \propto x^{-1/2}\). If \(x\) is halved, then \(y\) is scaled by \underline{\hspace{1in}}, that is, \(y\) \underline{\hspace{1in}} (increases or decreases?) by \(\underline{\hspace{1cm}}\%\).
+
+  \blanks*
+\end{exercise}
+
+\begin{exercise} \label{ex:log-log-propto-cube-root}
+  Suppose \(y \propto x^{1/3}\). If \(x\) is scaled by \(1.1\), then \(y\) is scaled by \underline{\hspace{1in}}, that is, \(y\) \underline{\hspace{1in}} (increases or decreases?) by \(\underline{\hspace{1cm}}\%\).
+
+  \blanks*
+\end{exercise}
+
+\begin{exercise} \label{ex:log-log-propto-scaled-down}
+  Suppose \(y \propto x^{-1/4}\). If \(x\) is scaled by \(0.65\), then \(y\) is scaled by \underline{\hspace{1in}}, that is, \(y\) \underline{\hspace{1in}} (increases or decreases?) by \(\underline{\hspace{1cm}}\%\).
+
+  \blanks*
+\end{exercise}
+
+\begin{exercise} \label{ex:log-log-propto-scaled-up}
+  Suppose \(y \propto x^{-1/4}\). If \(x\) is scaled by \(1.15\), then \(y\) is scaled by \underline{\hspace{1in}}, that is, \(y\) \underline{\hspace{1in}} (increases or decreases?) by \(\underline{\hspace{1cm}}\%\).
+
+  \blanks*
+\end{exercise}
+\clearpage
+
+\begin{exercise} \label{ex:allometry-combine-through-x}
+  Suppose \(y \propto x^{-1/2}\) and \(z \propto x^{1/2}\). If \(y\) is halved, then \(z\) is scaled by \underline{\hspace{1in}}, that is, \(z\) \underline{\hspace{1in}} (increases or decreases?) by \(\underline{\hspace{1cm}}\%\).
+
+  \blanks*
+\end{exercise}
+
+% Answer. z is proportional to x^{4/3}: z is scaled by 1.1^{4/3} = 1.136, an increase of about 13.6%.
+\begin{exercise} \label{ex:allometry-combine-product}
+  Suppose \(y \propto x^{1/3}\) and \(z = xy\). If \(x\) is scaled by \(1.1\), then \(z\) is scaled by \underline{\hspace{1in}}, that is, \(z\) \underline{\hspace{1in}} (increases or decreases?) by \(\underline{\hspace{1cm}}\%\).
+
+  \blanks*
+\end{exercise}
+
+% Answer. z is proportional to x^{-5/4}: z is scaled by 0.65^{-5/4} = 1.713, an increase of about 71.3%.
+\begin{exercise} \label{ex:allometry-combine-quotient}
+  Suppose \(y \propto x^{-1/4}\) and \(z = \frac{y}{x}\). If \(x\) is scaled by \(0.65\), then \(z\) is scaled by \underline{\hspace{1in}}, that is, \(z\) \underline{\hspace{1in}} (increases or decreases?) by \(\underline{\hspace{1cm}}\%\).
+
+  \blanks*
+\end{exercise}
+
+% Answer. z is proportional to x^{-1/2}: z is scaled by 1.15^{-1/2} = 0.933, a decrease of about 6.7%.
+\begin{exercise} \label{ex:allometry-combine-power}
+  Suppose \(y \propto x^{-1/4}\) and \(z \propto y^{2}\). If \(x\) is scaled by \(1.15\), then \(z\) is scaled by \underline{\hspace{1in}}, that is, \(z\) \underline{\hspace{1in}} (increases or decreases?) by \(\underline{\hspace{1cm}}\%\).
+
+  \blanks*
+\end{exercise}
+\clearpage
+
 Let's tie everything together and wrap up the introduction week with a comprehensive modelling exercise using scaling relations.
-\begin{example}
+\begin{exercise} \label{ex:allometry-trex-footprints}
   A team of palaeontologists has discovered two \emph{Tyrannosaurus rex} footprints. The first measures \(85\) cm in length and the second measures \(70\) cm in length, suggesting they were made by different dinosaurs.  Assume T. rex have similar body shapes.
 
-  \begin{enumerate}[wide]
-    \item Based on these footprints, predict how much heavier the first dinosaur was.
-
-      \blanks{30}
-
-    \item What assumptions did you make? What caveats should accompany your prediction?
-
-      \blanks{5}
-
-    \item Given footprint data of a T. rex (below left) and a Diplodocus (below right), should you be confident comparing their weights in a similar way? Articulate your reasoning. The images are from Wikipedia.
-
-      \begin{center}
-        \includegraphics[height=1in]{../standalones/image-trex}
-        \quad
-        \includegraphics[height=1in]{../standalones/image-diplodocus}
-      \end{center}
-  \end{enumerate}
-\end{example}
-\clearpage
-
-We'll do some in-class exercises if time allows.  Everything below is a combination of the core concepts we learned this week and some algebra manipulations.
-
-The exercises on this page are about the definition of \(\propto\). When you don't know what to do with \(y \propto x^{\alpha}\), just work with \(y = c x^{\alpha}\) instead. 
-
-\begin{exercise}
-  If \(y \propto x^{3}\), then what is the \(\beta\) in \(x \propto y^{\beta}\)?
-
-  \blanks{15}
-\end{exercise}
-
-\begin{exercise}
-  If \(y \propto x^{3}\) and \(z \propto x^{2}\), then how do \(y\) and \(z\) relate?
-
-  \blanks{15}
-\end{exercise}
-
-\begin{exercise}
-  If \(y \propto x^{-2/3}\), then what is the \(\beta\) in \(x \propto y^{\beta}\)?
+  Based on these footprints, we predict that the first dinosaur was \underline{\hspace{1in}} times as heavy as the second, that is, \(\underline{\hspace{1cm}}\%\) heavier.
 
   \blanks*
 \end{exercise}
 \clearpage
 
-\faStar{} The language ``increases by \(x\%\)'' and ``decreases by \(y\%\)'' show up a lot in science. Remember that ``increases by \(x\%\)'' means to scale by \(1+x/100\) and that ``decreases by \(y\%\)'' means to scale by \(1 - y/100\).  For example, a \(5\%\) increase means to scale by \(1.05\), and a \(1\%\) decrease means to scale by \(0.99\).
+% Do people have similar body shapes? Let's find out with real data.
+% Data and source: ../standalones/plot-nhanes-height-weight.tex.
+% Keys et al. (1972), J. Chronic Dis. 25(6), 329-343, checked against its PubMed record (PMID 4650929) and the
+% abstract of its 2014 reprint, Int. J. Epidemiol. 43(3), 655-665, doi:10.1093/ije/dyu058 (PMID 24691951).
+% Answers. 1. W = e^{3.370} H^{1.988} = 29.079 H^{1.988} (29.066 from the unrounded fit). 2. Yes, on
+% average: the slope 1.988 is very close to 2, though the points are widely spread about the line. 3. With
+% the same BMI, W is proportional to H^2, so scaling H by 1.1 scales W by 1.1^2 = 1.21. 4. W would be
+% proportional to H^3. Taller adults are lighter than scaled-up copies of shorter ones would be: the slope
+% 1.988 is well under 3.
+% 5. BMI = W/H^2 is proportional to H^{2.4}/H^2 = H^{0.4}, so 1.1^{0.4} = 1.039: about 4% larger, from height
+% alone. One exponent does not fit men and women equally well. Separate fits (2026-12-18, unweighted):
+% men 2.395 (n = 5,076), women 2.069 (n = 5,381); see ../standalones/plot-nhanes-height-weight.tex.
+% \begin{example}[body mass index] \label{ex:allometry-bmi}
+%   The body mass index of an adult of weight \(W\) (kg) and height \(H\) (m) is \(\text{BMI} = \frac{W}{H^{2}}\). It divides by \(H^{2}\) because, in 1835, Adolphe Quetelet observed that the weights of adults are roughly proportional to the squares of their heights. It was named the body mass index in \emph{Indices of relative weight and obesity} by Keys, Fidanza, Karvonen, Kimura and Taylor, Journal of Chronic Diseases (\link*{https://doi.org/10.1016/0021-9681(72)90027-6}). Having compared several indices of weight and height in \(7,424\) men in five countries, the authors judged it preferable to the others. The plots below show the heights and weights of \(10,457\) adults in the Euclidean space (left) and in the log-log space (right). The right plot shows the line of best fit \(\ln\left(W\right) = 3.370 + 1.988 \ln\left(H\right)\), and the left plot shows the prediction curve that corresponds to it. The adults were measured by the US National Health and Nutrition Examination Survey (NHANES) from 2015 to 2018.
+%
+%   \begin{center}
+%     \hfill{}
+%     \includestandalone[page=1]{../standalones/plot-nhanes-height-weight}
+%     \hfill{}
+%     \includestandalone[page=2]{../standalones/plot-nhanes-height-weight}
+%     \hfill{}
+%   \end{center}
+%
+%   \begin{enumerate}[wide]
+%     \item Rewrite the line of best fit in the form \(W = c H^{\alpha}\). Approximate all numbers to three decimal places.
+%
+%       \blanks{3}
+%
+%     \item Do the data support Quetelet's observation? Explain your reasoning.
+%
+%       \blanks{3}
+%
+%     \item Two adults have the same BMI, and one is \(1.1\) times as tall as the other. The taller adult is \underline{\hspace{1in}} times as heavy, that is, \(\underline{\hspace{1cm}}\%\) heavier.
+%
+%       \blanks{3}
+%
+%     \item The palaeontologists in Example~\ref{ex:allometry-trex-footprints} assumed that T. rex have similar body shapes. If adults had similar body shapes, how would \(W\) relate to \(H\)? What do the data say about taller adults?
+%
+%       \blanks{4}
+%
+%       \clearpage
+%     \item Fitting the men and the women separately gives \(W \propto H^{2.395}\) for the \(5,076\) men and \(W \propto H^{2.069}\) for the \(5,381\) women. Suppose \(W \propto H^{2.4}\) for men. Compare a typical man with one who is \(1.1\) times as tall. The taller man's BMI is \underline{\hspace{1in}} times as large, that is, \(\underline{\hspace{1cm}}\%\) larger. Should one formula serve everyone?
+%
+%       \blanks{4}
+%   \end{enumerate}
+% \end{example}
 
-Another way to remember this language is to think about wage. A \(50\%\) increase in wage is \(1.5\) times of the usual pay, like statutory holiday pay. A \(100\%\) increase in wage means double the pay! 
-
-\begin{exercise}
-  If the radius of a sphere increases by \(10\%\), then how does its volume change? Note \(V = \frac{4}{3} \pi r^{3}\).
-
-  \blanks{15}
-\end{exercise}
-
-\begin{exercise}
-  If the radius of a sphere decreases by \(10\%\), then how does its volume change? Note \(V = \frac{4}{3} \pi r^{3}\).
-
-  \blanks{15}
-\end{exercise}
-
-\begin{exercise}
-  If \(x\) and \(y\) exhibit isometry, then 
-  \begin{itemize}
-    \item a \(57\%\) increase in \(x\) results in \(\underline{\hspace{1cm}}\%\) \underline{\hspace{1in}} (increase or decrease?) in \(y\).
-    \item a \(23\%\) decrease in \(x\) results in \(\underline{\hspace{1cm}}\%\) \underline{\hspace{1in}} (increase or decrease?) in \(y\).
-  \end{itemize}
-\end{exercise}
-\clearpage
-
-\begin{exercise}[weekly challenge]
-  Suppose \(y \propto x^{-1/3}\) and \(z \propto x^{2}\).  If \(y\) increases by \(5\%\), how does \(z\) change? 
-
-  \blanks{25}
-\end{exercise}
+% \faExclamationTriangle{} A model can be popular and still be contested. BMI is used around the world, and yet:
+% \begin{itemize}
+%   \item The exponent \(2\) is a choice. The mathematician Nick Trefethen has proposed \(\frac{1.3 W}{H^{2.5}}\) instead (\link*{https://people.maths.ox.ac.uk/trefethen/bmi.html}).
+%   \item BMI cannot tell muscle from fat, or where the fat is. In 2025, a commission of \emph{The Lancet Diabetes \& Endocrinology} recommended using BMI only as a measure of health risk in populations, and diagnosing obesity in a person with other measures too, such as waist size (\link*{https://doi.org/10.1016/S2213-8587(24)00316-4}).
+% \end{itemize}
+%
+% \faDownload{} Download the data and explore them yourself. The OPEN Design Lab at Penn State provides them as CSV files, with the columns described at \link*{https://www.openlab.psu.edu/nhanes/}.
+% \begin{itemize}
+%   \item Men: \link*{https://www.openlab.psu.edu/files/2023/09/NHANES15-18_menAge20YearsAndOver.csv}
+%   \item Women: \link*{https://www.openlab.psu.edu/files/2023/09/NHANES15-18_womenAge20YearsAndOver.csv}
+% \end{itemize}
+% Heights \texttt{BMXHT} are in millimetres and weights \texttt{BMXWT} in kilograms. The files hold adults aged \(20\) and over, without pregnant women; the plots also leave out the few with no height or weight.
+% \clearpage
 \end{document}

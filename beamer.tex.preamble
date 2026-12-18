@@ -10,6 +10,7 @@
 \usepackage{multicol}
 \usepackage{cancel}
 \usepackage{booktabs}
+\usepackage{fontawesome5} % for the icon of \link and \link* (typography.tex.preamble)
 
 \usetheme{metropolis}
 \setbeamercolor{normal text}{fg=WesternDeepFocus}
