@@ -22,7 +22,7 @@ To calculate a few terms of a given recurrence, we simply start with time \(t=1\
 \end{example}
 
 \begin{exercise} \label{ex:recurrence-equilibrium}
-  Calculate the balance at the end of years \(3\) using the model in Example~\ref{ex:recursion-investment-model} but change the initial deposit to \(\$ 2,500\).
+  Calculate the balance at the end of year \(3\) using the model in Example~\ref{ex:recursion-investment-model} but change the initial deposit to \(\$ 2,500\). 
 
   \blanks*
 \end{exercise}
@@ -39,7 +39,7 @@ First, let's understand what it means for a function to be a solution of a recur
   Suppose we have a recurrence \(u_{t}\) with some initial condition \(u_{0}\). A function \(f(t)\) is a solution of the recursion if 
   \begin{enumerate}
     \item \(f(t)\) satisfies the defining recursion equation for \(u_{t}\), \emph{and}
-    \item \(u_{0} = f(0)\).
+    \item \(f(t)\) satisfies the initial condition, e.g., \(f(0) = u_{0}\). 
   \end{enumerate}
 
   Note that \(f(t)\) cannot refer to any \(u_{t}\) and must be a well-defined function of \(t\).
@@ -77,7 +77,7 @@ Why does this work?
 \faStar{} Recurrence offers a convenient language to develop discrete-time models. However, none of the calculus tools apply \emph{directly} to recurrence. \hlmain{Solving a recurrence converts an unfamiliar problem to a familiar problem.}
 
 \begin{example} \label{ex:recurrence-long-term-behaviour}
-  Suppose a population grows at rate \(r\) (annually) with an initial population \(P_{0} = 1,000\).   What is the long-term behaviour of the population, i.e., \(\lim_{t \to \infty} P_{t}\), when
+  Suppose a population is multiplied by \(r\) every year, that is, \(P_{t} = r P_{t-1}\), with an initial population \(P_{0} = 1,000\).    What is the long-term behaviour of the population, i.e., \(\lim_{t \to \infty} P_{t}\), when
   \begin{enumerate}
     \item \(r = 1\)?
     \item \(r > 1\)?
@@ -91,12 +91,12 @@ Why does this work?
 
 \clearpage
 
-Recurrences are sensitive to their initial condition. Consider once again Example~\ref{ex:recursion-investment-model}. Recall our savings account pays \(2\%\) annual interest rate, and we withdraw \(50\) dollars after each interest payment.  Initial deposits of \(1,000\) vs \(2,500\) should lead to different balances after \(10\) years.  This is true for all recurrences: Different initial conditions lead to different solutions.
+Recurrences are sensitive to their initial condition. Consider once again Example~\ref{ex:recursion-investment-model}. Recall our savings account pays a \(2\%\) annual interest rate, and we withdraw \(50\) dollars after each interest payment.   Initial deposits of \(1,000\) vs \(2,500\) should lead to different balances after \(10\) years.  This is true for all recurrences: Different initial conditions lead to different solutions.
 
 However, the initial deposit \(2,500\) is special as we saw in Exercise~\ref{ex:recurrence-equilibrium} because it leads to no change from year to year.
 
 \begin{definition}[equilibrium solution] \label{def:recurrence-equilibrium}
-  An equilibrium solution of a recurrence equation (not the whole recurrence) is a constant function.  We denote equilibrium solutions by making the variable wear a hat and throwing away subscripts, e.g., \(\hat{u}\).
+  An equilibrium solution of a recurrence equation (not the whole recurrence) is a constant function that satisfies the recurrence equation.   We denote equilibrium solutions by making the variable wear a hat and throwing away subscripts, e.g., \(\hat{u}\).
 \end{definition}
 
 \blanks{10}
@@ -126,7 +126,7 @@ However, the initial deposit \(2,500\) is special as we saw in Exercise~\ref{ex:
 Now we advance to slightly more complicated recurrences.
 
 \begin{method} \label{method:recurrence-sub}
-  Consider a recurrence of the form \(v_{t} = A v_{t-1} + B\) whose equilibrium is always \(\hat{v} = \frac{B}{1 - A}\). Introduce a new recurrence \(u_{t}\) and perform the change of variable \(v_{t} = u_{t} + \hat{v}\). Solve the new recurrence \(u_{t}\) and recover the original solution.
+  Consider a recurrence of the form \(v_{t} = A v_{t-1} + B\) with \(A \ne 1\), whose equilibrium is \(\hat{v} = \frac{B}{1 - A}\).  Introduce a new recurrence \(u_{t}\) and perform the change of variable \(v_{t} = u_{t} + \hat{v}\). Solve the new recurrence \(u_{t}\) and recover the original solution.
 \end{method}
 
 \begin{example} \label{ex:recurrence-solve-steps}
@@ -150,7 +150,7 @@ Now we advance to slightly more complicated recurrences.
 
 The substitution process in Method~\ref{method:recurrence-sub} can be packaged into a formula.
 \begin{method} \label{method:recurrence-affine-solution}
-  The solution to the recursion \(v_{t} = A v_{t-1} + B\) with initial condition \(v_{0}\) is
+  The solution to the recursion \(v_{t} = A v_{t-1} + B\), where \(A \ne 1\), with initial condition \(v_{0}\) is
   \[
     v_{t} = (v_{0} - \hat{v}) A^{t} + \hat{v}, \text{ where } \hat{v} = \frac{B}{1 - A}.
   \]
@@ -164,7 +164,7 @@ The substitution process in Method~\ref{method:recurrence-sub} can be packaged i
 
 \clearpage
 
-Solutions of recurrence allow us to answer interesting questions.  This is the last learning objective of this week.
+Solutions of recurrences allow us to answer interesting questions.
 \begin{example} \label{ex:recurrence-investment-depleted}
   Consider the recurrence in Example~\ref{ex:recursion-investment-model} 
   \[
@@ -189,7 +189,7 @@ Solutions of recurrence allow us to answer interesting questions.  This is the l
 
 Here is a brain teaser.
 
-\begin{exercise}[challenge of the week] \label{ex:recurrence-challenge-cat-mice}
+\begin{exercise} \label{ex:recurrence-challenge-cat-mice}
   A house has a cat and some mice. The cat chases away a fixed portion of the mice every day during the night.  Voluntary move-ins/outs happen before midnight. A census of the mouse population is taken at midnight.
 
   An intern proposes the following model for the number of mice \(m_{t}\) at night \(t\).
@@ -199,6 +199,6 @@ Here is a brain teaser.
 
   According to the model, what \emph{percentage} of the mouse population is chased away by the cat every day?
 
-  {\footnotesize Hint: Exercise~\ref{ex:emc2}. The challenge is to figure out what we learned over the past two weeks is useful.}
+  {\footnotesize Hint: Exercise~\ref{ex:emc2}. The challenge is to figure out which part of what we learned over the past two weeks is useful.}
 \end{exercise}
 \end{document}

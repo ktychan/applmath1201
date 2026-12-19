@@ -9,7 +9,7 @@
 We introduce these two ideas together through Example~\ref{ex:origami}.  
 
 \begin{example} \label{ex:origami}
-  Repeatedly fold a triangular paper by identifying the two corners on the long edge. 
+  Repeatedly fold a triangular sheet of paper by identifying the two corners on the long edge.  
   \begin{figure}[H]
     \centering
     \includegraphics{../standalones/demo-origami}
@@ -20,13 +20,13 @@ We introduce these two ideas together through Example~\ref{ex:origami}.
   \faStar{} Below are the typical steps for developing discrete-time models using recurrence.  Later this week, we will learn some mathematical methods to get information from recurrence.
 
   \begin{enumerate}[wide]
-    \item \hlsupp{Set up notations}. Use a \emph{complete sentence} such as ``let \ldots{} be \ldots'' to attach meaning to symbols.
+    \item \hlsupp{Set up notation}. Use a \emph{complete sentence} such as ``let \ldots{} be \ldots'' to attach meaning to symbols. 
 
       \blanks{5}
-    \item \hlsupp{Describe the initial condition}. Describe the number of triangles after \(0\) fold.
+    \item \hlsupp{Describe the initial condition}. Describe the number of triangles after \(0\) folds. 
 
       \blanks{5}
-    \item \hlsupp{Describe change}. Describe the \hlmain{change} in triangles from \(t-1\) fold to \(t\) fold \emph{using an equation}.
+    \item \hlsupp{Describe change}. Describe the \hlmain{change} in triangles from \(t-1\) folds to \(t\) folds \emph{using an equation}. 
 
       \blanks*
   \end{enumerate}
@@ -37,11 +37,11 @@ We introduce these two ideas together through Example~\ref{ex:origami}.
 Let's sharpen the concept of recurrence by writing down a precise definition. 
 
 \begin{definition}[recurrence] \label{def:recurrence}
-  Let \(u_{t}\) be a discrete-time model, i.e., time \(t\) are non-negative integers.  We call \(u_{t}\) the \hlmain{state at time \(t\)}.
+  Let \(u_{t}\) be a discrete-time model, i.e., the times \(t\) are non-negative integers.   We call \(u_{t}\) the \hlmain{state at time \(t\)}.
 
   The model \(u_{t}\) is described by a \hlmain{recurrence} when two things are specified:
   \begin{enumerate}
-    \item An \hlmain{initial condition} (or initial state) \(u_{0}\).
+    \item An \hlmain{initial condition} (or initial state) \(u_{0}\) (and \(u_{1}, \ldots\) if the recurrence equation uses more than one previous state). 
     \item A \hlmain{recurrence equation} that relates \(u_{t}\) to one or more \emph{previous} states.
   \end{enumerate}
 
