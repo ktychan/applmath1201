@@ -1,0 +1,40 @@
+\documentclass[tikz]{standalone}
+\input{../typography.tex.preamble}
+\input{../tikz.tex.preamble}
+
+% The first terms of the recurrence (2.2) in Example 2.3 (lessons/recursion-intro.tex),
+% p_0 = 1 and p_t = p_{t-1}/2 - 1/2, computed by hand and checked in Python (2026-12-19).
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=2.7in, height=2.1in,
+    axis lines = middle, % boxed, middle
+    %
+    % domain and range
+    %
+    xmin=0, xmax=6.6,
+    ymin=-1.2, ymax=1.2,
+    %
+    % axis labels
+    %
+    xlabel={\(t\)}, xlabel style={anchor=west},
+    ylabel={\(p_{t}\)}, ylabel style={anchor=south},
+    label style={at={(ticklabel* cs:1)}},
+    %
+    % ticks
+    %
+    xtick={1,...,6},
+    extra x ticks={0}, extra x tick style={grid=none, tick label style={anchor=north east}},
+    ytick={-1,-0.5,0.5,1},
+    ticklabel style={font=\footnotesize},
+    %
+    % grid
+    % none, major, minor, both
+    grid=major, grid style={gray!20},
+    clip=false,
+    ]
+    \addplot[only marks, mark size=1.8pt, mark=*, main] coordinates {(0,1) (1,0) (2,-0.5) (3,-0.75) (4,-0.875) (5,-0.9375) (6,-0.96875)};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

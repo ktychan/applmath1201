@@ -1,21 +1,21 @@
 %! TeX program = lualatex
 \documentclass[../main.tex]{subfiles}
-\begin{document} \section{Introduction to discrete-time models and recursion}
+\begin{document} \section{Introduction to discrete-time models and recurrences}
 
 \hlmain{Discrete-time models} are models in which the time variable takes on (typically non-negative) integer values. In discrete-time models, time progresses in integer-valued steps instead of flowing continuously. 
 
-\hlmain{Recursions}, also known as difference equations, are equations for describing changes over discrete time steps and are often used to describe discrete-time models.
+\hlmain{Recurrences}, also known as difference equations, are equations for describing changes over discrete time steps and are often used to describe discrete-time models.
 
 We introduce these two ideas together through Example~\ref{ex:origami}.  
 
 \begin{example} \label{ex:origami}
-  Repeatedly fold a triangular sheet of paper by identifying the two corners on the long edge.  
+  Repeatedly fold a triangular sheet of paper by bringing together the two corners at the ends of the long edge.
   \begin{figure}[H]
     \centering
     \includegraphics{../standalones/demo-origami}
   \end{figure}
 
-  We wish to count the number of triangles on the (unfolded) paper after \(t\) folds. 
+  After \(t\) folds, we unfold the paper and count the triangles that the creases divide it into.
 
   \faStar{} Below are the typical steps for developing discrete-time models using recurrence.  Later this week, we will learn some mathematical methods to get information from recurrence.
 
@@ -34,6 +34,19 @@ We introduce these two ideas together through Example~\ref{ex:origami}.
 
 \clearpage
 
+What we did in Example~\ref{ex:origami} was to describe a process using a mathematical equation where the variable \(t\) ticks forward by \(1\) at a time. Such an equation with its initial condition is called a recurrence and can be visualized as data points or a table of values.
+
+\begin{figure}[H]
+  \centering
+  \begin{tabular}{l|ccccc}
+    folds \(t\) & \(0\) & \(1\) & \(2\) & \(3\) & \(4\) \\ \midrule
+    triangles & \(1\) & \(2\) & \(4\) & \(8\) & \(16\)
+  \end{tabular}
+  \hspace{1.5em}
+  \raisebox{-0.5\height}{\includegraphics{../standalones/plot-origami-triangles}}
+\end{figure}
+\blanks*
+
 Let's sharpen the concept of recurrence by writing down a precise definition. 
 
 \begin{definition}[recurrence] \label{def:recurrence}
@@ -48,32 +61,69 @@ Let's sharpen the concept of recurrence by writing down a precise definition.
   \faExclamationTriangle{} Recurrences are used to describe discrete-time models.
 \end{definition}
 
-\begin{exercise} \label{ex:recurrence-intro-examples}
-  Here are some examples of recurrences. For each recurrence below, identify its initial condition and its recurrence equation.
+\begin{example} \label{ex:recurrence-intro-examples}
+  Here are some examples of recurrences.  For each recurrence, identify its initial condition, if any.
 
-  \begin{enumerate}[wide, itemsep={2ex}]
+  \begin{enumerate}[wide]
     \item 
       A recurrence is commonly written in a single line.
       \begin{equation} \label{eq:recurrence-intro-oneline}
         p_{0} = 1 \quad\text{and}\quad p_{t} = \frac{1}{2} p_{t-1} - \frac{1}{2}, \text{ for integers } t \ge 1.
       \end{equation}
 
+      \begin{center}
+        \begin{tabular}{l|ccccccc}
+          \(t\) & \(0\) & \(1\) & \(2\) & \(3\) & \(4\) & \(5\) & \(6\) \\ \midrule
+          \(p_{t}\) & \(1\) & \(0\) & \(-\frac{1}{2}\) & \(-\frac{3}{4}\) & \(-\frac{7}{8}\) & \(-\frac{15}{16}\) & \(-\frac{31}{32}\)
+        \end{tabular}
+        \hspace{1.5em}
+        \raisebox{-0.5\height}{\includegraphics{../standalones/plot-recurrence-intro-oneline}}
+      \end{center}
+
+      \blanks*
+      \clearpage
+
     \item 
       A recurrence can be written like a piecewise function. The left brace emphasizes that the initial condition and the recurrence equation should be thought of together. 
       \begin{equation} \label{eq:recurrence-intro-left-brace}
         \left\{
           \begin{aligned}
-            a_{0} &= 3,  \\
-            a_{t} &= a_{t-1} + 2,  \text{ for integers } t \ge 1.
+            a_{2} &= 3,  \\
+            a_{t} &= a_{t-1} + 2,  \text{ for integers } t \ge 3.
           \end{aligned}
         \right.
       \end{equation}
+      
+
+      \begin{center}
+        \begin{tabular}{l|ccccccc}
+          \(t\) & \(2\) & \(3\) & \(4\) & \(5\) & \(6\) & \(7\) & \(8\) \\ \midrule
+          \(a_{t}\) & \(3\) & \(5\) & \(7\) & \(9\) & \(11\) & \(13\) & \(15\)
+        \end{tabular}
+        \hspace{1.5em}
+        \raisebox{-0.5\height}{\includegraphics{../standalones/plot-recurrence-intro-left-brace}}
+      \end{center}
+
+      \blanks*
 
     \item 
       A recurrence can involve any algebraic operations.
       \begin{equation} \label{eq:recurrence-intro-sqrt}
-        b_{0} = 4 \quad\text{and}\quad b_{t} = t \sqrt{b_{t-1}}, \text{ for integers } t \ge 1.
+        b_{1} = 4 \quad\text{and}\quad b_{t} = t \sqrt{b_{t-1}}, \text{ for integers } t \ge 2.
       \end{equation}
+      
+
+      \begin{center}
+        \begin{tabular}{l|ccccccc}
+          \(t\) & \(1\) & \(2\) & \(3\) & \(4\) & \(5\) & \(6\) & \(7\) \\ \midrule
+          \(b_{t}\) & \(4\) & \(4\) & \(6\) & \(\approx 9.80\) & \(\approx 15.65\) & \(\approx 23.74\) & \(\approx 34.10\)
+        \end{tabular}
+        \hspace{1.5em}
+        \raisebox{-0.5\height}{\includegraphics{../standalones/plot-recurrence-intro-sqrt}}
+      \end{center}
+
+      \blanks*
+      \clearpage
 
     \item 
       The initial state of a recurrence can be hard to measure, deliberately left as unknown, or simply unimportant. In any case, an initial condition \emph{always exists} but can be unspecified.  
@@ -82,13 +132,38 @@ Let's sharpen the concept of recurrence by writing down a precise definition.
         f_{t} = \frac{1}{f_{t-1}} + 1.
       \end{equation}
 
-      A recurrence equation \hlsupp{without an initial state} represents \underline{\hfill{} \phantom{Xy infinitely many recurrences Xy Xy}}, one for every possible initial condition. Equation~\eqref{eq:recurrence-intro-unspecified-initial-condition} is such an example.
+      A recurrence equation \hlsupp{without an initial state} represents \hlmain{infinitely many recurrences}, one for every possible initial condition. Equation~\eqref{eq:recurrence-intro-unspecified-initial-condition} is such an example.
+
+      \begin{center}
+        {\renewcommand{\arraystretch}{2.4}
+          \begin{tabular}{l|ccccccc}
+            \(t\) & \(0\) & \(1\) & \(2\) & \(3\) & \(4\) & \(5\) & \(6\) \\ \midrule
+            \(f_{t}\) when \(f_{0} = 0.5\) & \(0.5\) & \(3\) & \(\frac{4}{3}\) & \(\frac{7}{4}\) & \(\frac{11}{7}\) & \(\frac{18}{11}\) & \(\frac{29}{18}\) \\
+            \(f_{t}\) when \(f_{0} = 1\) & \(1\) & \(2\) & \(\frac{3}{2}\) & \(\frac{5}{3}\) & \(\frac{8}{5}\) & \(\frac{13}{8}\) & \(\frac{21}{13}\) \\
+            \(f_{t}\) when \(f_{0} = 4\) & \(4\) & \(\frac{5}{4}\) & \(\frac{9}{5}\) & \(\frac{14}{9}\) & \(\frac{23}{14}\) & \(\frac{37}{23}\) & \(\frac{60}{37}\)
+        \end{tabular}}
+        \hspace{1.5em}
+        \raisebox{-0.5\height}{\includegraphics{../standalones/plot-recurrence-intro-unspecified-initial-condition}}
+      \end{center}
+
+      \blanks*
 
     \item 
-      A recurrence can involve one or more previous states.
+      A recurrence can involve one or more previous states. The recurrence equation below uses two previous states, so its initial condition needs two states, \(F_{0}\) and \(F_{1}\). They are not specified here.
       \begin{equation} \label{eq:recurrence-intro-fib}
         F_{t} = F_{t-1} + F_{t-2}.
       \end{equation}
+
+      \begin{center}
+        \begin{tabular}{l|ccccccc}
+          \(t\) & \(0\) & \(1\) & \(2\) & \(3\) & \(4\) & \(5\) & \(6\) \\ \midrule
+          \(F_{t}\) when \(F_{0} = 0\), \(F_{1} = 1\) & \(0\) & \(1\) & \(1\) & \(2\) & \(3\) & \(5\) & \(8\) \\
+          \(F_{t}\) when \(F_{0} = 2\), \(F_{1} = 1\) & \(2\) & \(1\) & \(3\) & \(4\) & \(7\) & \(11\) & \(18\)
+        \end{tabular}
+        \hspace{1.5em}
+        \raisebox{-0.5\height}{\includegraphics{../standalones/plot-recurrence-intro-fib}}
+      \end{center}
+      \blanks*
   \end{enumerate}
-\end{exercise}
+\end{example}
 \end{document}

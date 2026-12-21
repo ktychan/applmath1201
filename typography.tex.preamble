@@ -83,9 +83,6 @@
 \newcommand{\ulattn}[1]{{\color{attn}\underline{#1}}}
 \newcommand{\ulwarn}[1]{{\color{warn}\underline{#1}}}
 
-% Update notes, written \updatenote{before -> after} (2026-12-18, the author:
-% "fix them using updatenote", "use updatenote like this \updatenote{before -> after}").
-% The same definition as in calc1000, calc1501 and calc2402.
 \newcommand{\updatenote}[1]{{\textcolor{magenta}{Updated. #1}}}
 
 % URL, with the external-link icon after it (2026-12-14, the author: "update
@@ -101,5 +98,5 @@
     {\linkhref{#2}}%
 }
 \NewDocumentCommand{\linkhref}{m m}{%
-  \href{#1}{{\color{link}#2\;{\small\faExternalLink*}}}%
+  \href{#1}{{\color{link}#2\;{\footnotesize\faExternalLink*}}}%
 }

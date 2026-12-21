@@ -1,0 +1,54 @@
+\documentclass[tikz]{standalone}
+\input{../typography.tex.preamble}
+\input{../tikz.tex.preamble}
+
+% The geometric recurrence of Method 2.12 (lessons/recursion-techniques.tex), u_t = a u_{t-1}, with
+% u_0 = 1 and a = 1.5: its solution f(t) = u_0 a^t = 1.5^t as a continuous curve, with u_t
+% overlaid as data points, 2026-12-19 (the author's TODO: "provide a plot for the geometric recurrence
+% above"). Drawn like plot-recurrence-investment-solution.tex. One value of a only, a > 1: the
+% example after it asks what happens when r > 1 and when 0 < r < 1. u_t = 1.5^t, rounded to 4 digits.
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=3.5in, height=2.6in,
+    axis lines = middle, % boxed, middle
+    %
+    % domain and range
+    %
+    xmin=0, xmax=8.6,
+    ymin=0, ymax=27.5,
+    %
+    % axis labels
+    %
+    xlabel={\(t\)}, xlabel style={anchor=west},
+    ylabel={\(u_{t}\)}, ylabel style={anchor=south},
+    label style={at={(ticklabel* cs:1)}},
+    %
+    % ticks
+    %
+    xtick={1,...,8},
+    extra x ticks={0}, extra x tick style={grid=none},
+    ytick={5,10,...,25},
+    ticklabel style={font=\footnotesize},
+    %
+    % grid
+    % none, major, minor, both
+    grid=major, grid style={gray!20},
+    clip=false,
+    legend cell align=left,
+    legend style={font=\footnotesize, draw=none, fill=white, fill opacity=0.8, text opacity=1, at={(0.02,0.98)}, anchor=north west},
+    %
+    % plot parameters
+    %
+    smooth, samples=100,
+    ]
+    \addplot[supp, thick, no markers, domain=0:8] {1.5^x};
+    \addlegendentry{\(f(t)\)}
+    \addplot[only marks, mark size=1.8pt, mark=*, main] coordinates {
+      (0,1) (1,1.5) (2,2.25) (3,3.375) (4,5.0625) (5,7.594) (6,11.39) (7,17.09) (8,25.63)
+    };
+    \addlegendentry{\(u_{t}\)}
+  \end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,83 +1,128 @@
 %! TeX program = lualatex
 \documentclass[../main.tex]{subfiles}
-\begin{document} \section{Mathematical techniques for recursive models}
-
-Now that we know how to turn words into recursive models, we learn techniques to investigate recurrence.
+\begin{document} \section{Mathematical techniques for recurrences}
+Now that we know how to turn words into recurrences, we learn techniques to investigate them. 
 
 At the end of this section, we will be able to do the following.
 \begin{enumerate}
-  \item Verify proposed solutions of recursions.
+  \item Verify proposed solutions of recurrences. 
   \item Understand the effect of initial conditions and find equilibrium solutions.
-  \item Solve simple recursions.
+  \item Solve simple recurrences. 
   \item Use calculus to solve problems involving discrete-time models.
 \end{enumerate}
 
 \faLightbulb{} Although Example~\ref{ex:recursion-investment-model} is not a biological model, it is intuitive and sophisticated enough to demonstrate all of this section's learning goals.
 
-To calculate a few terms of a given recurrence, we simply start with time \(t=1\) and calculate \(u_{1}\) using the recurrence equation. Once \(u_{1}\) is calculated, we apply \(t = 2\) to the recurrence equation to calculate \(u_{2}\) and so on.
+To calculate a few terms of a given recurrence, we simply start with time \(t=1\) and calculate \(u_{1}\) using the recurrence equation. Once \(u_{1}\) is calculated, we set \(t = 2\) in the recurrence equation to calculate \(u_{2}\) and so on.
 \begin{example} \label{ex:recurrence-bruteforce}
   Calculate the balance at the end of years 1, 2, and 3 using the model in Example~\ref{ex:recursion-investment-model}.
 
-  \blanks{20}
+  \blanks*
 \end{example}
 
 \begin{exercise} \label{ex:recurrence-equilibrium}
-  Calculate the balance at the end of year \(3\) using the model in Example~\ref{ex:recursion-investment-model} but change the initial deposit to \(\$ 2,500\). 
+  Calculate the balance at the end of years 1, 2 and 3 using the model in Example~\ref{ex:recursion-investment-model}, but with an initial deposit of \(\$ 2,500\).
 
   \blanks*
 \end{exercise}
 
 \clearpage
 
-Theoretically, we can always use the recursion equation to calculate \(u_{t}\) for any arbitrary \(t\), say \(t = 10^{30}\), of a recursion. However, this approach is time consuming (even for a computer if a recursion is sufficiently complicated). Moreover, this approach does not give us any insight into the behaviour of the model. We can't really tell if a model follows a power rule, is exponential or something else completely. 
+Theoretically, we can always use the recurrence equation to calculate \(u_{t}\) for any arbitrary \(t\), say \(t = 10^{30}\). However, this approach is time-consuming (even for a computer if a recurrence is sufficiently complicated). Moreover, this approach does not give us any insight into the behaviour of the model. We can't really tell if a model follows a power rule, is exponential or something else completely. 
 
-In some cases, we can use mathematical techniques to ``get rid'' of the recursion equation and directly express \(u\) as a function of \(t\). This is called \hlmain{solving a recursion}.
+Here are the balances of Example~\ref{ex:recurrence-bruteforce} and Exercise~\ref{ex:recurrence-equilibrium} until year \(26\). Notice that these data points can also be described using a function.  
+\begin{figure}[H]
+  \centering
+  \includegraphics{../standalones/plot-recurrence-investment-balance}
+\end{figure}
 
-First, let's understand what it means for a function to be a solution of a recursion. 
+In some cases, we can use mathematical techniques to ``get rid'' of the recurrence equation and directly express \(u\) as a function of \(t\). This is called \hlmain{solving a recurrence}.
+
+First, let's understand what it means for a function to be a solution of a recurrence. 
 
 \begin{definition} \label{def:recurrence-solution}
-  Suppose we have a recurrence \(u_{t}\) with some initial condition \(u_{0}\). A function \(f(t)\) is a solution of the recursion if 
+  Suppose we have a recurrence \(u_{t}\) with some initial condition \(u_{0}\). A function \(f(t)\) is a solution of the recurrence if 
   \begin{enumerate}
-    \item \(f(t)\) satisfies the defining recursion equation for \(u_{t}\), \emph{and}
+    \item \(f(t)\) satisfies the recurrence equation, that is, replacing \(u_{t}\) by \(f(t)\), \(u_{t-1}\) by \(f(t-1)\), and so on, makes the recurrence equation true for every \(t\) it applies to, \emph{and}
     \item \(f(t)\) satisfies the initial condition, e.g., \(f(0) = u_{0}\). 
   \end{enumerate}
 
   Note that \(f(t)\) cannot refer to any \(u_{t}\) and must be a well-defined function of \(t\).
 \end{definition}
 
+Here is the model from Example~2.7 as (the graph of) a function.
+\begin{figure}[H]
+  \centering
+  \includegraphics{../standalones/plot-recurrence-investment-solution}
+\end{figure}
+\clearpage
+
+Before we solve a recurrence, we learn how to verify a proposed function is a solution.
+
+\faStar{} To verify if a proposed function \(f(t)\) is a solution to a given recurrence, check if the initial states match and check if the proposed function \(f(t)\) satisfies the recurrence equation.
 \begin{example} \label{ex:recurrence-check-solution}
-  Is \(a_{t} = 2^{2^{t-1}}\) the solution for \(a_{1} = 2\) and \(a_{t} = a_{t-1}^{2}\) for \(t \ge 2\)?
+  Is \(f(t) = 2^{2^{t-1}}\) a solution of the recurrence \(a_{1} = 2\) and \(a_{t} = a_{t-1}^{2}\) for \(t \ge 2\)?
 
   \blanks*
 \end{example}
 \clearpage
 
 \begin{exercise}[concept check and algebra skill practice] \label{ex:recurrence-verify-solution}
-  Is \(b_{t} = -1500 (1.02)^{t} + 2500\) a solution of the recurrence in Example~\ref{ex:recursion-investment-model}?
+  Is \(f(t) = -1500 (1.02)^{t} + 2500\) a solution of the recurrence in Example~\ref{ex:recursion-investment-model}?
 
   \blanks*
 \end{exercise}
 \clearpage
 
-Guess-and-check is an inefficient method of looking for solutions of recursions. We are better off looking for systematic methods.
+Guess-and-check is an inefficient method of looking for solutions of recurrences. We are better off looking for systematic methods.
 
 \begin{method} \label{method:recurrence-exp}
-  Let \(a > 0\) be a constant. The solution to the recurrence \(u_{t} = a u_{t-1}\) is 
+  Let \(a\) be a constant. The solution to the recurrence with initial condition \(u_{0}\) and recurrence equation \(u_{t} = a u_{t-1}\) is 
+  \[
+    f(t) = u_{0} a^{t}.
+  \]
+
+  Often times, we forgo the notation \(f(t)\) and directly write the solution as
   \[
     u_{t} = u_{0} a^{t}.
   \]
-
-  In this statement, \(u_{0}\) can be any constant.
 \end{method}
 
-Why does this work?
+The above formula comes from observing a pattern by writing down a few terms of the recurrence.
 
-\blanks{5}
+\blanks{20}
 
-\faStar{} Recurrence offers a convenient language to develop discrete-time models. However, none of the calculus tools apply \emph{directly} to recurrence. \hlmain{Solving a recurrence converts an unfamiliar problem to a familiar problem.}
+Here is the solution to \(u_{t} = 1.5 u_{t-1}\) with \(u_{0} = 1\) as a graph.
+\begin{figure}[H]
+  \centering
+  \includegraphics{../standalones/plot-recurrence-geometric}
+\end{figure}
+\clearpage
+
+\begin{exercise}
+  Let \(b,c\) be unknown constants. Consider the recurrence 
+  \[
+    u_{0} = c
+    \quad\text{and}\quad
+    u_{t} = u_{t-1} + b
+  \]
+
+  \begin{enumerate}[wide]
+    \item Write down a few terms of the recurrence to propose a function \(f(t)\) that solves the given recurrence.
+
+      \blanks*
+
+    \item Verify that your proposed function is a solution.
+
+      \blanks*
+  \end{enumerate}
+\end{exercise}
+\clearpage
+
+\faStar{} Tools from calculus cannot be applied directly to recurrences. However, they can be applied to the solution of a recurrence because they are functions.
 
 \begin{example} \label{ex:recurrence-long-term-behaviour}
-  Suppose a population is multiplied by \(r\) every year, that is, \(P_{t} = r P_{t-1}\), with an initial population \(P_{0} = 1,000\).    What is the long-term behaviour of the population, i.e., \(\lim_{t \to \infty} P_{t}\), when
+  Suppose a population is multiplied by \(r\) every year with an initial population \(P_{0} = 1,000\).    What is the long-term behaviour of the population, i.e., \(\lim_{t \to \infty} P_{t}\), when
   \begin{enumerate}
     \item \(r = 1\)?
     \item \(r > 1\)?
@@ -91,33 +136,45 @@ Why does this work?
 
 \clearpage
 
-Recurrences are sensitive to their initial condition. Consider once again Example~\ref{ex:recursion-investment-model}. Recall our savings account pays a \(2\%\) annual interest rate, and we withdraw \(50\) dollars after each interest payment.   Initial deposits of \(1,000\) vs \(2,500\) should lead to different balances after \(10\) years.  This is true for all recurrences: Different initial conditions lead to different solutions.
+Recurrences depend on their initial condition. Consider once again Example~\ref{ex:recursion-investment-model}. Recall our savings account pays a \(2\%\) annual interest rate, and we withdraw \(50\) dollars after each interest payment.   Initial deposits of \(1,000\) vs \(2,500\) should lead to different balances after \(10\) years.  This is true for all recurrences: Different initial conditions lead to different solutions.
 
 However, the initial deposit \(2,500\) is special as we saw in Exercise~\ref{ex:recurrence-equilibrium} because it leads to no change from year to year.
+\begin{figure}[H]
+  \centering
+  \includegraphics{../standalones/plot-recurrence-investment-balance}
+\end{figure}
 
 \begin{definition}[equilibrium solution] \label{def:recurrence-equilibrium}
-  An equilibrium solution of a recurrence equation (not the whole recurrence) is a constant function that satisfies the recurrence equation.   We denote equilibrium solutions by making the variable wear a hat and throwing away subscripts, e.g., \(\hat{u}\).
+  An \hlmain{equilibrium solution}, or simply an equilibrium, of a recurrence equation (not the whole recurrence) is a constant function that satisfies the recurrence equation.   We denote equilibrium solutions by making the variable wear a hat and throwing away subscripts, e.g., \(\hat{u}\).
+
+  A recurrence equation can have none, one or more equilibria.
 \end{definition}
 
 \blanks{10}
 
-\faStar{} Equilibrium solutions are very easy to find because they are constants. Simply replace all \(u_{t}\) by \(\hat{u}\) and solve for \(\hat{u}\) using basic algebra. It is possible to find more than one equilibrium solution.
+\faStar{} Finding equilibrium solutions are relatively straightforward because they are constants. Simply replace all \(u\) with a subscript with \(\hat{u}\) and solve for \(\hat{u}\) using basic algebra. It is possible to find more than one equilibrium solution.
 
 \begin{example} \label{ex:recurrence-find-equilibrium}
-  Find the equilibrium solution for the recurrence equation \(v_{t} = 1.5 v_{t-1} + 35\).
+  Find all equilibria for the recurrence equation \(v_{t} = 1.5 v_{t-1} + 35\).
 
   \blanks*
 \end{example}
 \clearpage
 
-\begin{exercise}[concept check] \label{ex:recurrence-equilibria-sqrt}
-  Find \emph{all} equilibria of the recurrence equation \[u_{t} = \sqrt{3 u_{t-1} - 2}.\]
+\begin{example}
+  Find all equilibria for the recurrence equation \(b_{t} = b_{t-1} - 0.15\).
 
-  \blanks{20}
+  \blanks*
+\end{example}
+
+\begin{exercise} \label{ex:recurrence-equilibria-sqrt}
+  Find all equilibria for the recurrence equation \(u_{t} = \sqrt{3 u_{t-1} - 2}\).
+
+  \blanks*
 \end{exercise}
 
-\begin{exercise}[concept check] \label{ex:recurrence-equilibria-check}
-  Find equilibria (one or many?) of the recurrence equation \[p_{t} = \frac{1}{2} p_{t-1} - \frac{1}{2}.\]
+\begin{exercise} \label{ex:recurrence-equilibria-check}
+  Find all equilibria for the recurrence equation \(p_{t} = \frac{1}{2} p_{t-1} - \frac{1}{2}\).
 
   \blanks*
 \end{exercise}
@@ -126,7 +183,7 @@ However, the initial deposit \(2,500\) is special as we saw in Exercise~\ref{ex:
 Now we advance to slightly more complicated recurrences.
 
 \begin{method} \label{method:recurrence-sub}
-  Consider a recurrence of the form \(v_{t} = A v_{t-1} + B\) with \(A \ne 1\), whose equilibrium is \(\hat{v} = \frac{B}{1 - A}\).  Introduce a new recurrence \(u_{t}\) and perform the change of variable \(v_{t} = u_{t} + \hat{v}\). Solve the new recurrence \(u_{t}\) and recover the original solution.
+  Consider a recurrence of the form \(v_{t} = A v_{t-1} + B\) with \(A \ne 1\), whose equilibrium is \(\hat{v} = \frac{B}{1 - A}\).  Define \(u_{t} = v_{t} - \hat{v}\), that is, perform the change of variable \(v_{t} = u_{t} + \hat{v}\). Substitute it into the recurrence to get a new recurrence for \(u_{t}\), solve it, and recover the original solution \(v_{t} = u_{t} + \hat{v}\).
 \end{method}
 
 \begin{example} \label{ex:recurrence-solve-steps}
@@ -135,29 +192,31 @@ Now we advance to slightly more complicated recurrences.
   \begin{enumerate}[wide, label={Step~(\arabic*).}]
     \item Perform the change of variable.
 
-      \blanks{25}
+      \blanks*
 
-    \item Calculate \(u_{0}\) and solve for the new recurrence in \(u_{t}\). 
+    \item Calculate \(u_{0}\) and solve the new recurrence for \(u_{t}\). 
 
-      \blanks{10}
+      \blanks{5}
 
     \item Recover the solution of the original recurrence.
 
-      \blanks*
+      \blanks{10}
   \end{enumerate}
 \end{example}
 \clearpage
 
 The substitution process in Method~\ref{method:recurrence-sub} can be packaged into a formula.
 \begin{method} \label{method:recurrence-affine-solution}
-  The solution to the recursion \(v_{t} = A v_{t-1} + B\), where \(A \ne 1\), with initial condition \(v_{0}\) is
+  The solution to the recurrence \(v_{t} = A v_{t-1} + B\), where \(A \ne 1\), with initial condition \(v_{0}\) is
   \[
     v_{t} = (v_{0} - \hat{v}) A^{t} + \hat{v}, \text{ where } \hat{v} = \frac{B}{1 - A}.
   \]
 \end{method}
 
+\faStar{} In an exam, you can choose to use Method 2.20 or 2.22 to solve recurrence equations of the form \(v_{t} = A v_{t-1}+B\).
+
 \begin{exercise}[concept check] \label{ex:recurrence-solve-formula-substitution}
-  Solve the recurrence \(p_{0} = 1\) and \(p_{t} = \frac{1}{2} p_{t-1} - \frac{1}{2}\) for integers \(t \ge 1\) using the formula and the substitution method. Make sure you understand both.
+  Solve the recurrence \(p_{0} = 1\) and \(p_{t} = \frac{1}{2} p_{t-1} - \frac{1}{2}\) for integers \(t \ge 1\) using the formula and the substitution method.
 
   \blanks*
 \end{exercise}
@@ -170,7 +229,7 @@ Solutions of recurrences allow us to answer interesting questions.
   \[
     b_{0} = 1000 \quad\text{and}\quad b_{t} = 1.02 b_{t-1} - 50, \text{ for integers } t \ge 1. 
   \] 
-  Does the balance ever reach \(0\)? If so, roughly how many years since the initial investment should we expect the balance to be \(0\)? 
+  Does the balance ever reach \(0\)? If so, after roughly how many years? 
   
   Don't simply list all \(b_{t}\). Use the solution of the recurrence and calculus to solve this problem.
 
@@ -179,18 +238,72 @@ Solutions of recurrences allow us to answer interesting questions.
 \clearpage
 
 \begin{exercise} \label{ex:recurrence-unknown-initial-investment}
-  Let's modify Example~\ref{ex:recursion-investment-model} a bit further and assume the initial investment is an unknown.  Everything else remains unchanged.  
+  Let's modify Example~\ref{ex:recursion-investment-model} and assume the initial investment is unknown.  Everything else remains unchanged.  
 
-  What is the initial investment if the money were to be depleted after \(10\) years?
+  What initial investment makes the balance exactly \(0\) at the end of year \(10\), right after the tenth withdrawal?
 
   \blanks*
+\end{exercise}
+\clearpage
+
+
+\begin{exercise} \label{ex:recurrence-alcohol} 
+  The paper \link{https://doi.org/10.1002/wfs2.1340}{\emph{Alcohol, its absorption, distribution, metabolism, and excretion in the body and pharmacokinetic calculations}} by Jones, WIREs Forensic Science, pages 1, 6, 11 and 19, claims that for most of the time after alcohol has been absorbed, the blood alcohol concentration (BAC) drops by about \(0.015\) g per \(100\) mL per hour on average for moderate drinkers, and \(0.010\) to \(0.035\) g per \(100\) mL per hour across drinkers. 
+
+  A person's BAC is \(0.12\) g per \(100\) mL. Let \(b_{t}\) be their BAC (g per \(100\) mL) \(t\) hours later, at the average rate.
+
+  Use the above information to answer the following question. You do not need to read the paper.
+  \begin{enumerate}[wide]
+    \item Develop a recurrence for \(b_{t}\).
+      \blanks{20}
+
+    \item Find the equilibria of the recurrence equation.
+      \blanks*
+      \clearpage
+
+    \item Solve the recurrence.
+      \blanks{20}
+
+    \item How long does it take for the alcohol to be completely removed from the body at the average rate? At the slowest and fastest rates above?
+      \blanks*
+  \end{enumerate}
+\end{exercise}
+\clearpage
+
+\begin{exercise} \label{ex:recurrence-semaglutide} 
+  The paper \link{https://doi.org/10.1007/s12325-018-0677-1}{\emph{A Randomized Trial Investigating the Pharmacokinetics, Pharmacodynamics, and Safety of Subcutaneous Semaglutide Once-Weekly in Healthy Male Japanese and Caucasian Subjects}} by Ikushima et al., Advances in Therapy, pages 532 and 539, claims that semaglutide, a diabetes medication injected once a week, has a half-life of approximately \(1\) week. It also reports an \emph{accumulation ratio} of approximately \(2\), where, for a medication taken at regular times,
+  \[
+    \text{accumulation ratio} = \frac{\text{amount in the body right after a dose, once many doses have been taken}}{\text{amount in the body right after the first dose}}.
+  \]
+  So after many weekly injections, the amount of semaglutide in the body is about twice the amount after the first injection.
+
+  A patient injects \(0.5\) mg of semaglutide once a week. Assume that each injection adds \(0.5\) mg to the body and that the amount in the body halves every week. Let \(s_{t}\) be the amount of semaglutide (mg) in the body right after the \(t\)-th injection, so the first injection gives \(s_{1} = 0.5\).
+
+  Answer the following questions using only the information above. You do not need to read the paper.
+  \begin{enumerate}[wide]
+    \item Develop a recurrence for \(s_{t}\). Find a time unit for \(t\) so that it is convenient to describe the medication schedule.
+      \blanks{15}
+
+    \item Find the equilibria of the recurrence equation.
+      \blanks*
+      \clearpage
+
+    \item Solve the recurrence.
+      \blanks{20}
+
+    \item Use your solution to find \(\lim_{t \to \infty} \frac{s_{t}}{s_{1}}\). Does the model predict the accumulation ratio reported in the paper?
+      \blanks{10}
+
+    \item In the trial, the participants (healthy volunteers) did not start at \(0.5\) mg: they injected \(0.25\) mg a week for \(4\) weeks, then \(0.5\) mg a week. Modify your recurrence for this schedule. Does the model predict a different amount of semaglutide in the body in the long term?
+      \blanks*
+  \end{enumerate}
 \end{exercise}
 \clearpage
 
 Here is a brain teaser.
 
 \begin{exercise} \label{ex:recurrence-challenge-cat-mice}
-  A house has a cat and some mice. The cat chases away a fixed portion of the mice every day during the night.  Voluntary move-ins/outs happen before midnight. A census of the mouse population is taken at midnight.
+  A house has a cat and some mice. The cat chases away a fixed fraction of the mice every day during the night.  Voluntary move-ins/outs happen before midnight. A census of the mouse population is taken at midnight.
 
   An intern proposes the following model for the number of mice \(m_{t}\) at night \(t\).
   \[
@@ -200,5 +313,7 @@ Here is a brain teaser.
   According to the model, what \emph{percentage} of the mouse population is chased away by the cat every day?
 
   {\footnotesize Hint: Exercise~\ref{ex:emc2}. The challenge is to figure out which part of what we learned over the past two weeks is useful.}
+
+  \blanks*
 \end{exercise}
 \end{document}

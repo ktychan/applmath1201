@@ -1,0 +1,63 @@
+\documentclass[tikz]{standalone}
+\input{../typography.tex.preamble}
+\input{../tikz.tex.preamble}
+
+% The solution f(t) = -1500 (1.02)^t + 2500 of the savings account of Example 2.5 with b_0 = 1000
+% (Example 2.7, lessons/recursion-techniques.tex), drawn as a continuous curve, with the balances
+% b_t = 1.02 b_{t-1} - 50 overlaid as data points, 2026-12-19 (the author's TODO: "Draw a curve (as a
+% continuous function) but also overlay the data points matching recurrence."). The points are the
+% same as in plot-recurrence-investment-balance.tex (computed exactly, rounded to cents), up to
+% year 26, when the balance runs out: f(26) = b_26 = -10.13. Same axes as
+% plot-recurrence-investment-balance.tex, so that the two can be compared (the author, 2026-12-19:
+% "use the same scale as the plot above. otherwise studnets won't see the similrity").
+% The legend says only f(t), not its formula (the author, the same day: "don't tell student the
+% expression for f(t) in the plot. just say f(t).").
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=4.5in, height=2.6in,
+    axis lines = middle, % boxed, middle
+    %
+    % domain and range
+    %
+    xmin=0, xmax=27.5,
+    ymin=-200, ymax=2800,
+    %
+    % axis labels
+    %
+    xlabel={year \(t\)}, xlabel style={anchor=west},
+    ylabel={balance (\$)}, ylabel style={anchor=south},
+    label style={at={(ticklabel* cs:1)}},
+    %
+    % ticks
+    %
+    xtick={5,10,...,25},
+    extra x ticks={0}, extra x tick style={grid=none, tick label style={anchor=north east}},
+    ytick={500,1000,...,2500},
+    yticklabel style={/pgf/number format/1000 sep={\mathord{,}}},
+    ticklabel style={font=\footnotesize},
+    %
+    % grid
+    % none, major, minor, both
+    grid=major, grid style={gray!20},
+    clip=false,
+    legend cell align=left,
+    legend style={font=\footnotesize, draw=none, fill=white, fill opacity=0.8, text opacity=1, at={(0.98,0.98)}, anchor=north east},
+    %
+    % plot parameters
+    %
+    smooth, samples=100,
+    ]
+    \addplot[supp, thick, no markers, domain=0:26] {-1500*1.02^x + 2500};
+    \addlegendentry{\(f(t)\)}
+    \addplot[only marks, mark size=1.8pt, mark=*, main] coordinates {
+      (0,1000.00) (1,970.00) (2,939.40) (3,908.19) (4,876.35) (5,843.88) (6,810.76) (7,776.97)
+      (8,742.51) (9,707.36) (10,671.51) (11,634.94) (12,597.64) (13,559.59) (14,520.78) (15,481.20)
+      (16,440.82) (17,399.64) (18,357.63) (19,314.78) (20,271.08) (21,226.50) (22,181.03) (23,134.65)
+      (24,87.34) (25,39.09) (26,-10.13)
+    };
+    \addlegendentry{\(b_{t}\)}
+  \end{axis}
+\end{tikzpicture}
+\end{document}

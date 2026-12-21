@@ -1,0 +1,54 @@
+\documentclass[tikz]{standalone}
+\input{../typography.tex.preamble}
+\input{../tikz.tex.preamble}
+
+% The balance of the savings account of Example 2.5 (lessons/recursion-models.tex),
+% b_t = 1.02 b_{t-1} - 50, for the initial deposits of Example 2.7 (b_0 = 1000) and Exercise 2.8
+% (b_0 = 2500), 2026-12-19, plotted in lessons/recursion-techniques.tex until the first balance runs
+% out. Computed exactly in Python with fractions, rounded to cents; b_t = 2500 - 1500 (1.02)^t.
+% With b_0 = 1000, b_25 = 39.09 and b_26 = -10.13: the balance runs out in year 26 (the model's
+% b_t = 0 at t = ln(5/3)/ln(1.02) = 25.8). With b_0 = 2500, the balance never changes (the equilibrium).
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=4.5in, height=2.6in,
+    axis lines = middle, % boxed, middle
+    %
+    % domain and range
+    %
+    xmin=0, xmax=27.5,
+    ymin=-200, ymax=2800,
+    %
+    % axis labels
+    %
+    xlabel={year \(t\)}, xlabel style={anchor=west},
+    ylabel={balance \(b_{t}\) (\$)}, ylabel style={anchor=south},
+    label style={at={(ticklabel* cs:1)}},
+    %
+    % ticks
+    %
+    xtick={5,10,...,25},
+    extra x ticks={0}, extra x tick style={grid=none, tick label style={anchor=north east}},
+    ytick={500,1000,...,2500},
+    yticklabel style={/pgf/number format/1000 sep={\mathord{,}}},
+    ticklabel style={font=\footnotesize},
+    %
+    % grid
+    % none, major, minor, both
+    grid=major, grid style={gray!20},
+    clip=false,
+    legend style={font=\footnotesize, draw=none, fill=white, fill opacity=0.8, text opacity=1, at={(0.98,0.78)}, anchor=north east},
+    ]
+    \addplot[only marks, mark size=1.5pt, mark=*, main] coordinates {
+      (0,1000.00) (1,970.00) (2,939.40) (3,908.19) (4,876.35) (5,843.88) (6,810.76) (7,776.97)
+      (8,742.51) (9,707.36) (10,671.51) (11,634.94) (12,597.64) (13,559.59) (14,520.78) (15,481.20)
+      (16,440.82) (17,399.64) (18,357.63) (19,314.78) (20,271.08) (21,226.50) (22,181.03) (23,134.65)
+      (24,87.34) (25,39.09) (26,-10.13)
+    };
+    \addlegendentry{\(b_{0} = 1{,}000\)}
+    \addplot[only marks, mark size=1.5pt, mark=square*, supp, samples at={0,1,...,26}] {2500};
+    \addlegendentry{\(b_{0} = 2{,}500\)}
+  \end{axis}
+\end{tikzpicture}
+\end{document}

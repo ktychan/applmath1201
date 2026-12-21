@@ -1,0 +1,41 @@
+\documentclass[tikz]{standalone}
+\input{../typography.tex.preamble}
+\input{../tikz.tex.preamble}
+
+% The first terms of the recurrence (2.3) in Example 2.3 (lessons/recursion-intro.tex),
+% a_2 = 3 and a_t = a_{t-1} + 2 for t >= 3 (2026-12-19; it started at a_0 until the author asked
+% that not every recurrence of the example start at t = 0, then at a_1, then at a_2).
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=2.7in, height=2.1in,
+    axis lines = middle, % boxed, middle
+    %
+    % domain and range
+    %
+    xmin=0, xmax=8.6,
+    ymin=0, ymax=16.5,
+    %
+    % axis labels
+    %
+    xlabel={\(t\)}, xlabel style={anchor=west},
+    ylabel={\(a_{t}\)}, ylabel style={anchor=south},
+    label style={at={(ticklabel* cs:1)}},
+    %
+    % ticks
+    %
+    xtick={1,...,8},
+    extra x ticks={0}, extra x tick style={grid=none},
+    ytick={4,8,12,16},
+    ticklabel style={font=\footnotesize},
+    %
+    % grid
+    % none, major, minor, both
+    grid=major, grid style={gray!20},
+    clip=false,
+    ]
+    \addplot[only marks, mark size=1.8pt, mark=*, main] coordinates {(2,3) (3,5) (4,7) (5,9) (6,11) (7,13) (8,15)};
+  \end{axis}
+\end{tikzpicture}
+\end{document}

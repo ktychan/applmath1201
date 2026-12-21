@@ -1,0 +1,42 @@
+\documentclass[tikz]{standalone}
+\input{../typography.tex.preamble}
+\input{../tikz.tex.preamble}
+
+% The number of triangles after t folds in the origami example (Example 2.1,
+% lessons/recursion-intro.tex), 2026-12-19. Each fold doubles the count: 1, 2, 4, 8, 16, the
+% answer of the poll on the origami example in polls-new.tex. Points only, with no line through
+% them: nothing happens between two folds.
+
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    width=2.5in,
+    axis lines = middle, % boxed, middle
+    %
+    % domain and range
+    %
+    xmin=0, xmax=4.6,
+    ymin=0, ymax=17.5,
+    %
+    % axis labels
+    %
+    xlabel={number of folds \(t\)}, xlabel style={anchor=west},
+    ylabel={number of triangles}, ylabel style={anchor=south},
+    label style={at={(ticklabel* cs:1)}},
+    %
+    % ticks
+    %
+    xtick={1,...,4},
+    extra x ticks={0}, extra x tick style={grid=none},
+    ytick={5,10,15},
+    ticklabel style={font=\footnotesize},
+    %
+    % grid
+    % none, major, minor, both
+    grid=major, grid style={gray!20},
+    clip=false,
+    ]
+    \addplot[only marks, mark=*, mark size=1.8pt, main] coordinates {(0,1) (1,2) (2,4) (3,8) (4,16)};
+  \end{axis}
+\end{tikzpicture}
+\end{document}
