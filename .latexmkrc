@@ -1,9 +1,3 @@
-set_tex_cmds( '--shell-escape %O %S' );
-$pdf_mode = 4;  # 4 is lualatex, 5 is xelatex
-$dvi_mode = 0;
-$postscript_mode = 0;
-$do_cd = 1;
-
-$pdf_previewer = "open -a Skim";
-
-$aux_dir = ".aux";
+my ($root) = grep { -e "$_/guidednotes/latexmkrc" } ('.', '..');
+my $rc = Cwd::abs_path($root // '.') . '/guidednotes/latexmkrc';
+do $rc or die "Latexmk: cannot load $rc: " . ($@ || $!) . "\n";

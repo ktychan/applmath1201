@@ -4,7 +4,7 @@
 \input{./beamer.tex.preamble}
 
 \usepackage{xr}
-\externaldocument[main-]{.aux/main}
+\externaldocument[main-]{\GNnotesjob}
 
 \begin{document}
 \section{Ice breaker}
@@ -25,7 +25,7 @@
 \section{Fundamentals of Models}
 
 \begin{poll}[t]
-  Definition~\ref{main-def:isometry-allometry}. Suppose the log-log transformation of two quantities \(P\) versus \(Q\) is a straight line with slope \(0.5\).  We must have that \(P\) and \(Q\) exhibit \underline{\hspace{1in}}.  
+  Definition~\ref{main-def:isometry-allometry}. Suppose the log-log transformation of two quantities \(P\) versus \(Q\) is a straight line with slope \(0.5\).  We must have that \(P\) and \(Q\) exhibit \underline{\hspace{1in}}. \updatenote{preamble: \textbackslash externaldocument[main-]\{.aux/main\} -> \textbackslash externaldocument[main-]\{\textbackslash GNnotesjob\}; prints the same}  
 
   \begin{enumerate} 
     \item isometry
