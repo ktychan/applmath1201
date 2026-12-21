@@ -52,7 +52,7 @@ sections:
       - Wed
       - Thu
       - Fri
-    time: 12:30 pm to 1:20 am
+    time: 12:30 pm to 1:20 pm
   "003":
     calendar: 
       show: true
