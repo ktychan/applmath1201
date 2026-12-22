@@ -1,7 +1,13 @@
 % vim: ft=tex
 
 \input{./tikz.tex.preamble}
+% The decks' fonts, sans serif text and math, and \eqref in the surrounding
+% weight: the slides option of guidednotes-typography.sty.
+\PassOptionsToPackage{slides}{guidednotes-typography}
 \input{./typography.tex.preamble}
+% Figures from standalones/ are read from their slide copies, NAME-slides.pdf,
+% set in the same fonts.
+\GNslidefigures
 \setbeamersize{text margin left=.5cm} 
 \setbeamersize{text margin right=.5cm} 
 
@@ -10,7 +16,6 @@
 \usepackage{multicol}
 \usepackage{cancel}
 \usepackage{booktabs}
-\usepackage{fontawesome5} % for the icon of \link and \link* (typography.tex.preamble)
 
 \usetheme{metropolis}
 \setbeamercolor{normal text}{fg=WesternDeepFocus}
@@ -81,3 +86,7 @@
   \end{frame}
   \endgroup
 }
+
+% Frame titles are Fira Sans Regular, so their math is in the bold math
+% version, one weight heavier than the body's (see guidednotes-typography.sty).
+\addtobeamertemplate{frametitle}{\boldmath}{\unboldmath}

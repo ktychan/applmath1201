@@ -12,20 +12,13 @@
 
 % ------------------------------------------------------------
 %
-%           FONTS
+%           FONTS AND COLOURS
 %
 % ------------------------------------------------------------
-\usepackage{fontspec}
-\usepackage{unicode-math}
+% The same in every course: guidednotes/guidednotes-typography.sty.  The decks
+% pass it the option slides (beamer.tex.preamble), for their sans serif fonts.
+\usepackage{guidednotes-typography}
 
-\setmainfont{TeX Gyre Pagella}
-\setmonofont{Iosevka Term}
-\setmathfont{STIX Two Math} 
-\setmathfont[range="20D0-"20FF]{TeX Gyre Pagella Math}
-\setmathfont[range=bb]{TeX Gyre Termes Math}
-\setmathfont[range=\int]{Latin Modern Math}
-
-\newfontface{\emojifont}{Noto Color Emoji}[Renderer=Harfbuzz]
 \newcommand{\emStar}{{\emojifont{⭐️}}}
 \newcommand{\emCaution}{{\emojifont{⚠️}}}
 \newcommand{\emYes}{{\emojifont{👍}}}
@@ -38,35 +31,6 @@
 %           COLOUR SCHEME
 %
 % ------------------------------------------------------------
-\usepackage[dvipsnames]{xcolor}
-
-% ============================================================
-%  Western University brand colours
-%  Source: https://brand.westernu.ca/visual-identity/colours.html
-% ============================================================
-
-% Primary colours
-\definecolor{WesternPurple}{HTML}{4F2683}   % PMS 268 C | CMYK 82/100/0/12 | RGB 79/38/131
-\definecolor{WesternWhite}{HTML}{FFFFFF}    % RGB 255/255/255
- 
-% Secondary colours
-\definecolor{WesternOrchid}{HTML}{8F55E0}   % PMS 265 C | RGB 154/100/246
-\definecolor{WesternDeepFocus}{HTML}{201436}% PMS 275 C | CMYK 85/90/45/60 | RGB 32/20/54
-\definecolor{WesternBlack}{HTML}{000000}    % PMS Black 6C
-\definecolor{WesternGrey}{HTML}{818284}     % PMS Cool Gray 6C | CMYK 0/0/0/60 | RGB 129/130/132
- 
-% Accent colours (use sparingly for small graphic elements only)
-\definecolor{WesternSky}{HTML}{7DEAFB}      % CMYK 40/0/0/0   | RGB 125/234/250
-\definecolor{WesternSpring}{HTML}{B9F876}   % CMYK 40/0/80/0  | RGB 185/248/118
-\definecolor{WesternVivid}{HTML}{FCF05E}    % CMYK 5/0/75/0   | RGB 252/240/94
-\definecolor{WesternTiger}{HTML}{F0A757}    % CMYK 0/20/80/0  | RGB 240/167/87
-
-\definecolor{main}{HTML}{007355}  % teal
-\definecolor{supp}{HTML}{82218B}  % purple
-\definecolor{attn}{HTML}{B8860B}  % dark gold
-\definecolor{warn}{HTML}{D20000}  % red
-\definecolor{link}{HTML}{1A5C9A}  % blue
-
 % highlight commands
 \newcommand{\hlmain}[1]{{\color{main}#1}}
 \newcommand{\hlsupp}[1]{{\color{supp}#1}}
