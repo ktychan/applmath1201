@@ -73,20 +73,6 @@
   \endgroup
 }
 
-
-\newenvironment{iclicker}{
-  \begingroup
-  \setbeamertemplate{background canvas}{
-    \begin{tikzpicture}[overlay, remember picture]
-      \node[main!10, anchor=south] at (current page.south) {\resizebox{\textwidth}{!}{iClicker}};
-    \end{tikzpicture}    
-  }
-  \begin{frame}
-}{
-  \end{frame}
-  \endgroup
-}
-
 % Frame titles are Fira Sans Regular, so their math is in the bold math
 % version, one weight heavier than the body's (see guidednotes-typography.sty).
 \addtobeamertemplate{frametitle}{\boldmath}{\unboldmath}
